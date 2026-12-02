@@ -178,16 +178,17 @@
       color: #ffffff;
     }
 
+    /* Circular Logo Frame */
     .brand-logo-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
       background: #ffffff;
-      padding: 4px;
+      padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(56, 189, 248, 0.35);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -195,14 +196,15 @@
     .brand-logo-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      border-radius: 50%;
+      object-fit: cover;
       display: block;
     }
 
     .brand-logo-fallback {
       display: none;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--navy-900);
     }
 
@@ -227,7 +229,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       list-style: none;
       flex-wrap: wrap;
     }
@@ -836,6 +838,98 @@
       color: var(--text-secondary);
     }
 
+    /* ================= INTERACTIVE INQUIRY BUILDER ================= */
+    .builder-band {
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .builder-form, .builder-preview {
+      background: var(--surface-mist);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 34, 66, 0.16);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: "Inter", "Noto Sans Devanagari", sans-serif;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    textarea.form-control {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      width: 100%;
+      min-height: 230px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px dashed rgba(15, 34, 66, 0.24);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: "Inter", "Noto Sans Devanagari", sans-serif;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      resize: vertical;
+      margin-bottom: 16px;
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-emerald-dark);
+      min-height: 20px;
+    }
+
     /* ================= CONTACT ================= */
     .contact-box {
       background: linear-gradient(145deg, var(--navy-950), var(--navy-800));
@@ -926,11 +1020,11 @@
     }
 
     .footer-brand img {
-      width: 32px;
-      height: 32px;
-      object-fit: contain;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
       background: #fff;
-      border-radius: 7px;
       padding: 2px;
     }
 
@@ -944,6 +1038,7 @@
       .docs-grid,
       .gov-grid,
       .faq-list,
+      .builder-grid,
       .contact-box {
         grid-template-columns: 1fr;
       }
@@ -973,7 +1068,8 @@
 
     @media (max-width: 560px) {
       .steps-grid,
-      .pill-metrics {
+      .pill-metrics,
+      .form-row-2 {
         grid-template-columns: 1fr;
       }
       .hero {
@@ -1007,7 +1103,7 @@
         <li><a href="#about" data-i18n="navAbout">About &amp; Vision</a></li>
         <li><a href="#services" data-i18n="navServices">Recovery Services</a></li>
         <li><a href="#cashless" data-i18n="navCashless">TPA &amp; Cashless Desk</a></li>
-        <li><a href="#process" data-i18n="navProcess">Process &amp; Docs</a></li>
+        <li><a href="#inquiry-builder" data-i18n="navBuilder">Inquiry Builder</a></li>
         <li><a href="#governance" data-i18n="navGov">Rules &amp; FAQ</a></li>
         <li><a href="#contact" data-i18n="navContact">Contact</a></li>
       </ul>
@@ -1017,8 +1113,8 @@
           <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" id="btnMr" onclick="setLang('mr')">मराठी</button>
         </div>
-        <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20would%20like%20a%20complimentary%20preliminary%20file%20review%20from%20RB%20Consultancy." target="_blank" rel="noopener" class="btn btn-glow btn-sm" data-i18n="navCta">
-          Free File Review
+        <a href="#inquiry-builder" class="btn btn-glow btn-sm" data-i18n="navCta">
+          Prepare Inquiry
         </a>
       </div>
 
@@ -1032,7 +1128,7 @@
       <div class="hero-grid">
         <div>
           <div class="eyebrow-pill" data-i18n="heroPill">
-            <span>◆</span> Claim Recovery, MSME Dues &amp; Hospital Cashless Desk • Jalgaon
+            <span>◆</span> Claim Recovery, MSME Dues &amp; Hospital Cashless Desk
           </div>
           <h1 data-i18n="heroTitle">
             Recover <span class="gradient-text">Rejected Health Claims</span>, Overdue Dues &amp; Streamline <span class="gradient-text">Cashless Desk</span>
@@ -1042,7 +1138,7 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-glow" data-i18n="heroBtnPrimary">Start Recovery Review →</a>
+            <a href="#inquiry-builder" class="btn btn-glow" data-i18n="heroBtnPrimary">Prepare Recovery / Cashless Note →</a>
             <a href="#cashless" class="btn btn-glass" data-i18n="heroBtnSecondary">Explore Cashless Desk</a>
           </div>
 
@@ -1114,7 +1210,7 @@
         <article class="about-card">
           <h3 data-i18n="aboutHeading">About RB Consultancy</h3>
           <p data-i18n="aboutP1">
-            RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm operating from Jalgaon. Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.
+            RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm. Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.
           </p>
           <p data-i18n="aboutP2">
             We operate strictly as a <strong>Facilitator Only</strong>—never as an insurer, TPA, insurance agent/broker, or court advocate—ensuring every representation stays grounded in clinical facts, policy terms, and regulatory rules.
@@ -1166,7 +1262,6 @@
       </div>
 
       <div class="services-grid">
-        <!-- Service 1 -->
         <article class="service-card">
           <div>
             <div class="icon-badge">01</div>
@@ -1180,10 +1275,9 @@
               <li data-i18n="srv1P3">Insurance Ombudsman complaint preparation &amp; follow-up</li>
             </ul>
           </div>
-          <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20want%20to%20discuss%20a%20rejected%20or%20short-settled%20health%20insurance%20claim." target="_blank" rel="noopener" class="btn btn-soft btn-sm" data-i18n="srv1Cta">Discuss Rejected Claim</a>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('rejected_claim')" data-i18n="srv1Cta">Prepare Rejected Claim Note</button>
         </article>
 
-        <!-- Service 2 -->
         <article class="service-card">
           <div>
             <div class="icon-badge">02</div>
@@ -1197,10 +1291,9 @@
               <li data-i18n="srv2P3">Single-sided A4 print standard &amp; mandatory CC tracking</li>
             </ul>
           </div>
-          <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20need%20help%20with%20a%20fresh%20reimbursement%20claim%20or%20TPA%20query." target="_blank" rel="noopener" class="btn btn-soft btn-sm" data-i18n="srv2Cta">Check Reimbursement File</a>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('reimbursement_query')" data-i18n="srv2Cta">Prepare Reimbursement Note</button>
         </article>
 
-        <!-- Service 3 -->
         <article class="service-card">
           <div>
             <div class="icon-badge">03</div>
@@ -1214,10 +1307,9 @@
               <li data-i18n="srv3P3">Clear processing &amp; success-linked fee structure</li>
             </ul>
           </div>
-          <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20want%20to%20start%20MSME%20or%20commercial%20overdue%20payment%20recovery." target="_blank" rel="noopener" class="btn btn-soft btn-sm" data-i18n="srv3Cta">Start Due Recovery</a>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('msme_recovery')" data-i18n="srv3Cta">Prepare MSME Due Note</button>
         </article>
 
-        <!-- Service 4 -->
         <article class="service-card">
           <div>
             <div class="icon-badge">04</div>
@@ -1231,7 +1323,7 @@
               <li data-i18n="srv4P3">Settlement &amp; short-paid deduction tracking</li>
             </ul>
           </div>
-          <a href="#cashless" class="btn btn-soft btn-sm" data-i18n="srv4Cta">See Full Cashless Desk</a>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('cashless_desk')" data-i18n="srv4Cta">Prepare Cashless Desk Note</button>
         </article>
       </div>
     </div>
@@ -1291,9 +1383,9 @@
       </div>
 
       <div style="text-align: center;">
-        <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20we%20would%20like%20to%20discuss%20Hospital%20TPA%20and%20Cashless%20Desk%20management%20with%20RB%20Consultancy." target="_blank" rel="noopener" class="btn btn-glow" data-i18n="clCta">
-          Connect for Hospital Cashless Desk Setup →
-        </a>
+        <button type="button" class="btn btn-glow" onclick="selectCategoryAndScroll('cashless_desk')" data-i18n="clCta">
+          Prepare Hospital Cashless Desk Inquiry →
+        </button>
       </div>
     </div>
   </section>
@@ -1441,6 +1533,91 @@
     </div>
   </section>
 
+  <!-- ================= INTERACTIVE INQUIRY BUILDER ================= -->
+  <section class="builder-band" id="inquiry-builder">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="bldTag">Interactive Inquiry Builder</span>
+        <h2 data-i18n="bldTitle">Prepare Your Claim, Due, or Cashless Desk Summary</h2>
+        <p data-i18n="bldDesc">
+          Enter your details below to generate a clean inquiry summary before sending it via WhatsApp or Email.
+        </p>
+      </div>
+
+      <div class="builder-grid">
+        <form class="builder-form" id="inquiryForm" oninput="updatePreview()">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="senderName" data-i18n="lblName">Your Name / Hospital or Firm Name</label>
+              <input type="text" id="senderName" class="form-control" placeholder="e.g., Rajesh Kulkarni / Life Care Desk" />
+            </div>
+            <div class="form-group">
+              <label for="senderPhone" data-i18n="lblPhone">Mobile / WhatsApp Number</label>
+              <input type="tel" id="senderPhone" class="form-control" placeholder="e.g., 98XXXXXXXX" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="caseCategory" data-i18n="lblCategory">Inquiry Type</label>
+              <select id="caseCategory" class="form-control" onchange="updatePreview()">
+                <option value="rejected_claim" data-i18n="optRejected">Rejected / Short-Settled Health Claim</option>
+                <option value="reimbursement_query" data-i18n="optReimb">Fresh Reimbursement / TPA Query</option>
+                <option value="msme_recovery" data-i18n="optMsme">MSME / Commercial Overdue Recovery</option>
+                <option value="cashless_desk" data-i18n="optCashless">Hospital TPA &amp; Cashless Desk</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="refNumber" data-i18n="lblRef">Policy / Claim / CCN / Invoice No.</label>
+              <input type="text" id="refNumber" class="form-control" placeholder="e.g., CLM-2026-8841 or INV-104" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="counterparty" data-i18n="lblParty">Insurer / TPA / Buyer / Hospital</label>
+              <input type="text" id="counterparty" class="form-control" placeholder="e.g., Star Health / Medi Assist / Buyer Name" />
+            </div>
+            <div class="form-group">
+              <label for="amountVal" data-i18n="lblAmount">Claim / Due / Bill Amount (₹)</label>
+              <input type="text" id="amountVal" class="form-control" placeholder="e.g., ₹85,000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="caseSummary" data-i18n="lblSummary">Brief Issue / Status</label>
+            <textarea id="caseSummary" class="form-control" placeholder="Share reason for rejection/deduction, pending query, overdue days, or cashless stage..."></textarea>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="updatePreview()" data-i18n="btnRefresh">Refresh Summary</button>
+            <button type="button" class="btn btn-glass btn-sm" style="color: var(--navy-900); border-color: rgba(15,34,66,0.2);" onclick="clearInquiryForm()" data-i18n="btnClear">Clear Fields</button>
+          </div>
+        </form>
+
+        <div class="builder-preview">
+          <label style="display:block; font-size:0.84rem; font-weight:700; color:var(--navy-900); margin-bottom:6px;" data-i18n="lblPreview">
+            Ready-to-Send Summary (CC: rbconsultancyjalgaon@gmail.com)
+          </label>
+          <textarea id="previewText" class="preview-box" aria-label="Generated inquiry summary"></textarea>
+
+          <div class="preview-actions">
+            <a id="waSendLink" href="#" target="_blank" rel="noopener" class="btn btn-glow btn-sm" data-i18n="btnSendWa">
+              Send via WhatsApp
+            </a>
+            <a id="mailSendLink" href="#" class="btn btn-soft btn-sm" data-i18n="btnSendMail">
+              Open Email Draft
+            </a>
+            <button type="button" class="btn btn-glass btn-sm" style="color: var(--navy-900); border-color: rgba(15,34,66,0.2);" onclick="copySummary()" data-i18n="btnCopy">
+              Copy Text
+            </button>
+          </div>
+          <div id="copyStatus" class="status-note" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
   <section id="contact">
     <div class="container">
@@ -1449,7 +1626,7 @@
           <span class="section-tag" style="background: rgba(56,189,248,0.16); color: #7dd3fc;" data-i18n="conTag">Direct Desk</span>
           <h2 data-i18n="conTitle">Share Your Claim, Due, or Cashless Desk Details</h2>
           <p data-i18n="conDesc">
-            Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy (Jalgaon) via WhatsApp or email to start with a complimentary preliminary check.
+            Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy via WhatsApp or email to start with a complimentary preliminary check.
           </p>
           <div class="mail-tip" data-i18n="mailTip">
             <strong>Email Tip:</strong> Include your Policy/Claim/CCN number or Invoice/PO reference in the subject line and keep <code>rbconsultancyjalgaon@gmail.com</code> in CC.
@@ -1504,20 +1681,22 @@
   </footer>
 
   <script>
+    let currentLang = "en";
+
     const TRANSLATIONS = {
       en: {
         brandSub: "Clear Claim | Secure Cash Flow • UDYAM-MH-14-0183662",
         navAbout: "About & Vision",
         navServices: "Recovery Services",
         navCashless: "TPA & Cashless Desk",
-        navProcess: "Process & Docs",
+        navBuilder: "Inquiry Builder",
         navGov: "Rules & FAQ",
         navContact: "Contact",
-        navCta: "Free File Review",
-        heroPill: "<span>◆</span> Claim Recovery, MSME Dues &amp; Hospital Cashless Desk • Jalgaon",
+        navCta: "Prepare Inquiry",
+        heroPill: "<span>◆</span> Claim Recovery, MSME Dues &amp; Hospital Cashless Desk",
         heroTitle: 'Recover <span class="gradient-text">Rejected Health Claims</span>, Overdue Dues &amp; Streamline <span class="gradient-text">Cashless Desk</span>',
         heroLead: "RB Consultancy provides dedicated claim and payment recovery facilitation alongside end-to-end hospital TPA and cashless desk management—aligned with IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.",
-        heroBtnPrimary: "Start Recovery Review →",
+        heroBtnPrimary: "Prepare Recovery / Cashless Note →",
         heroBtnSecondary: "Explore Cashless Desk",
         trustLeadLabel: "Principal Consultant:",
         trustUdyamLabel: "MSME Udyam:",
@@ -1540,7 +1719,7 @@
         aboutTitle: "Practical Claim Expertise & Transparent Facilitation",
         aboutDesc: "Led by Principal Consultant Altaf Rangrej, RB Consultancy supports policyholders, hospitals, and MSMEs with structured documentation, audit clarity, and timely escalation.",
         aboutHeading: "About RB Consultancy",
-        aboutP1: "RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm operating from Jalgaon. Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.",
+        aboutP1: "RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm. Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.",
         aboutP2: "We operate strictly as a <strong>Facilitator Only</strong>—never as an insurer, TPA, insurance agent/broker, or court advocate—ensuring every representation stays grounded in clinical facts, policy terms, and regulatory rules.",
         stat1: "Healthcare & Billing Depth",
         stat2: "Policyholder Rule Alignment",
@@ -1557,25 +1736,25 @@
         srv1P1: "Review of discharge summary, ICP & deduction matrix",
         srv1P2: "Reconsideration & Grievance Redressal Officer (GRO) escalation",
         srv1P3: "Insurance Ombudsman complaint preparation & follow-up",
-        srv1Cta: "Discuss Rejected Claim",
+        srv1Cta: "Prepare Rejected Claim Note",
         srv2Title: "Fresh Reimbursement & Query Handling",
         srv2Desc: "Pre-submission document scrutiny and consolidated responses to TPA/insurer queries aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024.",
         srv2P1: "Deficiency check & clinical/tariff alignment",
         srv2P2: "Structured single-window reply to insurer/TPA queries",
         srv2P3: "Single-sided A4 print standard & mandatory CC tracking",
-        srv2Cta: "Check Reimbursement File",
+        srv2Cta: "Prepare Reimbursement Note",
         srv3Title: "MSME & Commercial Payment Recovery",
         srv3Desc: "Systematic follow-up, demand notices, and recovery facilitation for overdue trade and service invoices under the MSMED Act, 2006 and Indian contract law.",
         srv3P1: "Invoice, PO, delivery proof & ledger reconciliation",
         srv3P2: "Demand correspondence & MSME recovery workflows",
         srv3P3: "Clear processing & success-linked fee structure",
-        srv3Cta: "Start Due Recovery",
+        srv3Cta: "Prepare MSME Due Note",
         srv4Title: "Hospital TPA & Cashless Desk Summary",
         srv4Desc: "Dedicated facilitation support for hospital cashless desks from admission pre-authorization and interim enhancements to discharge clearance and settlement follow-up.",
         srv4P1: "Pre-auth & enhancement coordination with clinical records",
         srv4P2: "TPA query responses & final discharge bill review",
         srv4P3: "Settlement & short-paid deduction tracking",
-        srv4Cta: "See Full Cashless Desk",
+        srv4Cta: "Prepare Cashless Desk Note",
         clTag: "Hospital Cashless Desk",
         clTitle: "End-to-End Cashless Management of Hospital TPA & Cashless Desk",
         clDesc: "Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly.",
@@ -1595,7 +1774,7 @@
         cl3P2: "Final cashless approval & patient balance clarity at discharge",
         cl3P3: "Post-discharge deduction & settlement tracking",
         clScope: "<strong>Desk Facilitation Scope:</strong> RB Consultancy works as a facilitator/advisor alongside the hospital's cashless/billing team and patient/policyholder—not as a TPA or insurance company.",
-        clCta: "Connect for Hospital Cashless Desk Setup →",
+        clCta: "Prepare Hospital Cashless Desk Inquiry →",
         procTag: "Step-by-Step Workflow",
         procTitle: "How We Handle Your File",
         procDesc: "A clear, transparent four-step process from initial review to final escalation, discharge, or closure.",
@@ -1648,9 +1827,30 @@
         faq3A: "We assist eligible MSMEs and business claimants with overdue trade receivables, pending supply/service invoices, and structured recovery follow-ups under the MSMED Act, 2006.",
         faq4Q: "4. Why is keeping rbconsultancyjalgaon@gmail.com in CC important?",
         faq4A: "Keeping our official email in CC ensures every query, pre-auth/enhancement update, or reply from the TPA, insurer, or counterparty is logged on time without missed follow-up windows.",
+        bldTag: "Interactive Inquiry Builder",
+        bldTitle: "Prepare Your Claim, Due, or Cashless Desk Summary",
+        bldDesc: "Enter your details below to generate a clean inquiry summary before sending it via WhatsApp or Email.",
+        lblName: "Your Name / Hospital or Firm Name",
+        lblPhone: "Mobile / WhatsApp Number",
+        lblCategory: "Inquiry Type",
+        optRejected: "Rejected / Short-Settled Health Claim",
+        optReimb: "Fresh Reimbursement / TPA Query",
+        optMsme: "MSME / Commercial Overdue Recovery",
+        optCashless: "Hospital TPA & Cashless Desk",
+        lblRef: "Policy / Claim / CCN / Invoice No.",
+        lblParty: "Insurer / TPA / Buyer / Hospital",
+        lblAmount: "Claim / Due / Bill Amount (₹)",
+        lblSummary: "Brief Issue / Status",
+        btnRefresh: "Refresh Summary",
+        btnClear: "Clear Fields",
+        lblPreview: "Ready-to-Send Summary (CC: rbconsultancyjalgaon@gmail.com)",
+        btnSendWa: "Send via WhatsApp",
+        btnSendMail: "Open Email Draft",
+        btnCopy: "Copy Text",
+        copiedMsg: "Summary copied to clipboard.",
         conTag: "Direct Desk",
         conTitle: "Share Your Claim, Due, or Cashless Desk Details",
-        conDesc: "Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy (Jalgaon) via WhatsApp or email to start with a complimentary preliminary check.",
+        conDesc: "Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy via WhatsApp or email to start with a complimentary preliminary check.",
         mailTip: "<strong>Email Tip:</strong> Include your Policy/Claim/CCN number or Invoice/PO reference in the subject line and keep <code>rbconsultancyjalgaon@gmail.com</code> in CC.",
         conBtnWa: "WhatsApp +91 93255 64770",
         conBtnMail: "Email rbconsultancyjalgaon@gmail.com",
@@ -1666,14 +1866,14 @@
         navAbout: "आमच्याबद्दल व व्हिजन",
         navServices: "रिकव्हरी सेवा",
         navCashless: "TPA व कॅशलेस डेस्क",
-        navProcess: "प्रक्रिया व कागदपत्रे",
+        navBuilder: "चौकशी नोट तयार करा",
         navGov: "नियम व प्रश्नोत्तरे",
         navContact: "संपर्क",
-        navCta: "मोफत फाईल तपासणी",
-        heroPill: "<span>◆</span> क्लेम रिकव्हरी, MSME थकबाकी व हॉस्पिटल कॅशलेस डेस्क • जळगाव",
+        navCta: "नोट तयार करा",
+        heroPill: "<span>◆</span> क्लेम रिकव्हरी, MSME थकबाकी व हॉस्पिटल कॅशलेस डेस्क",
         heroTitle: 'अडकलेले <span class="gradient-text">हेल्थ क्लेम</span>, थकबाकी परत मिळवा व <span class="gradient-text">कॅशलेस डेस्क</span> सुरळीत करा',
         heroLead: "RB Consultancy क्लेम व थकबाकी रिकव्हरीसोबतच हॉस्पिटल TPA व कॅशलेस डेस्कचे संपूर्ण व्यवस्थापन करते—IRDAI (PPHI) Regulations 2024 आणि MSMED Act 2006 नुसार.",
-        heroBtnPrimary: "रिकव्हरी तपासणी सुरू करा →",
+        heroBtnPrimary: "रिकव्हरी / कॅशलेस नोट तयार करा →",
         heroBtnSecondary: "कॅशलेस डेस्क सेवा पहा",
         trustLeadLabel: "प्रिन्सिपल कन्सल्टंट:",
         trustUdyamLabel: "उद्यम नोंदणी:",
@@ -1696,7 +1896,7 @@
         aboutTitle: "अनुभवी क्लेम मार्गदर्शन व पारदर्शक कार्यवाही",
         aboutDesc: "प्रिन्सिपल कन्सल्टंट अल्ताफ रंगरेज यांच्या मार्गदर्शनाखाली RB Consultancy पॉलिसीधारक, हॉस्पिटल्स व MSME व्यवसायांना सुव्यवस्थित कागदपत्रे, ऑडिट व पाठपुराव्याची सेवा देते.",
         aboutHeading: "RB Consultancy विषयी",
-        aboutP1: "RB Consultancy ही जळगाव येथून कार्यरत असलेली MSME नोंदणीकृत क्लेम व हेल्थकेअर क्लेम/रेव्हेन्यू सल्लागार संस्था आहे. हॉस्पिटल, फार्मसी, बिलिंग आणि इन्शुरन्स क्लेम क्षेत्रातील १५+ वर्षांच्या प्रत्यक्ष अनुभवाच्या आधारे आम्ही नाकारलेले क्लेम, बिलातील अवाजवी कपात, थकित व्यावसायिक देणी आणि हॉस्पिटल कॅशलेस अडचणी सोडवण्यास मदत करतो.",
+        aboutP1: "RB Consultancy ही MSME नोंदणीकृत क्लेम व हेल्थकेअर क्लेम/रेव्हेन्यू सल्लागार संस्था आहे. हॉस्पिटल, फार्मसी, बिलिंग आणि इन्शुरन्स क्लेम क्षेत्रातील १५+ वर्षांच्या प्रत्यक्ष अनुभवाच्या आधारे आम्ही नाकारलेले क्लेम, बिलातील अवाजवी कपात, थकित व्यावसायिक देणी आणि हॉस्पिटल कॅशलेस अडचणी सोडवण्यास मदत करतो.",
         aboutP2: "आम्ही केवळ <strong>फॅसिलिटेटर (Facilitator Only)</strong> म्हणून काम करतो—विमा कंपनी, TPA, विमा एजंट/ब्रोकर किंवा कोर्टातील वकील म्हणून नाही—जेणेकरून प्रत्येक बाजू कागदपत्रे, पॉलिसी अटी व नियमांच्या आधारे मांडली जाईल.",
         stat1: "हेल्थकेअर व बिलिंग अनुभव",
         stat2: "पॉलिसीधारक नियमांनुसार",
@@ -1713,25 +1913,25 @@
         srv1P1: "डिस्चार्ज समरी, ICP व कपात पत्रकाची तपासणी",
         srv1P2: "पुनर्विचार (Reconsideration) व GRO कडे पाठपुरावा",
         srv1P3: "इन्शुरन्स ओंबड्समन तक्रार व तयारी",
-        srv1Cta: "नाकारलेल्या क्लेमबाबत चर्चा करा",
+        srv1Cta: "नाकारलेल्या क्लेमची नोट तयार करा",
         srv2Title: "नवीन रिइम्बर्समेंट व क्वेरी निराकरण",
         srv2Desc: "IRDAI (Protection of Policyholders' Interests) Regulations 2024 नुसार कागदपत्रे तपासणे आणि TPA/विमा कंपनीच्या क्वेरींना मुद्देसूद उत्तर देणे.",
         srv2P1: "अपूर्ण कागदपत्रे व बिल स्पष्टतेची तपासणी",
         srv2P2: "विमा कंपनी/TPA च्या क्वेरींचे एकत्रित निराकरण",
         srv2P3: "A4 सिंगल-साईड कागदपत्रे व CC नोंदीची शिस्त",
-        srv2Cta: "रिइम्बर्समेंट फाईल तपासा",
+        srv2Cta: "रिइम्बर्समेंट नोट तयार करा",
         srv3Title: "MSME व व्यावसायिक थकबाकी रिकव्हरी",
         srv3Desc: "MSMED Act 2006 आणि करार कायद्यानुसार थकित व्यावसायिक बिलांचा नियोजनबद्ध पाठपुरावा, मागणी नोटीस व रिकव्हरी सहाय्य.",
         srv3P1: "इनव्हॉइस, ऑर्डर, डिलिव्हरी पुरावा व लेजर पडताळणी",
         srv3P2: "मागणी नोटीस व MSME रिकव्हरी कार्यवाही",
         srv3P3: "प्रोसेसिंग व सक्सेस फीचे स्पष्ट नियम",
-        srv3Cta: "थकबाकी रिकव्हरी सुरू करा",
+        srv3Cta: "MSME थकबाकी नोट तयार करा",
         srv4Title: "हॉस्पिटल TPA व कॅशलेस डेस्क सारांश",
         srv4Desc: "रुग्ण भरतीपासून प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी आणि सेटलमेंट पाठपुराव्यापर्यंत हॉस्पिटल कॅशलेस डेस्कला सहाय्य.",
         srv4P1: "प्री-ऑथ व एन्हान्समेंटसाठी वैद्यकीय कागदपत्रांचा समन्वय",
         srv4P2: "TPA क्वेरी उत्तरे व अंतिम डिस्चार्ज बिलाची तपासणी",
         srv4P3: "सेटलमेंट व कमी मिळालेल्या रकमेचा पाठपुरावा",
-        srv4Cta: "सविस्तर कॅशलेस डेस्क पहा",
+        srv4Cta: "कॅशलेस डेस्क नोट तयार करा",
         clTag: "हॉस्पिटल कॅशलेस डेस्क",
         clTitle: "हॉस्पिटल TPA व कॅशलेस डेस्कचे संपूर्ण व्यवस्थापन",
         clDesc: "हॉस्पिटल आणि कॅशलेस डेस्क टीमसाठी प्री-ऑथ विलंब कमी करणे, TPA क्वेरींना जलद उत्तर देणे आणि अंतिम कॅशलेस सेटलमेंटचा व्यवस्थित पाठपुरावा करणे.",
@@ -1751,7 +1951,7 @@
         cl3P2: "डिस्चार्ज मंजुरी व रुग्णाच्या देय रकमेची स्पष्टता",
         cl3P3: "डिस्चार्ज नंतरच्या कपाती व सेटलमेंटचा पाठपुरावा",
         clScope: "<strong>डेस्क कार्यकक्षा:</strong> RB Consultancy हॉस्पिटलच्या कॅशलेस/बिलिंग टीम आणि रुग्ण/पॉलिसीधारकासोबत केवळ फॅसिलिटेटर/सल्लागार म्हणून काम करते—TPA किंवा विमा कंपनी म्हणून नाही.",
-        clCta: "हॉस्पिटल कॅशलेस डेस्कसाठी संपर्क साधा →",
+        clCta: "हॉस्पिटल कॅशलेस डेस्क चौकशी नोट तयार करा →",
         procTag: "कामकाजाची प्रक्रिया",
         procTitle: "तुमच्या फाईलवर कसे काम चालते",
         procDesc: "प्राथमिक पाहणीपासून तक्रार/पाठपुरावा, डिस्चार्ज किंवा सेटलमेंटपर्यंत स्पष्ट चार टप्पे.",
@@ -1804,9 +2004,30 @@
         faq3A: "MSMED Act 2006 आणि लागू नियमांनुसार पात्र MSME व व्यावसायिक बाबींतील थकित बिलांचा नियोजनबद्ध पाठपुरावा व रिकव्हरी सहाय्य दिले जाते.",
         faq4Q: "४. rbconsultancyjalgaon@gmail.com ला CC ठेवणे का गरजेचे आहे?",
         faq4A: "ईमेलमध्ये CC ठेवल्यामुळे TPA, विमा कंपनी किंवा संबंधित पक्षाकडून येणारी क्वेरी, मंजुरी किंवा उत्तर वेळेवर लक्षात येते आणि पाठपुरावा चुकत नाही.",
+        bldTag: "इंटरॲक्टिव्ह चौकशी नोट",
+        bldTitle: "तुमच्या क्लेम, थकबाकी किंवा कॅशलेस डेस्कचा तपशील तयार करा",
+        bldDesc: "WhatsApp किंवा ईमेलवर पाठवण्यापूर्वी खालील माहिती भरून स्पष्ट चौकशी नोट तयार करा.",
+        lblName: "तुमचे नाव / हॉस्पिटल किंवा फर्मचे नाव",
+        lblPhone: "मोबाईल / WhatsApp नंबर",
+        lblCategory: "चौकशीचा प्रकार",
+        optRejected: "नाकारलेला / कमी रकमेत सेटल झालेला हेल्थ क्लेम",
+        optReimb: "नवीन रिइम्बर्समेंट / TPA क्वेरी",
+        optMsme: "MSME / व्यावसायिक थकबाकी रिकव्हरी",
+        optCashless: "हॉस्पिटल TPA व कॅशलेस डेस्क",
+        lblRef: "पॉलिसी / क्लेम / CCN / इनव्हॉइस क्रमांक",
+        lblParty: "विमा कंपनी / TPA / खरेदीदार / हॉस्पिटल",
+        lblAmount: "क्लेम / थकबाकी / बिल रक्कम (₹)",
+        lblSummary: "थोडक्यात समस्या / सद्यस्थिती",
+        btnRefresh: "नोट अपडेट करा",
+        btnClear: "माहिती पुसा",
+        lblPreview: "पाठवण्यासाठी तयार नोट (CC: rbconsultancyjalgaon@gmail.com)",
+        btnSendWa: "WhatsApp वर पाठवा",
+        btnSendMail: "ईमेल ड्राफ्ट उघडा",
+        btnCopy: "मजकूर कॉपी करा",
+        copiedMsg: "मजकूर कॉपी केला आहे.",
         conTag: "थेट डेस्क",
         conTitle: "क्लेम, थकबाकी किंवा कॅशलेस डेस्क तपशील पाठवा",
-        conDesc: "मोफत प्राथमिक पाहणीसाठी RB Consultancy (जळगाव) चे प्रिन्सिपल कन्सल्टंट <strong>अल्ताफ रंगरेज</strong> यांच्याशी WhatsApp किंवा ईमेलद्वारे थेट संपर्क साधा.",
+        conDesc: "मोफत प्राथमिक पाहणीसाठी RB Consultancy चे प्रिन्सिपल कन्सल्टंट <strong>अल्ताफ रंगरेज</strong> यांच्याशी WhatsApp किंवा ईमेलद्वारे थेट संपर्क साधा.",
         mailTip: "<strong>ईमेल सूचना:</strong> ईमेलच्या Subject मध्ये पॉलिसी/क्लेम/CCN क्रमांक किंवा इनव्हॉइस/PO संदर्भ लिहा आणि <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवा.",
         conBtnWa: "WhatsApp +91 93255 64770",
         conBtnMail: "ईमेल rbconsultancyjalgaon@gmail.com",
@@ -1819,11 +2040,118 @@
       }
     };
 
+    function getCategoryLabel(val, lang) {
+      const map = {
+        en: {
+          rejected_claim: "Rejected / Short-Settled Health Claim",
+          reimbursement_query: "Fresh Reimbursement / TPA Query",
+          msme_recovery: "MSME / Commercial Overdue Recovery",
+          cashless_desk: "Hospital TPA & Cashless Desk"
+        },
+        mr: {
+          rejected_claim: "नाकारलेला / कमी रकमेत सेटल झालेला हेल्थ क्लेम",
+          reimbursement_query: "नवीन रिइम्बर्समेंट / TPA क्वेरी",
+          msme_recovery: "MSME / व्यावसायिक थकबाकी रिकव्हरी",
+          cashless_desk: "हॉस्पिटल TPA व कॅशलेस डेस्क"
+        }
+      };
+      return (map[lang] && map[lang][val]) || val;
+    }
+
+    function buildSummaryText() {
+      const name = document.getElementById("senderName").value.trim() || "-";
+      const phone = document.getElementById("senderPhone").value.trim() || "-";
+      const catVal = document.getElementById("caseCategory").value;
+      const refNo = document.getElementById("refNumber").value.trim() || "-";
+      const party = document.getElementById("counterparty").value.trim() || "-";
+      const amt = document.getElementById("amountVal").value.trim() || "-";
+      const summary = document.getElementById("caseSummary").value.trim() || "-";
+      const catLabel = getCategoryLabel(catVal, currentLang);
+
+      if (currentLang === "mr") {
+        return [
+          "नमस्कार अल्ताफ सर (RB Consultancy),",
+          "प्राथमिक तपासणी व मार्गदर्शनासाठी खालील तपशील पाठवत आहे:",
+          "• नाव / संस्था: " + name,
+          "• मोबाईल: " + phone,
+          "• प्रकार: " + catLabel,
+          "• संदर्भ क्रमांक (Policy/Claim/CCN/Invoice): " + refNo,
+          "• संबंधित संस्था (Insurer/TPA/Buyer/Hospital): " + party,
+          "• रक्कम: " + amt,
+          "• तपशील / सद्यस्थिती: " + summary,
+          "(टीप: ईमेल करताना rbconsultancyjalgaon@gmail.com ला CC ठेवावे.)"
+        ].join("\n");
+      }
+
+      return [
+        "Namaste Altaf Sir (RB Consultancy),",
+        "Sharing initial details for preliminary review:",
+        "• Name / Entity: " + name,
+        "• Mobile: " + phone,
+        "• Category: " + catLabel,
+        "• Reference No. (Policy/Claim/CCN/Invoice): " + refNo,
+        "• Counterparty (Insurer/TPA/Buyer/Hospital): " + party,
+        "• Amount: " + amt,
+        "• Issue / Status: " + summary,
+        "(Note: Keep rbconsultancyjalgaon@gmail.com in CC on email correspondence.)"
+      ].join("\n");
+    }
+
+    function updatePreview() {
+      const text = buildSummaryText();
+      const previewEl = document.getElementById("previewText");
+      previewEl.value = text;
+
+      const refNo = document.getElementById("refNumber").value.trim();
+      const catLabel = getCategoryLabel(document.getElementById("caseCategory").value, "en");
+      const subject = encodeURIComponent(
+        "RB Consultancy Inquiry - " + catLabel + (refNo ? " [" + refNo + "]" : "")
+      );
+      const body = encodeURIComponent(text);
+
+      document.getElementById("waSendLink").href =
+        "https://wa.me/919325564770?text=" + encodeURIComponent(text);
+      document.getElementById("mailSendLink").href =
+        "mailto:rbconsultancyjalgaon@gmail.com?subject=" + subject + "&body=" + body;
+    }
+
+    function selectCategoryAndScroll(categoryKey) {
+      const selectEl = document.getElementById("caseCategory");
+      selectEl.value = categoryKey;
+      updatePreview();
+      const target = document.getElementById("inquiry-builder");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function clearInquiryForm() {
+      document.getElementById("inquiryForm").reset();
+      document.getElementById("copyStatus").textContent = "";
+      updatePreview();
+    }
+
+    function copySummary() {
+      const text = document.getElementById("previewText").value;
+      const msg = (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang].copiedMsg) || "Copied.";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          document.getElementById("copyStatus").textContent = msg;
+        });
+      } else {
+        const el = document.getElementById("previewText");
+        el.select();
+        document.execCommand("copy");
+        document.getElementById("copyStatus").textContent = msg;
+      }
+    }
+
     function setLang(lang) {
-      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-      document.documentElement.lang = lang === "mr" ? "mr" : "en";
-      document.getElementById("btnEn").classList.toggle("active", lang === "en");
-      document.getElementById("btnMr").classList.toggle("active", lang === "mr");
+      currentLang = lang === "mr" ? "mr" : "en";
+      const dict = TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById("btnEn").classList.toggle("active", currentLang === "en");
+      document.getElementById("btnMr").classList.toggle("active", currentLang === "mr");
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
@@ -1831,6 +2159,8 @@
           el.innerHTML = dict[key];
         }
       });
+
+      updatePreview();
     }
 
     function toggleMenu() {
@@ -1843,6 +2173,8 @@
         document.getElementById("navLinks").classList.remove("open");
       });
     });
+
+    updatePreview();
   </script>
 </body>
 </html>
