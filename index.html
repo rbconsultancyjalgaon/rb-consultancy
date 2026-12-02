@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RB Consultancy | Health Claim &amp; MSME Payment Recovery</title>
+  <title>RB Consultancy | Claim Recovery &amp; Hospital Cashless Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -116,17 +116,6 @@
       transform: translateY(-1px);
     }
 
-    .btn-pill-dark {
-      background: var(--navy-900);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(11, 34, 66, 0.18);
-    }
-
-    .btn-pill-dark:hover {
-      background: var(--navy-800);
-      transform: translateY(-2px);
-    }
-
     .btn-sm {
       padding: 9px 18px;
       font-size: 0.84rem;
@@ -140,6 +129,7 @@
       border-radius: var(--radius-pill);
       padding: 3px;
       gap: 2px;
+      flex-shrink: 0;
     }
 
     .lang-btn {
@@ -147,7 +137,7 @@
       color: #cbd5e1;
       border: none;
       border-radius: var(--radius-pill);
-      padding: 6px 13px;
+      padding: 6px 12px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
@@ -237,14 +227,15 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       list-style: none;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.89rem;
+      font-size: 0.87rem;
       font-weight: 500;
       transition: var(--transition);
     }
@@ -278,7 +269,7 @@
         radial-gradient(circle at 15% 84%, rgba(56, 189, 248, 0.18), transparent 45%),
         linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 58%, #0e2d57 100%);
       color: #ffffff;
-      padding: 76px 0 82px 0;
+      padding: 76px 0 72px 0;
     }
 
     .hero-grid {
@@ -303,7 +294,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.05rem, 4vw, 3.15rem);
+      font-size: clamp(2.05rem, 4vw, 3.1rem);
       font-weight: 800;
       line-height: 1.16;
       color: #ffffff;
@@ -422,6 +413,33 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* ================= WHO WE WORK WITH STRIP ================= */
+    .audience-strip {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .audience-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .audience-item h3 {
+      font-size: 0.96rem;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+
+    .audience-item p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
     /* ================= SECTIONS ================= */
     section {
       padding: 76px 0;
@@ -458,10 +476,77 @@
       font-size: 0.98rem;
     }
 
+    /* ================= ABOUT & VISION ================= */
+    .about-band {
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-card, .vision-stack-card {
+      background: var(--surface-mist);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-card h3, .vision-stack-card h3 {
+      font-size: 1.2rem;
+      color: var(--navy-950);
+      margin-bottom: 12px;
+    }
+
+    .about-card p, .vision-stack-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .vision-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pill-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .metric-box {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.05rem;
+      color: var(--navy-900);
+    }
+
+    .metric-box span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
     /* ================= SERVICES GRID ================= */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
 
@@ -498,7 +583,7 @@
     }
 
     .service-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.16rem;
       font-weight: 700;
       color: var(--navy-950);
       margin-bottom: 10px;
@@ -516,7 +601,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--text-primary);
     }
 
@@ -524,6 +609,72 @@
       content: "→ ";
       color: var(--accent-emerald-dark);
       font-weight: 700;
+    }
+
+    /* ================= CASHLESS DESK FEATURE BAND ================= */
+    .cashless-band {
+      background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #ffffff;
+    }
+
+    .cashless-band .section-head h2 {
+      color: #ffffff;
+    }
+
+    .cashless-band .section-head p {
+      color: #cbd5e1;
+    }
+
+    .cashless-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .cashless-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .cashless-card h3 {
+      font-size: 1.08rem;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .cashless-card p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .cashless-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .cashless-card ul li::before {
+      content: "✓ ";
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .cashless-scope-note {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      text-align: center;
     }
 
     /* ================= PROCESS & DOCUMENTS ================= */
@@ -585,7 +736,7 @@
 
     .docs-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
@@ -706,6 +857,16 @@
     .contact-box p {
       color: #cbd5e1;
       font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .mail-tip {
+      font-size: 0.84rem;
+      color: #bae6fd;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: 12px;
+      padding: 11px 14px;
       margin-bottom: 22px;
     }
 
@@ -774,11 +935,14 @@
     }
 
     /* ================= RESPONSIVE ================= */
-    @media (max-width: 980px) {
+    @media (max-width: 1020px) {
       .hero-grid,
+      .audience-strip,
+      .about-grid,
       .services-grid,
-      .gov-grid,
+      .cashless-grid,
       .docs-grid,
+      .gov-grid,
       .faq-list,
       .contact-box {
         grid-template-columns: 1fr;
@@ -802,13 +966,14 @@
         right: 0;
         background: var(--navy-950);
         padding: 20px 24px;
-        gap: 16px;
+        gap: 14px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       }
     }
 
     @media (max-width: 560px) {
-      .steps-grid {
+      .steps-grid,
+      .pill-metrics {
         grid-template-columns: 1fr;
       }
       .hero {
@@ -839,7 +1004,9 @@
       </a>
 
       <ul class="nav-links" id="navLinks">
+        <li><a href="#about" data-i18n="navAbout">About &amp; Vision</a></li>
         <li><a href="#services" data-i18n="navServices">Recovery Services</a></li>
+        <li><a href="#cashless" data-i18n="navCashless">TPA &amp; Cashless Desk</a></li>
         <li><a href="#process" data-i18n="navProcess">Process &amp; Docs</a></li>
         <li><a href="#governance" data-i18n="navGov">Rules &amp; FAQ</a></li>
         <li><a href="#contact" data-i18n="navContact">Contact</a></li>
@@ -850,7 +1017,7 @@
           <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" id="btnMr" onclick="setLang('mr')">मराठी</button>
         </div>
-        <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20would%20like%20a%20complimentary%20preliminary%20recovery%20review%20from%20RB%20Consultancy." target="_blank" rel="noopener" class="btn btn-glow btn-sm" data-i18n="navCta">
+        <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20would%20like%20a%20complimentary%20preliminary%20file%20review%20from%20RB%20Consultancy." target="_blank" rel="noopener" class="btn btn-glow btn-sm" data-i18n="navCta">
           Free File Review
         </a>
       </div>
@@ -861,57 +1028,129 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow-pill" data-i18n="heroPill">
-          <span>◆</span> Dedicated Claim &amp; Payment Recovery Desk • Jalgaon &amp; Erandol
-        </div>
-        <h1 data-i18n="heroTitle">
-          Recover <span class="gradient-text">Rejected Health Claims</span> &amp; Overdue MSME Dues
-        </h1>
-        <p class="lead" data-i18n="heroLead">
-          RB Consultancy works exclusively on health insurance claim audits, insurer/TPA grievance &amp; Ombudsman escalations, and delayed MSME/commercial payment recovery—guided by IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.
-        </p>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow-pill" data-i18n="heroPill">
+            <span>◆</span> Claim Recovery, MSME Dues &amp; Hospital Cashless Desk • Jalgaon
+          </div>
+          <h1 data-i18n="heroTitle">
+            Recover <span class="gradient-text">Rejected Health Claims</span>, Overdue Dues &amp; Streamline <span class="gradient-text">Cashless Desk</span>
+          </h1>
+          <p class="lead" data-i18n="heroLead">
+            RB Consultancy provides dedicated claim and payment recovery facilitation alongside end-to-end hospital TPA and cashless desk management—aligned with IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.
+          </p>
 
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-glow" data-i18n="heroBtnPrimary">Start Recovery Review →</a>
-          <a href="#services" class="btn btn-glass" data-i18n="heroBtnSecondary">View Recovery Services</a>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-glow" data-i18n="heroBtnPrimary">Start Recovery Review →</a>
+            <a href="#cashless" class="btn btn-glass" data-i18n="heroBtnSecondary">Explore Cashless Desk</a>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div><strong data-i18n="trustLeadLabel">Principal Consultant:</strong> Altaf Rangrej</div>
+            <div><strong data-i18n="trustUdyamLabel">MSME Udyam:</strong> UDYAM-MH-14-0183662</div>
+            <div><strong data-i18n="trustRoleLabel">Capacity:</strong> <span data-i18n="trustRoleVal">Facilitator Only</span></div>
+          </div>
         </div>
 
-        <div class="hero-trust-strip">
-          <div><strong data-i18n="trustLeadLabel">Principal Consultant:</strong> Altaf Rangrej</div>
-          <div><strong data-i18n="trustUdyamLabel">MSME Udyam:</strong> UDYAM-MH-14-0183662</div>
-          <div><strong data-i18n="trustRoleLabel">Capacity:</strong> <span data-i18n="trustRoleVal">Facilitator Only</span></div>
-        </div>
+        <aside class="hero-card" aria-label="Recovery Desk Highlights">
+          <div class="hero-card-top">
+            <h2 data-i18n="cardTitle">Recovery &amp; Cashless Standard</h2>
+            <span class="badge-live" data-i18n="cardBadge">Active Desk</span>
+          </div>
+          <ul class="checklist-hd">
+            <li>
+              <span class="check-dot">✓</span>
+              <span data-i18n="cardPoint1"><strong>Complimentary Preliminary Check:</strong> Initial document and feasibility review before onboarding any recovery or cashless file.</span>
+            </li>
+            <li>
+              <span class="check-dot">✓</span>
+              <span data-i18n="cardPoint2"><strong>Clinical &amp; Billing Audit:</strong> Thorough review of discharge summaries, indoor case papers (ICP), diagnostic reports, and itemized bills.</span>
+            </li>
+            <li>
+              <span class="check-dot">✓</span>
+              <span data-i18n="cardPoint3"><strong>End-to-End Hospital Cashless Desk:</strong> Pre-authorization, enhancement, query rebuttal, discharge approval, and settlement follow-up.</span>
+            </li>
+            <li>
+              <span class="check-dot">✓</span>
+              <span data-i18n="cardPoint4"><strong>Mandatory CC Tracking:</strong> Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official correspondence for audit clarity.</span>
+            </li>
+          </ul>
+          <div class="hero-card-note" data-i18n="cardNote">
+            <strong>Facilitator Note:</strong> RB Consultancy acts strictly as a facilitator/advisor. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely on the client and document-issuing authorities.
+          </div>
+        </aside>
       </div>
 
-      <aside class="hero-card" aria-label="Recovery Desk Highlights">
-        <div class="hero-card-top">
-          <h2 data-i18n="cardTitle">Recovery Desk Standard</h2>
-          <span class="badge-live" data-i18n="cardBadge">Recovery Only</span>
+      <div class="audience-strip">
+        <div class="audience-item">
+          <h3 data-i18n="aud1Title">Policyholders &amp; Families</h3>
+          <p data-i18n="aud1Desc">Support for rejected mediclaim/corporate health claims, heavy bill deductions, reimbursement queries, and GRO/Ombudsman escalations.</p>
         </div>
-        <ul class="checklist-hd">
-          <li>
-            <span class="check-dot">✓</span>
-            <span data-i18n="cardPoint1"><strong>Complimentary Preliminary Check:</strong> We review your rejection letter, short-settlement note, or pending invoices first before onboarding.</span>
-          </li>
-          <li>
-            <span class="check-dot">✓</span>
-            <span data-i18n="cardPoint2"><strong>Clinical &amp; Billing Scrutiny:</strong> Detailed verification of discharge summary, indoor case papers (ICP), investigations, and itemized hospital bills.</span>
-          </li>
-          <li>
-            <span class="check-dot">✓</span>
-            <span data-i18n="cardPoint3"><strong>Structured Escalation:</strong> Representation before TPA/Insurer, Grievance Redressal Officer (GRO), Insurance Ombudsman, or MSME recovery channels.</span>
-          </li>
-          <li>
-            <span class="check-dot">✓</span>
-            <span data-i18n="cardPoint4"><strong>Mandatory CC Tracking:</strong> Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on claim/recovery emails for clear record-keeping.</span>
-          </li>
-        </ul>
-        <div class="hero-card-note" data-i18n="cardNote">
-          <strong>Facilitator Note:</strong> RB Consultancy acts strictly as a facilitator/advisor. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely on the client and document-issuing authorities.
+        <div class="audience-item">
+          <h3 data-i18n="aud2Title">Hospitals &amp; Cashless Desks</h3>
+          <p data-i18n="aud2Desc">End-to-end coordination across pre-authorization, enhancements, TPA deficiency replies, final discharge clearance, and settlement follow-up.</p>
         </div>
-      </aside>
+        <div class="audience-item">
+          <h3 data-i18n="aud3Title">MSMEs &amp; Business Owners</h3>
+          <p data-i18n="aud3Desc">Structured recovery follow-ups, demand correspondence, and statutory recovery support for overdue commercial dues under MSMED Act, 2006.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT US & VISION ================= -->
+  <section class="about-band" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="aboutTag">About Us &amp; Vision</span>
+        <h2 data-i18n="aboutTitle">Practical Claim Expertise &amp; Transparent Facilitation</h2>
+        <p data-i18n="aboutDesc">
+          Led by Principal Consultant Altaf Rangrej, RB Consultancy supports policyholders, hospitals, and MSMEs with structured documentation, audit clarity, and timely escalation.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <h3 data-i18n="aboutHeading">About RB Consultancy</h3>
+          <p data-i18n="aboutP1">
+            RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm operating from Jalgaon. Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.
+          </p>
+          <p data-i18n="aboutP2">
+            We operate strictly as a <strong>Facilitator Only</strong>—never as an insurer, TPA, insurance agent/broker, or court advocate—ensuring every representation stays grounded in clinical facts, policy terms, and regulatory rules.
+          </p>
+          <div class="pill-metrics">
+            <div class="metric-box">
+              <strong>15+ Yrs</strong>
+              <span data-i18n="stat1">Healthcare &amp; Billing Depth</span>
+            </div>
+            <div class="metric-box">
+              <strong>IRDAI 2024</strong>
+              <span data-i18n="stat2">Policyholder Rule Alignment</span>
+            </div>
+            <div class="metric-box">
+              <strong>MSMED 2006</strong>
+              <span data-i18n="stat3">Commercial Due Recovery</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="vision-stack">
+          <article class="vision-stack-card">
+            <h3 data-i18n="visionHeading">Our Vision</h3>
+            <p data-i18n="visionBody">
+              To build a dependable, rule-driven claim recovery and hospital cashless coordination practice where genuine policyholders and healthcare providers are not weighed down by avoidable rejections, unverified deductions, or prolonged payment delays.
+            </p>
+          </article>
+
+          <article class="vision-stack-card">
+            <h3 data-i18n="missionHeading">Our Mission</h3>
+            <p data-i18n="missionBody">
+              To deliver structured preliminary audits, complete documentation discipline, prompt TPA/insurer/GRO/Ombudsman and MSME escalations, and full communication transparency with <code>rbconsultancyjalgaon@gmail.com</code> kept in CC.
+            </p>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -919,10 +1158,10 @@
   <section id="services">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag" data-i18n="srvTag">Specialized Recovery Practice</span>
-        <h2 data-i18n="srvTitle">Our Core Recovery Services</h2>
+        <span class="section-tag" data-i18n="srvTag">Core Recovery &amp; RCM Practice</span>
+        <h2 data-i18n="srvTitle">Recovery &amp; Hospital Cashless Solutions</h2>
         <p data-i18n="srvDesc">
-          We focus strictly on claim and receivable recovery so every file receives thorough technical preparation and timely follow-up.
+          Focused services designed to recover stuck claim or commercial money and keep hospital cashless approvals moving smoothly.
         </p>
       </div>
 
@@ -933,15 +1172,15 @@
             <div class="icon-badge">01</div>
             <h3 data-i18n="srv1Title">Rejected &amp; Short-Settled Health Claims</h3>
             <p data-i18n="srv1Desc">
-              Thorough review and point-by-point rebuttal for mediclaim or corporate health claims that were wrongly rejected, delayed, or settled with heavy deductions.
+              Detailed clinical and billing audit with point-by-point rebuttals for mediclaim or corporate health claims that were repudiated, delayed, or settled with heavy deductions.
             </p>
             <ul class="service-points">
-              <li data-i18n="srv1P1">Audit of discharge summary, ICP &amp; deduction sheet</li>
-              <li data-i18n="srv1P2">Reconsideration &amp; GRO escalation representations</li>
-              <li data-i18n="srv1P3">Insurance Ombudsman filing &amp; hearing preparation</li>
+              <li data-i18n="srv1P1">Review of discharge summary, ICP &amp; deduction matrix</li>
+              <li data-i18n="srv1P2">Reconsideration &amp; Grievance Redressal Officer (GRO) escalation</li>
+              <li data-i18n="srv1P3">Insurance Ombudsman complaint preparation &amp; follow-up</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-soft btn-sm" data-i18n="srv1Cta">Discuss Rejected Claim</a>
+          <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20want%20to%20discuss%20a%20rejected%20or%20short-settled%20health%20insurance%20claim." target="_blank" rel="noopener" class="btn btn-soft btn-sm" data-i18n="srv1Cta">Discuss Rejected Claim</a>
         </article>
 
         <!-- Service 2 -->
@@ -950,15 +1189,15 @@
             <div class="icon-badge">02</div>
             <h3 data-i18n="srv2Title">Fresh Reimbursement &amp; Query Handling</h3>
             <p data-i18n="srv2Desc">
-              Pre-submission document checking and structured replies to TPA/insurer queries in line with IRDAI (Protection of Policyholders' Interests) Regulations, 2024.
+              Pre-submission document scrutiny and consolidated responses to TPA/insurer queries aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024.
             </p>
             <ul class="service-points">
-              <li data-i18n="srv2P1">Missing paper check &amp; billing clarity review</li>
-              <li data-i18n="srv2P2">Consolidated response to insurer/TPA queries</li>
-              <li data-i18n="srv2P3">Single-sided A4 submission &amp; CC record discipline</li>
+              <li data-i18n="srv2P1">Deficiency check &amp; clinical/tariff alignment</li>
+              <li data-i18n="srv2P2">Structured single-window reply to insurer/TPA queries</li>
+              <li data-i18n="srv2P3">Single-sided A4 print standard &amp; mandatory CC tracking</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-soft btn-sm" data-i18n="srv2Cta">Check Reimbursement File</a>
+          <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20need%20help%20with%20a%20fresh%20reimbursement%20claim%20or%20TPA%20query." target="_blank" rel="noopener" class="btn btn-soft btn-sm" data-i18n="srv2Cta">Check Reimbursement File</a>
         </article>
 
         <!-- Service 3 -->
@@ -967,16 +1206,94 @@
             <div class="icon-badge">03</div>
             <h3 data-i18n="srv3Title">MSME &amp; Commercial Payment Recovery</h3>
             <p data-i18n="srv3Desc">
-              Organized follow-up, demand correspondence, and statutory recovery facilitation for overdue business bills under the MSMED Act, 2006 and contract law.
+              Systematic follow-up, demand notices, and recovery facilitation for overdue trade and service invoices under the MSMED Act, 2006 and Indian contract law.
             </p>
             <ul class="service-points">
-              <li data-i18n="srv3P1">Invoice, purchase order &amp; ledger reconciliation</li>
-              <li data-i18n="srv3P2">Structured demand notices &amp; MSME recovery steps</li>
-              <li data-i18n="srv3P3">Clear terms on processing &amp; success-linked fees</li>
+              <li data-i18n="srv3P1">Invoice, PO, delivery proof &amp; ledger reconciliation</li>
+              <li data-i18n="srv3P2">Demand correspondence &amp; MSME recovery workflows</li>
+              <li data-i18n="srv3P3">Clear processing &amp; success-linked fee structure</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-soft btn-sm" data-i18n="srv3Cta">Start Due Recovery</a>
+          <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20want%20to%20start%20MSME%20or%20commercial%20overdue%20payment%20recovery." target="_blank" rel="noopener" class="btn btn-soft btn-sm" data-i18n="srv3Cta">Start Due Recovery</a>
         </article>
+
+        <!-- Service 4 -->
+        <article class="service-card">
+          <div>
+            <div class="icon-badge">04</div>
+            <h3 data-i18n="srv4Title">Hospital TPA &amp; Cashless Desk Summary</h3>
+            <p data-i18n="srv4Desc">
+              Dedicated facilitation support for hospital cashless desks from admission pre-authorization and interim enhancements to discharge clearance and settlement follow-up.
+            </p>
+            <ul class="service-points">
+              <li data-i18n="srv4P1">Pre-auth &amp; enhancement coordination with clinical records</li>
+              <li data-i18n="srv4P2">TPA query responses &amp; final discharge bill review</li>
+              <li data-i18n="srv4P3">Settlement &amp; short-paid deduction tracking</li>
+            </ul>
+          </div>
+          <a href="#cashless" class="btn btn-soft btn-sm" data-i18n="srv4Cta">See Full Cashless Desk</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= END-TO-END CASHLESS MANAGEMENT ================= -->
+  <section class="cashless-band" id="cashless">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" style="background: rgba(56,189,248,0.16); color: #7dd3fc;" data-i18n="clTag">Hospital Cashless Desk</span>
+        <h2 data-i18n="clTitle">End-to-End Cashless Management of Hospital TPA &amp; Cashless Desk</h2>
+        <p data-i18n="clDesc">
+          Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly.
+        </p>
+      </div>
+
+      <div class="cashless-grid">
+        <div class="cashless-card">
+          <h3 data-i18n="cl1Title">1. Pre-Auth &amp; Admission Desk</h3>
+          <p data-i18n="cl1Desc">
+            Standardizing initial cashless submissions so TPA portals receive complete clinical and policy details upfront.
+          </p>
+          <ul>
+            <li data-i18n="cl1P1">Policy &amp; TPA eligibility / room-category check</li>
+            <li data-i18n="cl1P2">Accurate diagnosis, line of treatment &amp; estimated cost</li>
+            <li data-i18n="cl1P3">Prompt follow-up on initial approval &amp; co-pay/sub-limit notes</li>
+          </ul>
+        </div>
+
+        <div class="cashless-card">
+          <h3 data-i18n="cl2Title">2. Enhancements &amp; TPA Queries</h3>
+          <p data-i18n="cl2Desc">
+            Keeping ward/ICU extensions and clinical updates aligned with indoor case records so approvals do not stall mid-stay.
+          </p>
+          <ul>
+            <li data-i18n="cl2P1">Timely enhancement requests for extended stay or procedures</li>
+            <li data-i18n="cl2P2">Structured clinical &amp; billing replies to TPA deficiency queries</li>
+            <li data-i18n="cl2P3">Preventing mid-treatment cashless denials or avoidable shifts</li>
+          </ul>
+        </div>
+
+        <div class="cashless-card">
+          <h3 data-i18n="cl3Title">3. Final Discharge &amp; Settlement</h3>
+          <p data-i18n="cl3Desc">
+            Streamlining final bill submission at discharge and reconciling sanctioned amounts against TPA settlement advice.
+          </p>
+          <ul>
+            <li data-i18n="cl3P1">Final bill, discharge summary &amp; investigation packet check</li>
+            <li data-i18n="cl3P2">Final cashless approval &amp; patient balance clarity at discharge</li>
+            <li data-i18n="cl3P3">Post-discharge deduction &amp; settlement tracking</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cashless-scope-note" data-i18n="clScope">
+        <strong>Desk Facilitation Scope:</strong> RB Consultancy works as a facilitator/advisor alongside the hospital's cashless/billing team and patient/policyholder—not as a TPA or insurance company.
+      </div>
+
+      <div style="text-align: center;">
+        <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20we%20would%20like%20to%20discuss%20Hospital%20TPA%20and%20Cashless%20Desk%20management%20with%20RB%20Consultancy." target="_blank" rel="noopener" class="btn btn-glow" data-i18n="clCta">
+          Connect for Hospital Cashless Desk Setup →
+        </a>
       </div>
     </div>
   </section>
@@ -986,9 +1303,9 @@
     <div class="container">
       <div class="section-head">
         <span class="section-tag" data-i18n="procTag">Step-by-Step Workflow</span>
-        <h2 data-i18n="procTitle">How We Handle Your Recovery File</h2>
+        <h2 data-i18n="procTitle">How We Handle Your File</h2>
         <p data-i18n="procDesc">
-          A clear, transparent four-step process from initial review to final escalation and closure.
+          A clear, transparent four-step process from initial review to final escalation, discharge, or closure.
         </p>
       </div>
 
@@ -997,28 +1314,28 @@
           <span class="step-num" data-i18n="step1Num">STEP 01</span>
           <h3 data-i18n="step1Title">Free Preliminary Audit</h3>
           <p data-i18n="step1Desc">
-            Send your policy/rejection letter or pending bill details for an initial feasibility and gap check at no upfront charge.
+            Send your claim, rejection letter, pending bill, or cashless workflow details for an initial check at no upfront cost.
           </p>
         </div>
         <div class="step-card">
           <span class="step-num" data-i18n="step2Num">STEP 02</span>
           <h3 data-i18n="step2Title">Authorization &amp; Onboarding</h3>
           <p data-i18n="step2Desc">
-            Complete Authorization-cum-NOA, fee terms, and mandatory CC registration so we can officially represent your file.
+            Complete Authorization-cum-NOA or desk coordination terms with clear fee rules and mandatory CC registration.
           </p>
         </div>
         <div class="step-card">
           <span class="step-num" data-i18n="step3Num">STEP 03</span>
-          <h3 data-i18n="step3Title">Technical Rebuttal &amp; Filing</h3>
+          <h3 data-i18n="step3Title">Technical Audit &amp; Filing</h3>
           <p data-i18n="step3Desc">
-            We prepare a clear, evidence-backed clinical, billing, or commercial representation addressing each objection.
+            We prepare organized clinical, billing, pre-auth/query, or commercial representations backed by supporting records.
           </p>
         </div>
         <div class="step-card">
           <span class="step-num" data-i18n="step4Num">STEP 04</span>
           <h3 data-i18n="step4Title">Escalation &amp; Settlement</h3>
           <p data-i18n="step4Desc">
-            Follow up with the TPA/Insurer/GRO/Ombudsman or recovery forum and track settlement through to closure.
+            Follow up with TPA/Insurer/GRO/Ombudsman, hospital desk, or recovery forum and track settlement through to closure.
           </p>
         </div>
       </div>
@@ -1027,21 +1344,30 @@
         <h3 data-i18n="docsTitle">Helpful Documents Checklist Before You Reach Out</h3>
         <div class="docs-grid">
           <div class="docs-col">
-            <h4 data-i18n="docsHealthHead">For Health Insurance Claims</h4>
+            <h4 data-i18n="docsHealthHead">For Health Claim Recovery</h4>
             <ul>
-              <li data-i18n="docsH1">Policy copy, health card / e-card &amp; claim intimation / CCN details</li>
-              <li data-i18n="docsH2">Rejection letter, short-settlement sheet, or query letter from TPA/Insurer</li>
-              <li data-i18n="docsH3">Discharge summary, indoor case papers (ICP) &amp; doctor's prescriptions</li>
-              <li data-i18n="docsH4">Final hospital bill, itemized break-up, lab/scan reports &amp; payment receipts</li>
+              <li data-i18n="docsH1">Policy copy, health card / e-card &amp; claim / CCN number</li>
+              <li data-i18n="docsH2">Rejection letter, deduction sheet, or query letter from TPA/Insurer</li>
+              <li data-i18n="docsH3">Discharge summary, indoor case papers (ICP) &amp; doctor's notes</li>
+              <li data-i18n="docsH4">Final hospital bill, itemized break-up, reports &amp; payment receipts</li>
+            </ul>
+          </div>
+          <div class="docs-col">
+            <h4 data-i18n="docsCashlessHead">For Hospital TPA &amp; Cashless Desk</h4>
+            <ul>
+              <li data-i18n="docsC1">Empanelled TPA/insurer list &amp; active cashless portal status</li>
+              <li data-i18n="docsC2">Pre-auth forms, enhancement letters &amp; pending TPA query logs</li>
+              <li data-i18n="docsC3">IPD billing format, discharge summary &amp; investigation sheets</li>
+              <li data-i18n="docsC4">Settlement advices, TDS statements &amp; short-paid claim trackers</li>
             </ul>
           </div>
           <div class="docs-col">
             <h4 data-i18n="docsMsmeHead">For MSME &amp; Commercial Dues</h4>
             <ul>
-              <li data-i18n="docsM1">Udyam Registration certificate &amp; GST/business details (where applicable)</li>
-              <li data-i18n="docsM2">Tax invoices, challans / proof of delivery &amp; purchase order / agreement</li>
-              <li data-i18n="docsM3">Statement of account / ledger showing overdue principal &amp; part-payments</li>
-              <li data-i18n="docsM4">Email, WhatsApp, or written payment reminders sent to the buyer/party</li>
+              <li data-i18n="docsM1">Udyam Registration certificate &amp; GST/business details</li>
+              <li data-i18n="docsM2">Tax invoices, challans / delivery proof &amp; PO / agreement</li>
+              <li data-i18n="docsM3">Account statement / ledger showing overdue &amp; part-payments</li>
+              <li data-i18n="docsM4">Email, WhatsApp, or written payment reminders sent to buyer</li>
             </ul>
           </div>
         </div>
@@ -1056,15 +1382,15 @@
         <span class="section-tag" data-i18n="govTag">Compliance &amp; Clarity</span>
         <h2 data-i18n="govTitle">Important Terms &amp; Common Questions</h2>
         <p data-i18n="govDesc">
-          Clear rules on our facilitator role, document responsibility, and how recovery matters proceed.
+          Clear rules on our facilitator role, document responsibility, and how recovery and cashless matters proceed.
         </p>
       </div>
 
       <div class="gov-grid">
         <div class="gov-panel">
-          <h3 data-i18n="govLeftTitle">Facilitator-Only Role</h3>
+          <h3 data-i18n="govLeftTitle">Facilitator-Only Role &amp; Scope</h3>
           <p data-i18n="govLeftIntro">
-            RB Consultancy works strictly as a claim and recovery facilitator and technical consultant. We are not an insurance company, TPA, insurance agent/broker, or court advocate.
+            RB Consultancy works strictly as a claim/recovery facilitator and technical consultant. We do not sell insurance policies, issue TPA cards, or act as a court advocate.
           </p>
           <ul class="gov-list">
             <li data-i18n="govLeft1">Aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024 and applicable recovery laws.</li>
@@ -1081,7 +1407,7 @@
           <ul class="gov-list">
             <li data-i18n="govRight1">Responsibility for primary generation, genuineness, and accuracy of all documents rests solely on the client and document-issuing authorities.</li>
             <li data-i18n="govRight2">All legal and financial liabilities arising from submitted records or client non-compliance rest solely on the client and issuing authorities.</li>
-            <li data-i18n="govRight3">Claim approvals, deduction reversals, or payment recoveries depend on merits, policy terms, and adjudicating/paying authorities.</li>
+            <li data-i18n="govRight3">Claim approvals, deduction reversals, cashless sanctions, or payment recoveries depend on merits, policy terms, and paying/adjudicating authorities.</li>
           </ul>
         </div>
       </div>
@@ -1094,9 +1420,9 @@
           </p>
         </div>
         <div class="faq-item">
-          <h4 data-i18n="faq2Q">2. Do I need to visit Jalgaon in person to start a review?</h4>
+          <h4 data-i18n="faq2Q">2. How does end-to-end hospital TPA and cashless desk support work?</h4>
           <p data-i18n="faq2A">
-            No. You can share clear scanned copies or photos of your claim/invoice papers first via email or WhatsApp for a complimentary preliminary review before deciding to proceed.
+            We support hospital cashless workflows across pre-authorization, enhancement, TPA deficiency query replies, final discharge clearance, and settlement/deduction follow-up so your team saves time and reduces rejections.
           </p>
         </div>
         <div class="faq-item">
@@ -1108,7 +1434,7 @@
         <div class="faq-item">
           <h4 data-i18n="faq4Q">4. Why is keeping rbconsultancyjalgaon@gmail.com in CC important?</h4>
           <p data-i18n="faq4A">
-            Keeping our official email in CC ensures every query, acknowledgment, or reply from the TPA, insurer, or counterparty is recorded on time without missed follow-up windows.
+            Keeping our official email in CC ensures every query, pre-auth/enhancement update, or reply from the TPA, insurer, or counterparty is logged on time without missed follow-up windows.
           </p>
         </div>
       </div>
@@ -1120,16 +1446,19 @@
     <div class="container">
       <div class="contact-box">
         <div>
-          <span class="section-tag" style="background: rgba(56,189,248,0.16); color: #7dd3fc;" data-i18n="conTag">Direct Recovery Desk</span>
-          <h2 data-i18n="conTitle">Share Your Claim or Due Details for Initial Review</h2>
+          <span class="section-tag" style="background: rgba(56,189,248,0.16); color: #7dd3fc;" data-i18n="conTag">Direct Desk</span>
+          <h2 data-i18n="conTitle">Share Your Claim, Due, or Cashless Desk Details</h2>
           <p data-i18n="conDesc">
-            Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy (Jalgaon &amp; Erandol) via WhatsApp or email to start with a complimentary preliminary check.
+            Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy (Jalgaon) via WhatsApp or email to start with a complimentary preliminary check.
           </p>
+          <div class="mail-tip" data-i18n="mailTip">
+            <strong>Email Tip:</strong> Include your Policy/Claim/CCN number or Invoice/PO reference in the subject line and keep <code>rbconsultancyjalgaon@gmail.com</code> in CC.
+          </div>
           <div class="hero-actions" style="margin-bottom: 0;">
-            <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20want%20to%20share%20details%20for%20a%20recovery%20case%20review%20with%20RB%20Consultancy." target="_blank" rel="noopener" class="btn btn-glow" data-i18n="conBtnWa">
+            <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20want%20to%20share%20details%20for%20a%20recovery%20or%20cashless%20desk%20review%20with%20RB%20Consultancy." target="_blank" rel="noopener" class="btn btn-glow" data-i18n="conBtnWa">
               WhatsApp +91 93255 64770
             </a>
-            <a href="mailto:rbconsultancyjalgaon@gmail.com?subject=RB%20Consultancy%20-%20Recovery%20Case%20Review" class="btn btn-glass" data-i18n="conBtnMail">
+            <a href="mailto:rbconsultancyjalgaon@gmail.com?subject=RB%20Consultancy%20-%20Recovery%20%26%20Cashless%20Desk%20Inquiry%20%5BPolicy%2FClaim%2FInvoice%20No.%5D" class="btn btn-glass" data-i18n="conBtnMail">
               Email rbconsultancyjalgaon@gmail.com
             </a>
           </div>
@@ -1178,140 +1507,214 @@
     const TRANSLATIONS = {
       en: {
         brandSub: "Clear Claim | Secure Cash Flow • UDYAM-MH-14-0183662",
+        navAbout: "About & Vision",
         navServices: "Recovery Services",
+        navCashless: "TPA & Cashless Desk",
         navProcess: "Process & Docs",
         navGov: "Rules & FAQ",
         navContact: "Contact",
         navCta: "Free File Review",
-        heroPill: "<span>◆</span> Dedicated Claim &amp; Payment Recovery Desk • Jalgaon &amp; Erandol",
-        heroTitle: 'Recover <span class="gradient-text">Rejected Health Claims</span> &amp; Overdue MSME Dues',
-        heroLead: "RB Consultancy works exclusively on health insurance claim audits, insurer/TPA grievance &amp; Ombudsman escalations, and delayed MSME/commercial payment recovery—guided by IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.",
+        heroPill: "<span>◆</span> Claim Recovery, MSME Dues &amp; Hospital Cashless Desk • Jalgaon",
+        heroTitle: 'Recover <span class="gradient-text">Rejected Health Claims</span>, Overdue Dues &amp; Streamline <span class="gradient-text">Cashless Desk</span>',
+        heroLead: "RB Consultancy provides dedicated claim and payment recovery facilitation alongside end-to-end hospital TPA and cashless desk management—aligned with IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.",
         heroBtnPrimary: "Start Recovery Review →",
-        heroBtnSecondary: "View Recovery Services",
+        heroBtnSecondary: "Explore Cashless Desk",
         trustLeadLabel: "Principal Consultant:",
         trustUdyamLabel: "MSME Udyam:",
         trustRoleLabel: "Capacity:",
         trustRoleVal: "Facilitator Only",
-        cardTitle: "Recovery Desk Standard",
-        cardBadge: "Recovery Only",
-        cardPoint1: "<strong>Complimentary Preliminary Check:</strong> We review your rejection letter, short-settlement note, or pending invoices first before onboarding.",
-        cardPoint2: "<strong>Clinical &amp; Billing Scrutiny:</strong> Detailed verification of discharge summary, indoor case papers (ICP), investigations, and itemized hospital bills.",
-        cardPoint3: "<strong>Structured Escalation:</strong> Representation before TPA/Insurer, Grievance Redressal Officer (GRO), Insurance Ombudsman, or MSME recovery channels.",
-        cardPoint4: "<strong>Mandatory CC Tracking:</strong> Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on claim/recovery emails for clear record-keeping.",
+        cardTitle: "Recovery & Cashless Standard",
+        cardBadge: "Active Desk",
+        cardPoint1: "<strong>Complimentary Preliminary Check:</strong> Initial document and feasibility review before onboarding any recovery or cashless file.",
+        cardPoint2: "<strong>Clinical &amp; Billing Audit:</strong> Thorough review of discharge summaries, indoor case papers (ICP), diagnostic reports, and itemized bills.",
+        cardPoint3: "<strong>End-to-End Hospital Cashless Desk:</strong> Pre-authorization, enhancement, query rebuttal, discharge approval, and settlement follow-up.",
+        cardPoint4: "<strong>Mandatory CC Tracking:</strong> Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official correspondence for audit clarity.",
         cardNote: "<strong>Facilitator Note:</strong> RB Consultancy acts strictly as a facilitator/advisor. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely on the client and document-issuing authorities.",
-        srvTag: "Specialized Recovery Practice",
-        srvTitle: "Our Core Recovery Services",
-        srvDesc: "We focus strictly on claim and receivable recovery so every file receives thorough technical preparation and timely follow-up.",
-        srv1Title: "Rejected &amp; Short-Settled Health Claims",
-        srv1Desc: "Thorough review and point-by-point rebuttal for mediclaim or corporate health claims that were wrongly rejected, delayed, or settled with heavy deductions.",
-        srv1P1: "Audit of discharge summary, ICP &amp; deduction sheet",
-        srv1P2: "Reconsideration &amp; GRO escalation representations",
-        srv1P3: "Insurance Ombudsman filing &amp; hearing preparation",
+        aud1Title: "Policyholders & Families",
+        aud1Desc: "Support for rejected mediclaim/corporate health claims, heavy bill deductions, reimbursement queries, and GRO/Ombudsman escalations.",
+        aud2Title: "Hospitals & Cashless Desks",
+        aud2Desc: "End-to-end coordination across pre-authorization, enhancements, TPA deficiency replies, final discharge clearance, and settlement follow-up.",
+        aud3Title: "MSMEs & Business Owners",
+        aud3Desc: "Structured recovery follow-ups, demand correspondence, and statutory recovery support for overdue commercial dues under MSMED Act, 2006.",
+        aboutTag: "About Us & Vision",
+        aboutTitle: "Practical Claim Expertise & Transparent Facilitation",
+        aboutDesc: "Led by Principal Consultant Altaf Rangrej, RB Consultancy supports policyholders, hospitals, and MSMEs with structured documentation, audit clarity, and timely escalation.",
+        aboutHeading: "About RB Consultancy",
+        aboutP1: "RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm operating from Jalgaon. Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.",
+        aboutP2: "We operate strictly as a <strong>Facilitator Only</strong>—never as an insurer, TPA, insurance agent/broker, or court advocate—ensuring every representation stays grounded in clinical facts, policy terms, and regulatory rules.",
+        stat1: "Healthcare & Billing Depth",
+        stat2: "Policyholder Rule Alignment",
+        stat3: "Commercial Due Recovery",
+        visionHeading: "Our Vision",
+        visionBody: "To build a dependable, rule-driven claim recovery and hospital cashless coordination practice where genuine policyholders and healthcare providers are not weighed down by avoidable rejections, unverified deductions, or prolonged payment delays.",
+        missionHeading: "Our Mission",
+        missionBody: "To deliver structured preliminary audits, complete documentation discipline, prompt TPA/insurer/GRO/Ombudsman and MSME escalations, and full communication transparency with <code>rbconsultancyjalgaon@gmail.com</code> kept in CC.",
+        srvTag: "Core Recovery & RCM Practice",
+        srvTitle: "Recovery & Hospital Cashless Solutions",
+        srvDesc: "Focused services designed to recover stuck claim or commercial money and keep hospital cashless approvals moving smoothly.",
+        srv1Title: "Rejected & Short-Settled Health Claims",
+        srv1Desc: "Detailed clinical and billing audit with point-by-point rebuttals for mediclaim or corporate health claims that were repudiated, delayed, or settled with heavy deductions.",
+        srv1P1: "Review of discharge summary, ICP & deduction matrix",
+        srv1P2: "Reconsideration & Grievance Redressal Officer (GRO) escalation",
+        srv1P3: "Insurance Ombudsman complaint preparation & follow-up",
         srv1Cta: "Discuss Rejected Claim",
-        srv2Title: "Fresh Reimbursement &amp; Query Handling",
-        srv2Desc: "Pre-submission document checking and structured replies to TPA/insurer queries in line with IRDAI (Protection of Policyholders' Interests) Regulations, 2024.",
-        srv2P1: "Missing paper check &amp; billing clarity review",
-        srv2P2: "Consolidated response to insurer/TPA queries",
-        srv2P3: "Single-sided A4 submission &amp; CC record discipline",
+        srv2Title: "Fresh Reimbursement & Query Handling",
+        srv2Desc: "Pre-submission document scrutiny and consolidated responses to TPA/insurer queries aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024.",
+        srv2P1: "Deficiency check & clinical/tariff alignment",
+        srv2P2: "Structured single-window reply to insurer/TPA queries",
+        srv2P3: "Single-sided A4 print standard & mandatory CC tracking",
         srv2Cta: "Check Reimbursement File",
-        srv3Title: "MSME &amp; Commercial Payment Recovery",
-        srv3Desc: "Organized follow-up, demand correspondence, and statutory recovery facilitation for overdue business bills under the MSMED Act, 2006 and contract law.",
-        srv3P1: "Invoice, purchase order &amp; ledger reconciliation",
-        srv3P2: "Structured demand notices &amp; MSME recovery steps",
-        srv3P3: "Clear terms on processing &amp; success-linked fees",
+        srv3Title: "MSME & Commercial Payment Recovery",
+        srv3Desc: "Systematic follow-up, demand notices, and recovery facilitation for overdue trade and service invoices under the MSMED Act, 2006 and Indian contract law.",
+        srv3P1: "Invoice, PO, delivery proof & ledger reconciliation",
+        srv3P2: "Demand correspondence & MSME recovery workflows",
+        srv3P3: "Clear processing & success-linked fee structure",
         srv3Cta: "Start Due Recovery",
+        srv4Title: "Hospital TPA & Cashless Desk Summary",
+        srv4Desc: "Dedicated facilitation support for hospital cashless desks from admission pre-authorization and interim enhancements to discharge clearance and settlement follow-up.",
+        srv4P1: "Pre-auth & enhancement coordination with clinical records",
+        srv4P2: "TPA query responses & final discharge bill review",
+        srv4P3: "Settlement & short-paid deduction tracking",
+        srv4Cta: "See Full Cashless Desk",
+        clTag: "Hospital Cashless Desk",
+        clTitle: "End-to-End Cashless Management of Hospital TPA & Cashless Desk",
+        clDesc: "Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly.",
+        cl1Title: "1. Pre-Auth & Admission Desk",
+        cl1Desc: "Standardizing initial cashless submissions so TPA portals receive complete clinical and policy details upfront.",
+        cl1P1: "Policy & TPA eligibility / room-category check",
+        cl1P2: "Accurate diagnosis, line of treatment & estimated cost",
+        cl1P3: "Prompt follow-up on initial approval & co-pay/sub-limit notes",
+        cl2Title: "2. Enhancements & TPA Queries",
+        cl2Desc: "Keeping ward/ICU extensions and clinical updates aligned with indoor case records so approvals do not stall mid-stay.",
+        cl2P1: "Timely enhancement requests for extended stay or procedures",
+        cl2P2: "Structured clinical & billing replies to TPA deficiency queries",
+        cl2P3: "Preventing mid-treatment cashless denials or avoidable shifts",
+        cl3Title: "3. Final Discharge & Settlement",
+        cl3Desc: "Streamlining final bill submission at discharge and reconciling sanctioned amounts against TPA settlement advice.",
+        cl3P1: "Final bill, discharge summary & investigation packet check",
+        cl3P2: "Final cashless approval & patient balance clarity at discharge",
+        cl3P3: "Post-discharge deduction & settlement tracking",
+        clScope: "<strong>Desk Facilitation Scope:</strong> RB Consultancy works as a facilitator/advisor alongside the hospital's cashless/billing team and patient/policyholder—not as a TPA or insurance company.",
+        clCta: "Connect for Hospital Cashless Desk Setup →",
         procTag: "Step-by-Step Workflow",
-        procTitle: "How We Handle Your Recovery File",
-        procDesc: "A clear, transparent four-step process from initial review to final escalation and closure.",
+        procTitle: "How We Handle Your File",
+        procDesc: "A clear, transparent four-step process from initial review to final escalation, discharge, or closure.",
         step1Num: "STEP 01",
         step1Title: "Free Preliminary Audit",
-        step1Desc: "Send your policy/rejection letter or pending bill details for an initial feasibility and gap check at no upfront charge.",
+        step1Desc: "Send your claim, rejection letter, pending bill, or cashless workflow details for an initial check at no upfront cost.",
         step2Num: "STEP 02",
-        step2Title: "Authorization &amp; Onboarding",
-        step2Desc: "Complete Authorization-cum-NOA, fee terms, and mandatory CC registration so we can officially represent your file.",
+        step2Title: "Authorization & Onboarding",
+        step2Desc: "Complete Authorization-cum-NOA or desk coordination terms with clear fee rules and mandatory CC registration.",
         step3Num: "STEP 03",
-        step3Title: "Technical Rebuttal &amp; Filing",
-        step3Desc: "We prepare a clear, evidence-backed clinical, billing, or commercial representation addressing each objection.",
+        step3Title: "Technical Audit & Filing",
+        step3Desc: "We prepare organized clinical, billing, pre-auth/query, or commercial representations backed by supporting records.",
         step4Num: "STEP 04",
-        step4Title: "Escalation &amp; Settlement",
-        step4Desc: "Follow up with the TPA/Insurer/GRO/Ombudsman or recovery forum and track settlement through to closure.",
+        step4Title: "Escalation & Settlement",
+        step4Desc: "Follow up with TPA/Insurer/GRO/Ombudsman, hospital desk, or recovery forum and track settlement through to closure.",
         docsTitle: "Helpful Documents Checklist Before You Reach Out",
-        docsHealthHead: "For Health Insurance Claims",
-        docsH1: "Policy copy, health card / e-card &amp; claim intimation / CCN details",
-        docsH2: "Rejection letter, short-settlement sheet, or query letter from TPA/Insurer",
-        docsH3: "Discharge summary, indoor case papers (ICP) &amp; doctor's prescriptions",
-        docsH4: "Final hospital bill, itemized break-up, lab/scan reports &amp; payment receipts",
-        docsMsmeHead: "For MSME &amp; Commercial Dues",
-        docsM1: "Udyam Registration certificate &amp; GST/business details (where applicable)",
-        docsM2: "Tax invoices, challans / proof of delivery &amp; purchase order / agreement",
-        docsM3: "Statement of account / ledger showing overdue principal &amp; part-payments",
-        docsM4: "Email, WhatsApp, or written payment reminders sent to the buyer/party",
-        govTag: "Compliance &amp; Clarity",
-        govTitle: "Important Terms &amp; Common Questions",
-        govDesc: "Clear rules on our facilitator role, document responsibility, and how recovery matters proceed.",
-        govLeftTitle: "Facilitator-Only Role",
-        govLeftIntro: "RB Consultancy works strictly as a claim and recovery facilitator and technical consultant. We are not an insurance company, TPA, insurance agent/broker, or court advocate.",
+        docsHealthHead: "For Health Claim Recovery",
+        docsH1: "Policy copy, health card / e-card & claim / CCN number",
+        docsH2: "Rejection letter, deduction sheet, or query letter from TPA/Insurer",
+        docsH3: "Discharge summary, indoor case papers (ICP) & doctor's notes",
+        docsH4: "Final hospital bill, itemized break-up, reports & payment receipts",
+        docsCashlessHead: "For Hospital TPA & Cashless Desk",
+        docsC1: "Empanelled TPA/insurer list & active cashless portal status",
+        docsC2: "Pre-auth forms, enhancement letters & pending TPA query logs",
+        docsC3: "IPD billing format, discharge summary & investigation sheets",
+        docsC4: "Settlement advices, TDS statements & short-paid claim trackers",
+        docsMsmeHead: "For MSME & Commercial Dues",
+        docsM1: "Udyam Registration certificate & GST/business details",
+        docsM2: "Tax invoices, challans / delivery proof & PO / agreement",
+        docsM3: "Account statement / ledger showing overdue & part-payments",
+        docsM4: "Email, WhatsApp, or written payment reminders sent to buyer",
+        govTag: "Compliance & Clarity",
+        govTitle: "Important Terms & Common Questions",
+        govDesc: "Clear rules on our facilitator role, document responsibility, and how recovery and cashless matters proceed.",
+        govLeftTitle: "Facilitator-Only Role & Scope",
+        govLeftIntro: "RB Consultancy works strictly as a claim/recovery facilitator and technical consultant. We do not sell insurance policies, issue TPA cards, or act as a court advocate.",
         govLeft1: "Aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024 and applicable recovery laws.",
         govLeft2: "Please keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on all claim/recovery emails.",
         govLeft3: "Physical papers for formal submissions are prepared strictly single-sided on A4 sheets.",
-        govRightTitle: "Document &amp; Legal Liability Disclaimer",
+        govRightTitle: "Document & Legal Liability Disclaimer",
         govRightIntro: "RB Consultancy is a Facilitator Only. Our audit and representations rely on records furnished by the client and issuing institutions.",
         govRight1: "Responsibility for primary generation, genuineness, and accuracy of all documents rests solely on the client and document-issuing authorities.",
         govRight2: "All legal and financial liabilities arising from submitted records or client non-compliance rest solely on the client and issuing authorities.",
-        govRight3: "Claim approvals, deduction reversals, or payment recoveries depend on merits, policy terms, and adjudicating/paying authorities.",
+        govRight3: "Claim approvals, deduction reversals, cashless sanctions, or payment recoveries depend on merits, policy terms, and paying/adjudicating authorities.",
         faq1Q: "1. Can you help if my health claim was partly paid with heavy deductions?",
         faq1A: "Yes. Short-settled claims where room rent, co-pay, consumables, or treatment charges were deducted can be audited against policy clauses and clinical records for reconsideration or GRO/Ombudsman escalation.",
-        faq2Q: "2. Do I need to visit Jalgaon in person to start a review?",
-        faq2A: "No. You can share clear scanned copies or photos of your claim/invoice papers first via email or WhatsApp for a complimentary preliminary review before deciding to proceed.",
+        faq2Q: "2. How does end-to-end hospital TPA and cashless desk support work?",
+        faq2A: "We support hospital cashless workflows across pre-authorization, enhancement, TPA deficiency query replies, final discharge clearance, and settlement/deduction follow-up so your team saves time and reduces rejections.",
         faq3Q: "3. What types of commercial payment delays do you take up?",
         faq3A: "We assist eligible MSMEs and business claimants with overdue trade receivables, pending supply/service invoices, and structured recovery follow-ups under the MSMED Act, 2006.",
         faq4Q: "4. Why is keeping rbconsultancyjalgaon@gmail.com in CC important?",
-        faq4A: "Keeping our official email in CC ensures every query, acknowledgment, or reply from the TPA, insurer, or counterparty is recorded on time without missed follow-up windows.",
-        conTag: "Direct Recovery Desk",
-        conTitle: "Share Your Claim or Due Details for Initial Review",
-        conDesc: "Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy (Jalgaon &amp; Erandol) via WhatsApp or email to start with a complimentary preliminary check.",
+        faq4A: "Keeping our official email in CC ensures every query, pre-auth/enhancement update, or reply from the TPA, insurer, or counterparty is logged on time without missed follow-up windows.",
+        conTag: "Direct Desk",
+        conTitle: "Share Your Claim, Due, or Cashless Desk Details",
+        conDesc: "Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy (Jalgaon) via WhatsApp or email to start with a complimentary preliminary check.",
+        mailTip: "<strong>Email Tip:</strong> Include your Policy/Claim/CCN number or Invoice/PO reference in the subject line and keep <code>rbconsultancyjalgaon@gmail.com</code> in CC.",
         conBtnWa: "WhatsApp +91 93255 64770",
         conBtnMail: "Email rbconsultancyjalgaon@gmail.com",
-        metaFirm: "Consultancy &amp; Udyam",
+        metaFirm: "Consultancy & Udyam",
         metaAddr: "Office Address",
         metaPhone: "Phone / WhatsApp",
         metaEmail: "Official Email",
         footBrand: "RB Consultancy • Clear Claim | Secure Cash Flow",
-        footDisclaimer: "Facilitator Only. Document &amp; legal liabilities rest solely on Client and document-issuing authorities."
+        footDisclaimer: "Facilitator Only. Document & legal liabilities rest solely on Client and document-issuing authorities."
       },
       mr: {
         brandSub: "Clear Claim | Secure Cash Flow • UDYAM-MH-14-0183662",
+        navAbout: "आमच्याबद्दल व व्हिजन",
         navServices: "रिकव्हरी सेवा",
+        navCashless: "TPA व कॅशलेस डेस्क",
         navProcess: "प्रक्रिया व कागदपत्रे",
         navGov: "नियम व प्रश्नोत्तरे",
         navContact: "संपर्क",
-        navCta: "मोफत प्राथमिक तपासणी",
-        heroPill: "<span>◆</span> क्लेम व थकबाकी रिकव्हरी कन्सल्टन्सी • जळगाव व एरंडोल",
-        heroTitle: 'अडकलेले <span class="gradient-text">हेल्थ क्लेम</span> व <span class="gradient-text">MSME थकबाकी</span> परत मिळवा',
-        heroLead: "RB Consultancy केवळ हेल्थ इन्शुरन्स क्लेम ऑडिट, इन्शुरन्स/TPA तक्रार व ओंबड्समन पाठपुरावा तसेच MSME / व्यावसायिक थकबाकी रिकव्हरीवर काम करते—IRDAI (PPHI) Regulations 2024 आणि MSMED Act 2006 नुसार.",
+        navCta: "मोफत फाईल तपासणी",
+        heroPill: "<span>◆</span> क्लेम रिकव्हरी, MSME थकबाकी व हॉस्पिटल कॅशलेस डेस्क • जळगाव",
+        heroTitle: 'अडकलेले <span class="gradient-text">हेल्थ क्लेम</span>, थकबाकी परत मिळवा व <span class="gradient-text">कॅशलेस डेस्क</span> सुरळीत करा',
+        heroLead: "RB Consultancy क्लेम व थकबाकी रिकव्हरीसोबतच हॉस्पिटल TPA व कॅशलेस डेस्कचे संपूर्ण व्यवस्थापन करते—IRDAI (PPHI) Regulations 2024 आणि MSMED Act 2006 नुसार.",
         heroBtnPrimary: "रिकव्हरी तपासणी सुरू करा →",
-        heroBtnSecondary: "रिकव्हरी सेवा पहा",
+        heroBtnSecondary: "कॅशलेस डेस्क सेवा पहा",
         trustLeadLabel: "प्रिन्सिपल कन्सल्टंट:",
         trustUdyamLabel: "उद्यम नोंदणी:",
         trustRoleLabel: "भूमिका:",
         trustRoleVal: "केवळ फॅसिलिटेटर (Facilitator Only)",
-        cardTitle: "रिकव्हरी डेस्क मानके",
-        cardBadge: "फक्त रिकव्हरी",
-        cardPoint1: "<strong>मोफत प्राथमिक तपासणी:</strong> फाईल सुरू करण्यापूर्वी रिजेक्शन लेटर, शॉर्ट-सेटलमेंट तपशील किंवा थकबाकी बिलांची प्राथमिक पाहणी केली जाते.",
-        cardPoint2: "<strong>वैद्यकीय व बिल तपासणी:</strong> डिस्चार्ज समरी, इनडोअर केस पेपर्स (ICP), तपासण्या व बिलांचे सखोल तांत्रिक विश्लेषण.",
-        cardPoint3: "<strong>योग्य स्तरावर पाठपुरावा:</strong> TPA/विमा कंपनी, GRO, इन्शुरन्स ओंबड्समन किंवा MSME रिकव्हरी प्रक्रियेद्वारे मुद्दे मांडणे.",
-        cardPoint4: "<strong>CC मध्ये ईमेल अनिवार्य:</strong> सर्व क्लेम/रिकव्हरी ईमेलमध्ये <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवणे आवश्यक.",
-        cardNote: "<strong>फॅसिलिटेटर सूचना:</strong> RB Consultancy केवळ फॅसिलिटेटर/सल्लागार म्हणून काम करते. कागदपत्रांची मूळ निर्मिती, सत्यता आणि त्यावरील सर्व कायदेशीर व आर्थिक जबाबदारी केवळ क्लायंट आणि कागदपत्रे देणाऱ्या संबंधित संस्थांची राहील.",
-        srvTag: "विशेष रिकव्हरी सेवा",
-        srvTitle: "आमच्या प्रमुख रिकव्हरी सेवा",
-        srvDesc: "आम्ही केवळ क्लेम आणि थकबाकी रिकव्हरीवर लक्ष केंद्रित करतो, जेणेकरून प्रत्येक फाईलवर व्यवस्थित काम होईल.",
+        cardTitle: "रिकव्हरी व कॅशलेस मानके",
+        cardBadge: "सक्रिय डेस्क",
+        cardPoint1: "<strong>मोफत प्राथमिक तपासणी:</strong> कोणत्याही रिकव्हरी किंवा कॅशलेस फाईलपूर्वी कागदपत्रे व शक्यता तपासली जाते.",
+        cardPoint2: "<strong>वैद्यकीय व बिल ऑडिट:</strong> डिस्चार्ज समरी, इनडोअर केस पेपर्स (ICP), तपासण्या व बिलांचे सखोल विश्लेषण.",
+        cardPoint3: "<strong>हॉस्पिटल कॅशलेस डेस्क व्यवस्थापन:</strong> प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी व सेटलमेंट पाठपुरावा.",
+        cardPoint4: "<strong>CC मध्ये ईमेल अनिवार्य:</strong> सर्व अधिकृत पत्रव्यवहारात <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवणे आवश्यक.",
+        cardNote: "<strong>फॅसिलिटेटर सूचना:</strong> RB Consultancy केवळ फॅसिलिटेटर/सल्लागार म्हणून काम करते. कागदपत्रांची मूळ निर्मिती, सत्यता आणि त्यावरील सर्व कायदेशीर व आर्थिक जबाबदारी केवळ क्लायंट आणि कागदपत्रे देणाऱ्या संस्थांची राहील.",
+        aud1Title: "पॉलिसीधारक व कुटुंबे",
+        aud1Desc: "नाकारलेले किंवा कमी रकमेत सेटल झालेले हेल्थ क्लेम, बिलातील कपात, रिइम्बर्समेंट क्वेरी आणि GRO/ओंबड्समन पाठपुराव्यासाठी मदत.",
+        aud2Title: "हॉस्पिटल्स व कॅशलेस डेस्क",
+        aud2Desc: "प्री-ऑथ, एन्हान्समेंट, TPA क्वेरी उत्तरे, डिस्चार्ज मंजुरी आणि सेटलमेंट व कपातीच्या पाठपुराव्यासाठी संपूर्ण समन्वय.",
+        aud3Title: "MSME व व्यावसायिक",
+        aud3Desc: "MSMED Act 2006 नुसार थकित व्यावसायिक देणी, मागणी पत्रे आणि नियोजनबद्ध रिकव्हरी पाठपुराव्यासाठी सहाय्य.",
+        aboutTag: "आमच्याबद्दल व व्हिजन",
+        aboutTitle: "अनुभवी क्लेम मार्गदर्शन व पारदर्शक कार्यवाही",
+        aboutDesc: "प्रिन्सिपल कन्सल्टंट अल्ताफ रंगरेज यांच्या मार्गदर्शनाखाली RB Consultancy पॉलिसीधारक, हॉस्पिटल्स व MSME व्यवसायांना सुव्यवस्थित कागदपत्रे, ऑडिट व पाठपुराव्याची सेवा देते.",
+        aboutHeading: "RB Consultancy विषयी",
+        aboutP1: "RB Consultancy ही जळगाव येथून कार्यरत असलेली MSME नोंदणीकृत क्लेम व हेल्थकेअर क्लेम/रेव्हेन्यू सल्लागार संस्था आहे. हॉस्पिटल, फार्मसी, बिलिंग आणि इन्शुरन्स क्लेम क्षेत्रातील १५+ वर्षांच्या प्रत्यक्ष अनुभवाच्या आधारे आम्ही नाकारलेले क्लेम, बिलातील अवाजवी कपात, थकित व्यावसायिक देणी आणि हॉस्पिटल कॅशलेस अडचणी सोडवण्यास मदत करतो.",
+        aboutP2: "आम्ही केवळ <strong>फॅसिलिटेटर (Facilitator Only)</strong> म्हणून काम करतो—विमा कंपनी, TPA, विमा एजंट/ब्रोकर किंवा कोर्टातील वकील म्हणून नाही—जेणेकरून प्रत्येक बाजू कागदपत्रे, पॉलिसी अटी व नियमांच्या आधारे मांडली जाईल.",
+        stat1: "हेल्थकेअर व बिलिंग अनुभव",
+        stat2: "पॉलिसीधारक नियमांनुसार",
+        stat3: "व्यावसायिक थकबाकी सहाय्य",
+        visionHeading: "आमचे व्हिजन (Vision)",
+        visionBody: "प्रामाणिक पॉलिसीधारक आणि आरोग्य सेवा संस्थांना अनावश्यक नकार, अस्पष्ट कपात किंवा दीर्घकाळ चालणाऱ्या पेमेंट विलंबामुळे त्रास होऊ नये, अशी नियमबद्ध, विश्वासार्ह रिकव्हरी व कॅशलेस समन्वय व्यवस्था उभारणे.",
+        missionHeading: "आमचे मिशन (Mission)",
+        missionBody: "प्रत्येक फाईलची मोफत प्राथमिक तपासणी, अचूक कागदपत्रांची शिस्त, TPA/विमा कंपनी/GRO/ओंबड्समन व MSME स्तरावर वेळेवर पाठपुरावा आणि <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवून पूर्ण पारदर्शकता राखणे.",
+        srvTag: "मुख्य रिकव्हरी व RCM सेवा",
+        srvTitle: "रिकव्हरी व हॉस्पिटल कॅशलेस सेवा",
+        srvDesc: "अडकलेला पैसा परत मिळवण्यासाठी आणि हॉस्पिटल कॅशलेस मंजुरी जलद व व्यवस्थित होण्यासाठी तयार केलेल्या सेवा.",
         srv1Title: "नाकारलेले व कमी रकमेत सेटल झालेले हेल्थ क्लेम",
         srv1Desc: "मेडिक्लेम किंवा कॉर्पोरेट हेल्थ क्लेम नाकारले गेल्यास, रक्कम कापली गेल्यास किंवा उशीर झाल्यास कागदपत्रांनुसार सविस्तर बाजू मांडणे.",
         srv1P1: "डिस्चार्ज समरी, ICP व कपात पत्रकाची तपासणी",
         srv1P2: "पुनर्विचार (Reconsideration) व GRO कडे पाठपुरावा",
         srv1P3: "इन्शुरन्स ओंबड्समन तक्रार व तयारी",
-        srv1Cta: "क्लेम बाबत चर्चा करा",
-        srv2Title: "नवीन रिइम्बर्समेंट व क्वेरी (Query) निराकरण",
+        srv1Cta: "नाकारलेल्या क्लेमबाबत चर्चा करा",
+        srv2Title: "नवीन रिइम्बर्समेंट व क्वेरी निराकरण",
         srv2Desc: "IRDAI (Protection of Policyholders' Interests) Regulations 2024 नुसार कागदपत्रे तपासणे आणि TPA/विमा कंपनीच्या क्वेरींना मुद्देसूद उत्तर देणे.",
         srv2P1: "अपूर्ण कागदपत्रे व बिल स्पष्टतेची तपासणी",
         srv2P2: "विमा कंपनी/TPA च्या क्वेरींचे एकत्रित निराकरण",
@@ -1319,41 +1722,72 @@
         srv2Cta: "रिइम्बर्समेंट फाईल तपासा",
         srv3Title: "MSME व व्यावसायिक थकबाकी रिकव्हरी",
         srv3Desc: "MSMED Act 2006 आणि करार कायद्यानुसार थकित व्यावसायिक बिलांचा नियोजनबद्ध पाठपुरावा, मागणी नोटीस व रिकव्हरी सहाय्य.",
-        srv3P1: "इनव्हॉइस, ऑर्डर व लेजर खात्याची पडताळणी",
+        srv3P1: "इनव्हॉइस, ऑर्डर, डिलिव्हरी पुरावा व लेजर पडताळणी",
         srv3P2: "मागणी नोटीस व MSME रिकव्हरी कार्यवाही",
         srv3P3: "प्रोसेसिंग व सक्सेस फीचे स्पष्ट नियम",
         srv3Cta: "थकबाकी रिकव्हरी सुरू करा",
+        srv4Title: "हॉस्पिटल TPA व कॅशलेस डेस्क सारांश",
+        srv4Desc: "रुग्ण भरतीपासून प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी आणि सेटलमेंट पाठपुराव्यापर्यंत हॉस्पिटल कॅशलेस डेस्कला सहाय्य.",
+        srv4P1: "प्री-ऑथ व एन्हान्समेंटसाठी वैद्यकीय कागदपत्रांचा समन्वय",
+        srv4P2: "TPA क्वेरी उत्तरे व अंतिम डिस्चार्ज बिलाची तपासणी",
+        srv4P3: "सेटलमेंट व कमी मिळालेल्या रकमेचा पाठपुरावा",
+        srv4Cta: "सविस्तर कॅशलेस डेस्क पहा",
+        clTag: "हॉस्पिटल कॅशलेस डेस्क",
+        clTitle: "हॉस्पिटल TPA व कॅशलेस डेस्कचे संपूर्ण व्यवस्थापन",
+        clDesc: "हॉस्पिटल आणि कॅशलेस डेस्क टीमसाठी प्री-ऑथ विलंब कमी करणे, TPA क्वेरींना जलद उत्तर देणे आणि अंतिम कॅशलेस सेटलमेंटचा व्यवस्थित पाठपुरावा करणे.",
+        cl1Title: "१. प्री-ऑथ व ॲडमिशन डेस्क",
+        cl1Desc: "सुरुवातीच्या कॅशलेस अर्जासोबतच योग्य वैद्यकीय व पॉलिसी तपशील सादर करून कामकाज सुरळीत करणे.",
+        cl1P1: "पॉलिसी व TPA पात्रता / रूम कॅटेगरी तपासणी",
+        cl1P2: "अचूक निदान, उपचार पद्धती व अंदाजित खर्च तपशील",
+        cl1P3: "प्राथमिक मंजुरी व को-पे / सब-लिमिट नोंदीचा पाठपुरावा",
+        cl2Title: "२. एन्हान्समेंट व TPA क्वेरी",
+        cl2Desc: "उपचार कालावधीत वाढ किंवा अतिरिक्त उपचारांसाठी वेळेत एन्हान्समेंट व मुद्देसूद उत्तरे सादर करणे.",
+        cl2P1: "वाढीव मुक्कामासाठी किंवा उपचारासाठी वेळेवर एन्हान्समेंट",
+        cl2P2: "TPA च्या क्वेरींना ICP व बिलांच्या आधारे स्पष्ट उत्तर",
+        cl2P3: "उपचार दरम्यान कॅशलेस नाकारले जाण्याचे धोके टाळणे",
+        cl3Title: "३. अंतिम डिस्चार्ज व सेटलमेंट",
+        cl3Desc: "डिस्चार्ज वेळी अंतिम बिल सादरीकरण आणि TPA सेटलमेंटनुसार रकमेची पडताळणी करणे.",
+        cl3P1: "अंतिम बिल, डिस्चार्ज समरी व रिपोर्ट्सची पूर्ण तपासणी",
+        cl3P2: "डिस्चार्ज मंजुरी व रुग्णाच्या देय रकमेची स्पष्टता",
+        cl3P3: "डिस्चार्ज नंतरच्या कपाती व सेटलमेंटचा पाठपुरावा",
+        clScope: "<strong>डेस्क कार्यकक्षा:</strong> RB Consultancy हॉस्पिटलच्या कॅशलेस/बिलिंग टीम आणि रुग्ण/पॉलिसीधारकासोबत केवळ फॅसिलिटेटर/सल्लागार म्हणून काम करते—TPA किंवा विमा कंपनी म्हणून नाही.",
+        clCta: "हॉस्पिटल कॅशलेस डेस्कसाठी संपर्क साधा →",
         procTag: "कामकाजाची प्रक्रिया",
-        procTitle: "तुमच्या रिकव्हरी फाईलवर कसे काम चालते",
-        procDesc: "प्राथमिक पाहणीपासून तक्रार/पाठपुरावा आणि सेटलमेंटपर्यंत स्पष्ट चार टप्पे.",
+        procTitle: "तुमच्या फाईलवर कसे काम चालते",
+        procDesc: "प्राथमिक पाहणीपासून तक्रार/पाठपुरावा, डिस्चार्ज किंवा सेटलमेंटपर्यंत स्पष्ट चार टप्पे.",
         step1Num: "टप्पा ०१",
         step1Title: "मोफत प्राथमिक तपासणी",
-        step1Desc: "सुरुवातीला कोणतेही शुल्क न घेता रिजेक्शन लेटर किंवा थकबाकी बिलांची प्राथमिक शक्यता तपासली जाते.",
+        step1Desc: "सुरुवातीला कोणतेही शुल्क न घेता क्लेम, थकबाकी बिल किंवा कॅशलेस कामाची प्राथमिक शक्यता तपासली जाते.",
         step2Num: "टप्पा ०२",
         step2Title: "अधिकारपत्र व नोंदणी",
-        step2Desc: "Authorization-cum-NOA, फी अटी आणि CC नोंदणी पूर्ण करून अधिकृत पाठपुरावा सुरू केला जातो.",
+        step2Desc: "Authorization-cum-NOA किंवा डेस्क अटी, फी नियम आणि CC नोंदणी पूर्ण करून काम सुरू केले जाते.",
         step3Num: "टप्पा ०३",
-        step3Title: "तांत्रिक बाजू व सादरीकरण",
-        step3Desc: "उपलब्ध कागदपत्रांच्या आधारे वैद्यकीय, बिलिंग किंवा व्यावसायिक हरकतींना मुद्देसूद उत्तर तयार केले जाते.",
+        step3Title: "तांत्रिक ऑडिट व सादरीकरण",
+        step3Desc: "कागदपत्रांच्या आधारे वैद्यकीय, बिलिंग, प्री-ऑथ/क्वेरी किंवा व्यावसायिक बाजू मुद्देसूद तयार केली जाते.",
         step4Num: "टप्पा ०४",
         step4Title: "पाठपुरावा व सेटलमेंट",
-        step4Desc: "TPA/विमा कंपनी/GRO/ओंबड्समन किंवा संबंधित मंचावर पाठपुरावा करून अंतिम निष्कर्षापर्यंत नेले जाते.",
+        step4Desc: "TPA/विमा कंपनी/GRO/ओंबड्समन, हॉस्पिटल डेस्क किंवा रिकव्हरी मंचावर पाठपुरावा करून अंतिम निष्कर्षापर्यंत नेले जाते.",
         docsTitle: "संपर्क करण्यापूर्वी सोबत ठेवण्यास उपयुक्त कागदपत्रे",
-        docsHealthHead: "हेल्थ इन्शुरन्स क्लेमसाठी",
+        docsHealthHead: "हेल्थ क्लेम रिकव्हरीसाठी",
         docsH1: "पॉलिसी प्रत, हेल्थ कार्ड / ई-कार्ड व क्लेम / CCN क्रमांक",
-        docsH2: "TPA किंवा विमा कंपनीचे रिजेक्शन लेटर, शॉर्ट-सेटलमेंट पत्र किंवा क्वेरी",
-        docsH3: "डिस्चार्ज समरी, इनडोअर केस पेपर्स (ICP) व डॉक्टरांची प्रिस्क्रिप्शन",
-        docsH4: "अंतिम हॉस्पिटल बिल, तपशीलवार बिल ब्रेक-अप, लॅब/स्कॅन रिपोर्ट्स व पेमेंट पावत्या",
+        docsH2: "TPA किंवा विमा कंपनीचे रिजेक्शन लेटर, कपात पत्रक किंवा क्वेरी",
+        docsH3: "डिस्चार्ज समरी, इनडोअर केस पेपर्स (ICP) व डॉक्टरांच्या नोंदी",
+        docsH4: "अंतिम हॉस्पिटल बिल, तपशीलवार ब्रेक-अप, रिपोर्ट्स व पेमेंट पावत्या",
+        docsCashlessHead: "हॉस्पिटल TPA व कॅशलेस डेस्कसाठी",
+        docsC1: "पॅनलवरील TPA/विमा कंपन्यांची यादी व पोर्टल स्थिती",
+        docsC2: "प्री-ऑथ फॉर्म, एन्हान्समेंट पत्रे व प्रलंबित TPA क्वेरी तपशील",
+        docsC3: "IPD बिलिंग तपशील, डिस्चार्ज समरी व तपासणी अहवाल",
+        docsC4: "सेटलमेंट पत्रे, TDS तपशील व कमी मिळालेल्या क्लेमचा हिशेब",
         docsMsmeHead: "MSME व व्यावसायिक थकबाकीसाठी",
-        docsM1: "उद्यम नोंदणी प्रमाणपत्र व GST / व्यवसायाचा तपशील (लागू असल्यास)",
+        docsM1: "उद्यम नोंदणी प्रमाणपत्र व GST / व्यवसायाचा तपशील",
         docsM2: "टॅक्स इनव्हॉइस, डिलिव्हरी पुरावा व परचेस ऑर्डर / करार",
-        docsM3: "थकित मुद्दल व जमा रकमेचा तपशील दाखवणारे लेजर / स्टेटमेंट",
-        docsM4: "संबंधित पक्षाला पाठवलेले ईमेल, WhatsApp किंवा लेखी तगादे",
+        docsM3: "थकित मुद्दल व जमा रकमेचा तपशील दाखवणारे लेजर",
+        docsM4: "खरेदीदार/संबंधित पक्षाला पाठवलेले ईमेल, WhatsApp किंवा तगादे",
         govTag: "नियम व स्पष्टता",
         govTitle: "महत्त्वाच्या अटी व सामान्य प्रश्न",
-        govDesc: "फॅसिलिटेटर भूमिका, कागदपत्रांची जबाबदारी आणि रिकव्हरी प्रक्रियेबाबत स्पष्ट माहिती.",
-        govLeftTitle: "केवळ फॅसिलिटेटर भूमिका",
-        govLeftIntro: "RB Consultancy केवळ क्लेम व रिकव्हरी फॅसिलिटेटर आणि तांत्रिक सल्लागार म्हणून काम करते. आम्ही विमा कंपनी, TPA, विमा एजंट/ब्रोकर किंवा कोर्टातील वकील नाही.",
+        govDesc: "फॅसिलिटेटर भूमिका, कागदपत्रांची जबाबदारी आणि रिकव्हरी व कॅशलेस प्रक्रियेबाबत स्पष्ट माहिती.",
+        govLeftTitle: "केवळ फॅसिलिटेटर भूमिका व मर्यादा",
+        govLeftIntro: "RB Consultancy केवळ क्लेम/रिकव्हरी फॅसिलिटेटर आणि तांत्रिक सल्लागार म्हणून काम करते. आम्ही विमा पॉलिसी विकणे, TPA कार्ड देणे किंवा कोर्टातील वकील म्हणून काम करणे करत नाही.",
         govLeft1: "IRDAI (Protection of Policyholders' Interests) Regulations 2024 व लागू रिकव्हरी नियमांनुसार कार्यवाही.",
         govLeft2: "सर्व क्लेम/रिकव्हरी ईमेलमध्ये <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवणे आवश्यक.",
         govLeft3: "अधिकृत सादरीकरणासाठी कागदपत्रे A4 आकारावर केवळ सिंगल-साईड (एक बाजू) प्रिंट केली जातात.",
@@ -1361,18 +1795,19 @@
         govRightIntro: "RB Consultancy केवळ फॅसिलिटेटर आहे. आमचे ऑडिट आणि बाजू मांडणी क्लायंट व संबंधित संस्थांनी दिलेल्या कागदपत्रांवर आधारित असते.",
         govRight1: "सर्व कागदपत्रांची मूळ निर्मिती, सत्यता आणि अचूकता याची संपूर्ण जबाबदारी केवळ क्लायंट आणि कागदपत्रे देणाऱ्या संस्थांची राहील.",
         govRight2: "कागदपत्रांशी संबंधित किंवा क्लायंटच्या असहकार्यामुळे उद्भवणाऱ्या सर्व कायदेशीर व आर्थिक जबाबदाऱ्या केवळ क्लायंट व संबंधित संस्थांवर राहतील.",
-        govRight3: "क्लेम मंजुरी, कपात कमी होणे किंवा थकबाकी वसुली ही कागदपत्रांची सत्यता, पॉलिसी अटी व संबंधित निर्णय प्राधिकरणावर अवलंबून असते.",
+        govRight3: "क्लेम मंजुरी, कपात कमी होणे, कॅशलेस मंजुरी किंवा थकबाकी वसुली ही कागदपत्रे, पॉलिसी अटी व संबंधित निर्णय प्राधिकरणावर अवलंबून असते.",
         faq1Q: "१. हेल्थ क्लेममधून मोठी रक्कम कापून कमी रक्कम मिळाली असेल तर मदत मिळू शकते का?",
         faq1A: "होय. रूम रेंट, को-पे, कन्झ्युमेबल्स किंवा उपचारातील कपातीचे पॉलिसी अटी आणि वैद्यकीय कागदपत्रांनुसार ऑडिट करून पुनर्विचार किंवा GRO/ओंबड्समनकडे बाजू मांडता येते.",
-        faq2Q: "२. प्राथमिक तपासणीसाठी जळगावला प्रत्यक्ष येणे आवश्यक आहे का?",
-        faq2A: "नाही. सुरुवातीच्या मोफत प्राथमिक तपासणीसाठी तुम्ही क्लेम किंवा बिलाच्या स्पष्ट प्रती ईमेल किंवा WhatsApp वर पाठवू शकता.",
+        faq2Q: "२. हॉस्पिटल TPA व कॅशलेस डेस्क व्यवस्थापनात नेमके काय केले जाते?",
+        faq2A: "प्री-ऑथ दाखल करणे, एन्हान्समेंट, TPA क्वेरींना उत्तर देणे, डिस्चार्ज मंजुरी आणि सेटलमेंट/कपातीचा पाठपुरावा अशा संपूर्ण प्रक्रियेत आम्ही समन्वय व मार्गदर्शन देतो.",
         faq3Q: "३. कोणत्या प्रकारच्या व्यावसायिक थकबाकीसाठी मदत केली जाते?",
         faq3A: "MSMED Act 2006 आणि लागू नियमांनुसार पात्र MSME व व्यावसायिक बाबींतील थकित बिलांचा नियोजनबद्ध पाठपुरावा व रिकव्हरी सहाय्य दिले जाते.",
         faq4Q: "४. rbconsultancyjalgaon@gmail.com ला CC ठेवणे का गरजेचे आहे?",
-        faq4A: "ईमेलमध्ये CC ठेवल्यामुळे TPA, विमा कंपनी किंवा संबंधित पक्षाकडून येणारी क्वेरी किंवा उत्तर वेळेवर लक्षात येते आणि मुदतीचा पाठपुरावा चुकत नाही.",
-        conTag: "थेट रिकव्हरी डेस्क",
-        conTitle: "प्राथमिक तपासणीसाठी क्लेम किंवा थकबाकी तपशील पाठवा",
-        conDesc: "मोफत प्राथमिक पाहणीसाठी RB Consultancy (जळगाव व एरंडोल) चे प्रिन्सिपल कन्सल्टंट <strong>अल्ताफ रंगरेज</strong> यांच्याशी WhatsApp किंवा ईमेलद्वारे थेट संपर्क साधा.",
+        faq4A: "ईमेलमध्ये CC ठेवल्यामुळे TPA, विमा कंपनी किंवा संबंधित पक्षाकडून येणारी क्वेरी, मंजुरी किंवा उत्तर वेळेवर लक्षात येते आणि पाठपुरावा चुकत नाही.",
+        conTag: "थेट डेस्क",
+        conTitle: "क्लेम, थकबाकी किंवा कॅशलेस डेस्क तपशील पाठवा",
+        conDesc: "मोफत प्राथमिक पाहणीसाठी RB Consultancy (जळगाव) चे प्रिन्सिपल कन्सल्टंट <strong>अल्ताफ रंगरेज</strong> यांच्याशी WhatsApp किंवा ईमेलद्वारे थेट संपर्क साधा.",
+        mailTip: "<strong>ईमेल सूचना:</strong> ईमेलच्या Subject मध्ये पॉलिसी/क्लेम/CCN क्रमांक किंवा इनव्हॉइस/PO संदर्भ लिहा आणि <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवा.",
         conBtnWa: "WhatsApp +91 93255 64770",
         conBtnMail: "ईमेल rbconsultancyjalgaon@gmail.com",
         metaFirm: "कन्सल्टन्सी व उद्यम क्रमांक",
