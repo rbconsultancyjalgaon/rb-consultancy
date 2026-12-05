@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RB Consultancy — Commercial &amp; MSME Payment Recovery Presentation</title>
+  <title>RB Consultancy — MSME Recovery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -11,52 +11,45 @@
     :root {
       --navy-950: #061326;
       --navy-900: #0b2242;
-      --navy-800: #123566;
       --emerald: #10b981;
       --emerald-dark: #059669;
       --sky: #38bdf8;
       --white: #ffffff;
       --mist: #f4f7fb;
-      --soft: #eaf2fb;
       --ink: #0f172a;
       --muted: #475569;
       --border: rgba(15, 34, 66, 0.11);
-      --radius-md: 16px;
-      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
       --radius-pill: 999px;
-      --shadow-lg: 0 24px 60px rgba(6, 19, 38, 0.24);
+      --shadow-lg: 0 24px 60px rgba(6, 19, 38, 0.26);
       --shadow-md: 0 12px 28px rgba(6, 19, 38, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
         radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.16), transparent 36%),
         radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.18), transparent 40%),
-        linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 60%, #0e2d57 100%);
+        linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 65%, #0e2d57 100%);
       color: var(--ink);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    h1, h2, h3, .deck-brand {
+    h1, h2, .brand-heading {
       font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
       letter-spacing: -0.02em;
     }
 
     .deck-shell {
       width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
+      max-width: 1000px;
       background: var(--mist);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
@@ -64,60 +57,51 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
-    /* Top Bar */
     .deck-topbar {
       background: var(--navy-950);
       color: var(--white);
-      padding: 16px 28px;
+      padding: 16px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
 
-    .rbc-badge {
+    .rbc-logo {
       width: 42px;
       height: 42px;
       border-radius: 50%;
       background: linear-gradient(135deg, #0b2242, #123566);
-      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      border: 1.5px solid rgba(56, 189, 248, 0.7);
       color: var(--white);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .deck-brand {
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
+    .brand-heading { font-size: 1.05rem; font-weight: 800; }
+    .brand-sub { font-size: 0.76rem; color: #93c5fd; }
 
-    .deck-sub {
-      font-size: 0.76rem;
-      color: #93c5fd;
-    }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .hub-link {
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
     }
 
     .lang-switch {
       display: inline-flex;
-      align-items: center;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-pill);
@@ -134,7 +118,6 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
       font-family: "Inter", "Noto Sans Devanagari", sans-serif;
     }
 
@@ -145,839 +128,265 @@
 
     .slide-counter {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #e2e8f0;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
-    .progress-track {
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      width: 100%;
-    }
+    .progress-track { height: 4px; background: rgba(255, 255, 255, 0.08); }
+    .progress-fill { height: 100%; width: 33.33%; background: linear-gradient(90deg, var(--emerald), var(--sky)); transition: width 0.25s ease; }
 
-    .progress-fill {
-      height: 100%;
-      width: 12.5%;
-      background: linear-gradient(90deg, var(--emerald), var(--sky));
-      transition: width 0.3s ease;
-    }
+    .slide-stage { padding: 38px 34px; min-height: 430px; display: flex; align-items: center; }
 
-    /* Slide Stage */
-    .slide-stage {
-      padding: 40px 36px;
-      min-height: 500px;
-      display: flex;
-      align-items: stretch;
-    }
+    .slide { display: none; width: 100%; }
+    .slide.active { display: block; }
 
-    .slide {
-      display: none;
-      width: 100%;
-      animation: fadeSlide 0.25s ease;
-    }
-
-    .slide.active {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .slide-kicker {
+    .kicker {
       display: inline-block;
       background: rgba(16, 185, 129, 0.14);
       color: var(--emerald-dark);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       padding: 5px 12px;
       border-radius: var(--radius-pill);
       margin-bottom: 12px;
     }
 
-    .slide h1 {
-      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+    .slide h1, .slide h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
       color: var(--navy-950);
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-
-    .slide h2 {
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
-      color: var(--navy-950);
+      margin-bottom: 16px;
       line-height: 1.2;
-      margin-bottom: 12px;
     }
 
-    .slide-lead {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 780px;
-      margin-bottom: 24px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, var(--emerald-dark), #0284c7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .card {
+    .talk-box {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 24px;
       box-shadow: var(--shadow-md);
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.75;
     }
 
-    .card h3 {
-      font-size: 1.02rem;
-      color: var(--navy-950);
-      margin-bottom: 8px;
-    }
-
-    .card p, .card li {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .card ul {
-      list-style: none;
+    .talk-list {
+      margin-top: 14px;
+      padding-left: 20px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .card ul li::before {
-      content: "✓ ";
-      color: var(--emerald-dark);
-      font-weight: 800;
-    }
-
-    .time-pill {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 10px;
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
-      color: var(--white);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .hero-banner p {
-      color: #cbd5e1;
-      font-size: 0.94rem;
-      margin-top: 8px;
-    }
-
-    .banner-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 0.86rem;
-      color: #e2e8f0;
-    }
-
-    .banner-box strong {
-      color: #7dd3fc;
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .footnote {
-      margin-top: 18px;
-      font-size: 0.82rem;
+      gap: 9px;
       color: var(--muted);
-      background: var(--soft);
-      border-left: 4px solid var(--emerald-dark);
-      padding: 10px 14px;
-      border-radius: 0 10px 10px 0;
+      font-size: 0.96rem;
+      line-height: 1.6;
     }
 
-    /* Bottom Controls */
     .deck-footer {
       background: var(--white);
       border-top: 1px solid var(--border);
-      padding: 14px 28px;
+      padding: 14px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
     .nav-btn {
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       padding: 10px 20px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--mist);
       color: var(--navy-950);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .nav-btn:hover:not(:disabled) {
-      background: #e0f2fe;
-    }
+    .nav-btn.primary { background: linear-gradient(135deg, var(--emerald), #0284c7); color: var(--white); border: none; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .nav-btn.primary {
-      background: linear-gradient(135deg, var(--emerald), #0284c7);
-      color: var(--white);
-      border: none;
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .slide-dots {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #cbd5e1;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .dot.active {
-      width: 22px;
-      border-radius: var(--radius-pill);
-      background: var(--navy-900);
-    }
-
-    @media (max-width: 860px) {
-      .grid-2, .grid-3, .grid-4, .hero-banner {
-        grid-template-columns: 1fr;
-      }
-      .slide-stage {
-        padding: 26px 20px;
-      }
-      body {
-        padding: 12px;
-      }
+    @media (max-width: 760px) {
+      .slide-stage { padding: 24px 18px; }
+      body { padding: 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="deck-shell" role="region" aria-label="RB Consultancy Commercial & MSME Payment Recovery Presentation">
+  <div class="deck-shell">
     <div class="deck-topbar">
-      <div class="brand-group">
-        <div class="rbc-badge">RBC</div>
+      <div class="brand-left">
+        <div class="rbc-logo">RBC</div>
         <div>
-          <div class="deck-brand">RB Consultancy</div>
-          <div class="deck-sub" data-i18n="deckSub">Deck 3 of 3 • Commercial &amp; MSME Payment Recovery</div>
+          <div class="brand-heading">RB Consultancy</div>
+          <div class="brand-sub" data-i18n="subTitle">MSME Payment Recovery</div>
         </div>
       </div>
-      <div class="topbar-right">
-        <div class="lang-switch" role="group" aria-label="Language selector">
+      <div class="top-actions">
+        <a class="hub-link" href="./presentations.html" data-i18n="hubBtn">← Hub</a>
+        <div class="lang-switch">
           <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" id="btnHi" onclick="setLang('hi')">हिंदी</button>
           <button type="button" class="lang-btn" id="btnMr" onclick="setLang('mr')">मराठी</button>
         </div>
-        <div class="slide-counter" id="slideCounter">Slide 1 of 8</div>
+        <div class="slide-counter" id="counter">1 / 3</div>
       </div>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
 
     <main class="slide-stage">
       <!-- Slide 1 -->
-      <section class="slide active" data-slide="1">
-        <span class="slide-kicker" data-i18n="s1Kicker">Commercial &amp; MSME Recovery • Business Owners, Traders &amp; Suppliers</span>
-        <h1 data-i18n="s1Title">Structured Recovery for <span class="gradient-text">Overdue MSME &amp; Commercial</span> Payments</h1>
-        <p class="slide-lead" data-i18n="s1Lead">
-          Organized invoice reconciliation, structured follow-ups, and statutory recovery facilitation—delivered <strong>Onsite</strong> and <strong>Digitally / Remotely (Pan-India)</strong> as a Facilitator Only.
-        </p>
-        <div class="hero-banner">
-          <div>
-            <h3 data-i18n="s1BannerHead">Who This Deck Is For</h3>
-            <p data-i18n="s1BannerBody">
-              MSME proprietors, manufacturers, traders, distributors, and service suppliers dealing with delayed receivables, stuck invoices, or disputed commercial dues.
-            </p>
-          </div>
-          <div class="banner-box">
-            <strong data-i18n="s1ReachLabel">Service Mode</strong>
-            <span data-i18n="s1ReachVal">Onsite &amp; Digital / Remote (Pan-India)</span>
-            <strong style="margin-top: 10px;" data-i18n="s1RuleLabel">Statutory Framework</strong>
-            <span data-i18n="s1RuleVal">MSMED Act, 2006 &amp; Contract Principles</span>
-          </div>
+      <section class="slide active">
+        <span class="kicker" data-i18n="s1Kicker">What We Do</span>
+        <h1 data-i18n="s1Head">Organizing Recovery for Stuck MSME Payments</h1>
+        <div class="talk-box">
+          <p data-i18n="s1Talk">
+            When your goods or services are delivered and a buyer holds up payment, we help organize bill and ledger checks, structured follow-ups, escalation, and recovery facilitation aligned with the MSMED Act, 2006.
+          </p>
         </div>
       </section>
 
       <!-- Slide 2 -->
-      <section class="slide" data-slide="2">
-        <span class="slide-kicker" data-i18n="s2Kicker">Why Business Payments Get Stuck</span>
-        <h2 data-i18n="s2Title">How Delayed Dues Hurt MSMEs &amp; Commercial Sellers</h2>
-        <p class="slide-lead" data-i18n="s2Lead">
-          Unclear follow-ups and unorganized records allow overdue bills to drag on while straining daily working capital.
-        </p>
-        <div class="grid-2">
-          <div class="card">
-            <h3 data-i18n="s2Card1Head">Common Payment Delays</h3>
-            <ul>
-              <li data-i18n="s2C1P1">Buyers stretching credit cycles well beyond agreed payment dates</li>
-              <li data-i18n="s2C1P2">Partial payments leaving pending balances and ledger gaps</li>
-              <li data-i18n="s2C1P3">Informal phone follow-ups without a clear written trail</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s2Card2Head">Working Capital Impact</h3>
-            <ul>
-              <li data-i18n="s2C2P1">Cash-flow pressure on salaries, stock, raw material, and operations</li>
-              <li data-i18n="s2C2P2">Higher borrowing reliance due to blocked receivables</li>
-              <li data-i18n="s2C2P3">Time lost chasing unresponsive buyers without structured escalation</li>
-            </ul>
-          </div>
+      <section class="slide">
+        <span class="kicker" data-i18n="s2Kicker">Process &amp; Fees</span>
+        <h2 data-i18n="s2Head">How the Process Works &amp; Fee Terms</h2>
+        <div class="talk-box">
+          <p data-i18n="s2Talk">
+            We start with a preliminary check of your invoices, ledger, and pending dues, then set up the papers and structured follow-up/recovery steps:
+          </p>
+          <ul class="talk-list">
+            <li data-i18n="s2P1">Cases up to ₹3,00,000 (3L): ₹5,000 fee, which can change upon case analysis.</li>
+            <li data-i18n="s2P2">Advance fee is completely non-refundable.</li>
+            <li data-i18n="s2P3">12% share on total received funds.</li>
+          </ul>
         </div>
       </section>
 
       <!-- Slide 3 -->
-      <section class="slide" data-slide="3">
-        <span class="slide-kicker" data-i18n="s3Kicker">Documentation &amp; Ledger Audit</span>
-        <h2 data-i18n="s3Title">Building a Clean, Verifiable Payment File</h2>
-        <p class="slide-lead" data-i18n="s3Lead">
-          Strong recovery starts with matching every invoice and delivery record against buyer commitments and payment history.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 data-i18n="s3C1Head">1. PO &amp; Invoice Check</h3>
-            <p data-i18n="s3C1Body">Verifying purchase orders, tax invoices, agreed payment terms, and due dates.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s3C2Head">2. Dispatch &amp; Ledger Audit</h3>
-            <p data-i18n="s3C2Body">Mapping delivery challans/proofs, part-payments, credit/debit notes, and net pending dues.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s3C3Head">3. Communication Trail</h3>
-            <p data-i18n="s3C3Body">Organizing prior reminders, emails, acknowledgments, and Udyam/MSME registration details.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 4 -->
-      <section class="slide" data-slide="4">
-        <span class="slide-kicker" data-i18n="s4Kicker">Structured Follow-Up &amp; Statutory Path</span>
-        <h2 data-i18n="s4Title">Step-by-Step Recovery &amp; MSMED Samadhaan Alignment</h2>
-        <p class="slide-lead" data-i18n="s4Lead">
-          Moving from structured reminders and escalation notices to MSME Samadhaan filing where eligible under the MSMED Act, 2006.
-        </p>
-        <div class="grid-2">
-          <div class="card">
-            <h3 data-i18n="s4C1Head">Structured Notices &amp; Escalation</h3>
-            <p data-i18n="s4C1Body">Clear written demand/inquiry correspondence and step-by-step escalation to higher/decision authorities with organized record tracking.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s4C2Head">MSMED Act, 2006 &amp; Samadhaan</h3>
-            <p data-i18n="s4C2Body">Supporting eligible MSME payment recovery workflows aligned with MSMED Act, 2006 (including Sections 15 &amp; 16 provisions) and contract principles.</p>
-          </div>
-        </div>
-        <div class="footnote" data-i18n="s4Note">
-          Keep official correspondence well-documented with <code>rbconsultancyjalgaon@gmail.com</code> tracked as instructed during case handling.
-        </div>
-      </section>
-
-      <!-- Slide 5 -->
-      <section class="slide" data-slide="5">
-        <span class="slide-kicker" data-i18n="s5Kicker">Ideal Time Required</span>
-        <h2 data-i18n="s5Title">Ideal Target Timelines Across Recovery Stages</h2>
-        <p class="slide-lead" data-i18n="s5Lead">
-          Target turnaround windows for preparation and follow-up—actual payout/resolution time also depends on buyer response and forum/council timelines.
-        </p>
-        <div class="grid-4">
-          <div class="card">
-            <span class="time-pill" data-i18n="s5T1">1–2 Days</span>
-            <h3 data-i18n="s5H1">Preliminary Check</h3>
-            <p data-i18n="s5B1">Initial review of invoices, ledger, and dues once shared.</p>
-          </div>
-          <div class="card">
-            <span class="time-pill" data-i18n="s5T2">1–3 Days</span>
-            <h3 data-i18n="s5H2">Onboarding &amp; Setup</h3>
-            <p data-i18n="s5B2">Authorization/mandate setup and case document organization.</p>
-          </div>
-          <div class="card">
-            <span class="time-pill" data-i18n="s5T3">2–5 Days</span>
-            <h3 data-i18n="s5H3">Audit &amp; Notices</h3>
-            <p data-i18n="s5B3">Ledger reconciliation, demand/inquiry drafts, and filing prep.</p>
-          </div>
-          <div class="card">
-            <span class="time-pill" data-i18n="s5T4">Buyer / Forum-Dependent</span>
-            <h3 data-i18n="s5H4">Follow-Up &amp; Recovery</h3>
-            <p data-i18n="s5B4">Escalation cycles and recovery tracking until funds are received.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 6 -->
-      <section class="slide" data-slide="6">
-        <span class="slide-kicker" data-i18n="s6Kicker">Fee Structure &amp; Advance Policy</span>
-        <h2 data-i18n="s6Title">Clear Commercial Structure &amp; Non-Refundable Advance</h2>
-        <p class="slide-lead" data-i18n="s6Lead">
-          Transparent fee tier for cases up to ₹3,00,000 (3L), subject to case analysis, with a completely non-refundable advance fee and 12% share on total received funds.
-        </p>
-        <div class="grid-2">
-          <div class="card">
-            <h3 data-i18n="s6C1Head">Case Fee, Advance &amp; Recovery Share</h3>
-            <ul>
-              <li data-i18n="s6C1P1"><strong>Complimentary Preliminary Check:</strong> Initial review of dues and documents before onboarding</li>
-              <li data-i18n="s6C1P2"><strong>Cases Up to ₹3,00,000 (3L):</strong> ₹5,000 fee, which can change upon case analysis after file review</li>
-              <li data-i18n="s6C1P3"><strong>Completely Non-Refundable Advance:</strong> The advance fee is completely non-refundable once paid</li>
-              <li data-i18n="s6C1P4"><strong>12% on Total Received Funds:</strong> Success-linked share calculated on total funds received (no fee details inside authorization letters)</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s6C2Head">Facilitator &amp; Liability Scope</h3>
-            <ul>
-              <li data-i18n="s6C2P1"><strong>Facilitator Only:</strong> Acts as a facilitator/consultant—not a court advocate or collection agency taking unlawful shortcuts</li>
-              <li data-i18n="s6C2P2"><strong>Document Liability:</strong> Primary generation, genuineness, and accuracy of documents—and legal/financial liabilities—rest solely on the client and issuing authorities</li>
-              <li data-i18n="s6C2P3"><strong>Onsite &amp; Digital:</strong> Flexible support across Maharashtra and Pan-India</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 7 -->
-      <section class="slide" data-slide="7">
-        <span class="slide-kicker" data-i18n="s7Kicker">Value for MSMEs &amp; Suppliers</span>
-        <h2 data-i18n="s7Title">Why Business Owners Choose RB Consultancy</h2>
-        <p class="slide-lead" data-i18n="s7Lead">
-          Keep running your business while we structure the paperwork, follow-ups, and recovery process.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 data-i18n="s7C1Head">Structured &amp; Disciplined</h3>
-            <p data-i18n="s7C1Body">Replaces random reminders with documented notices, clear timelines, and step-by-step escalation.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s7C2Head">Time &amp; Focus Saved</h3>
-            <p data-i18n="s7C2Body">Frees business owners and accounts staff from repetitive chasing on stuck receivables.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s7C3Head">Clear Commercial Terms</h3>
-            <p data-i18n="s7C3Body">₹5,000 fee for cases up to 3L (subject to case analysis), completely non-refundable advance, and 12% on total received funds.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 8 -->
-      <section class="slide" data-slide="8">
-        <span class="slide-kicker" data-i18n="s8Kicker">Next Steps</span>
-        <h2 data-i18n="s8Title">Start With a Preliminary Dues Check</h2>
-        <p class="slide-lead" data-i18n="s8Lead">
-          Share pending invoice details, buyer communication/ledger summary, and Udyam/business info to begin.
-        </p>
-        <div class="hero-banner">
-          <div>
-            <h3>RB Consultancy</h3>
-            <p data-i18n="s8ContactBody">
-              <strong>Phone / WhatsApp:</strong> +91 93255 64770<br />
-              <strong>Official Email (Keep in CC):</strong> rbconsultancyjalgaon@gmail.com<br />
-              <strong>Service Mode:</strong> Onsite &amp; Digital / Remote (Pan-India)
-            </p>
-          </div>
-          <div class="banner-box">
-            <strong data-i18n="s8NoteHead">Facilitator Note</strong>
-            <span data-i18n="s8NoteBody">Facilitator Only. All document, legal, and financial liabilities rest solely on the client and document-issuing authorities.</span>
-          </div>
+      <section class="slide">
+        <span class="kicker" data-i18n="s3Kicker">Ending</span>
+        <h2 data-i18n="s3Head">Take the First Step on Stuck Dues</h2>
+        <div class="talk-box">
+          <p data-i18n="s3Talk">
+            Instead of letting overdue bills drag on without a clear record, share your invoice and ledger details at +91 93255 64770 or rbconsultancyjalgaon@gmail.com for a preliminary review.
+          </p>
         </div>
       </section>
     </main>
 
     <div class="deck-footer">
-      <button type="button" class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
-      <div class="slide-dots" id="slideDots" aria-label="Slide navigation dots"></div>
-      <button type="button" class="nav-btn primary" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+      <button type="button" class="nav-btn" id="prevBtn" onclick="move(-1)" disabled>← Prev</button>
+      <button type="button" class="nav-btn primary" id="nextBtn" onclick="move(1)">Next →</button>
     </div>
   </div>
 
   <script>
-    let currentLang = "en";
-    let currentIndex = 0;
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+    let lang = "en";
 
-    const TRANSLATIONS = {
+    const I18N = {
       en: {
-        deckSub: "Deck 3 of 3 • Commercial & MSME Payment Recovery",
-        prevLabel: "← Previous",
-        nextLabel: "Next →",
-        doneLabel: "Done ✓",
-        counterFmt: (cur, tot) => `Slide ${cur} of ${tot}`,
-        s1Kicker: "Commercial & MSME Recovery • Business Owners, Traders & Suppliers",
-        s1Title: 'Structured Recovery for <span class="gradient-text">Overdue MSME &amp; Commercial</span> Payments',
-        s1Lead: "Organized invoice reconciliation, structured follow-ups, and statutory recovery facilitation—delivered <strong>Onsite</strong> and <strong>Digitally / Remotely (Pan-India)</strong> as a Facilitator Only.",
-        s1BannerHead: "Who This Deck Is For",
-        s1BannerBody: "MSME proprietors, manufacturers, traders, distributors, and service suppliers dealing with delayed receivables, stuck invoices, or disputed commercial dues.",
-        s1ReachLabel: "Service Mode",
-        s1ReachVal: "Onsite & Digital / Remote (Pan-India)",
-        s1RuleLabel: "Statutory Framework",
-        s1RuleVal: "MSMED Act, 2006 & Contract Principles",
-        s2Kicker: "Why Business Payments Get Stuck",
-        s2Title: "How Delayed Dues Hurt MSMEs & Commercial Sellers",
-        s2Lead: "Unclear follow-ups and unorganized records allow overdue bills to drag on while straining daily working capital.",
-        s2Card1Head: "Common Payment Delays",
-        s2C1P1: "Buyers stretching credit cycles well beyond agreed payment dates",
-        s2C1P2: "Partial payments leaving pending balances and ledger gaps",
-        s2C1P3: "Informal phone follow-ups without a clear written trail",
-        s2Card2Head: "Working Capital Impact",
-        s2C2P1: "Cash-flow pressure on salaries, stock, raw material, and operations",
-        s2C2P2: "Higher borrowing reliance due to blocked receivables",
-        s2C2P3: "Time lost chasing unresponsive buyers without structured escalation",
-        s3Kicker: "Documentation & Ledger Audit",
-        s3Title: "Building a Clean, Verifiable Payment File",
-        s3Lead: "Strong recovery starts with matching every invoice and delivery record against buyer commitments and payment history.",
-        s3C1Head: "1. PO & Invoice Check",
-        s3C1Body: "Verifying purchase orders, tax invoices, agreed payment terms, and due dates.",
-        s3C2Head: "2. Dispatch & Ledger Audit",
-        s3C2Body: "Mapping delivery challans/proofs, part-payments, credit/debit notes, and net pending dues.",
-        s3C3Head: "3. Communication Trail",
-        s3C3Body: "Organizing prior reminders, emails, acknowledgments, and Udyam/MSME registration details.",
-        s4Kicker: "Structured Follow-Up & Statutory Path",
-        s4Title: "Step-by-Step Recovery & MSMED Samadhaan Alignment",
-        s4Lead: "Moving from structured reminders and escalation notices to MSME Samadhaan filing where eligible under the MSMED Act, 2006.",
-        s4C1Head: "Structured Notices & Escalation",
-        s4C1Body: "Clear written demand/inquiry correspondence and step-by-step escalation to higher/decision authorities with organized record tracking.",
-        s4C2Head: "MSMED Act, 2006 & Samadhaan",
-        s4C2Body: "Supporting eligible MSME payment recovery workflows aligned with MSMED Act, 2006 (including Sections 15 & 16 provisions) and contract principles.",
-        s4Note: "Keep official correspondence well-documented with rbconsultancyjalgaon@gmail.com tracked as instructed during case handling.",
-        s5Kicker: "Ideal Time Required",
-        s5Title: "Ideal Target Timelines Across Recovery Stages",
-        s5Lead: "Target turnaround windows for preparation and follow-up—actual payout/resolution time also depends on buyer response and forum/council timelines.",
-        s5T1: "1–2 Days",
-        s5H1: "Preliminary Check",
-        s5B1: "Initial review of invoices, ledger, and dues once shared.",
-        s5T2: "1–3 Days",
-        s5H2: "Onboarding & Setup",
-        s5B2: "Authorization/mandate setup and case document organization.",
-        s5T3: "2–5 Days",
-        s5H3: "Audit & Notices",
-        s5B3: "Ledger reconciliation, demand/inquiry drafts, and filing prep.",
-        s5T4: "Buyer / Forum-Dependent",
-        s5H4: "Follow-Up & Recovery",
-        s5B4: "Escalation cycles and recovery tracking until funds are received.",
-        s6Kicker: "Fee Structure & Advance Policy",
-        s6Title: "Clear Commercial Structure & Non-Refundable Advance",
-        s6Lead: "Transparent fee tier for cases up to ₹3,00,000 (3L), subject to case analysis, with a completely non-refundable advance fee and 12% share on total received funds.",
-        s6C1Head: "Case Fee, Advance & Recovery Share",
-        s6C1P1: "<strong>Complimentary Preliminary Check:</strong> Initial review of dues and documents before onboarding",
-        s6C1P2: "<strong>Cases Up to ₹3,00,000 (3L):</strong> ₹5,000 fee, which can change upon case analysis after file review",
-        s6C1P3: "<strong>Completely Non-Refundable Advance:</strong> The advance fee is completely non-refundable once paid",
-        s6C1P4: "<strong>12% on Total Received Funds:</strong> Success-linked share calculated on total funds received (no fee details inside authorization letters)",
-        s6C2Head: "Facilitator & Liability Scope",
-        s6C2P1: "<strong>Facilitator Only:</strong> Acts as a facilitator/consultant—not a court advocate or collection agency taking unlawful shortcuts",
-        s6C2P2: "<strong>Document Liability:</strong> Primary generation, genuineness, and accuracy of documents—and legal/financial liabilities—rest solely on the client and issuing authorities",
-        s6C2P3: "<strong>Onsite & Digital:</strong> Flexible support across Maharashtra and Pan-India",
-        s7Kicker: "Value for MSMEs & Suppliers",
-        s7Title: "Why Business Owners Choose RB Consultancy",
-        s7Lead: "Keep running your business while we structure the paperwork, follow-ups, and recovery process.",
-        s7C1Head: "Structured & Disciplined",
-        s7C1Body: "Replaces random reminders with documented notices, clear timelines, and step-by-step escalation.",
-        s7C2Head: "Time & Focus Saved",
-        s7C2Body: "Frees business owners and accounts staff from repetitive chasing on stuck receivables.",
-        s7C3Head: "Clear Commercial Terms",
-        s7C3Body: "₹5,000 fee for cases up to 3L (subject to case analysis), completely non-refundable advance, and 12% on total received funds.",
-        s8Kicker: "Next Steps",
-        s8Title: "Start With a Preliminary Dues Check",
-        s8Lead: "Share pending invoice details, buyer communication/ledger summary, and Udyam/business info to begin.",
-        s8ContactBody: "<strong>Phone / WhatsApp:</strong> +91 93255 64770<br /><strong>Official Email (Keep in CC):</strong> rbconsultancyjalgaon@gmail.com<br /><strong>Service Mode:</strong> Onsite &amp; Digital / Remote (Pan-India)",
-        s8NoteHead: "Facilitator Note",
-        s8NoteBody: "Facilitator Only. All document, legal, and financial liabilities rest solely on the client and document-issuing authorities."
+        subTitle: "MSME Payment Recovery",
+        hubBtn: "← Hub",
+        prev: "← Prev",
+        next: "Next →",
+        done: "Done ✓",
+        s1Kicker: "What We Do",
+        s1Head: "Organizing Recovery for Stuck MSME Payments",
+        s1Talk: "When your goods or services are delivered and a buyer holds up payment, we help organize bill and ledger checks, structured follow-ups, escalation, and recovery facilitation aligned with the MSMED Act, 2006.",
+        s2Kicker: "Process & Fees",
+        s2Head: "How the Process Works & Fee Terms",
+        s2Talk: "We start with a preliminary check of your invoices, ledger, and pending dues, then set up the papers and structured follow-up/recovery steps:",
+        s2P1: "Cases up to ₹3,00,000 (3L): ₹5,000 fee, which can change upon case analysis.",
+        s2P2: "Advance fee is completely non-refundable.",
+        s2P3: "12% share on total received funds.",
+        s3Kicker: "Ending",
+        s3Head: "Take the First Step on Stuck Dues",
+        s3Talk: "Instead of letting overdue bills drag on without a clear record, share your invoice and ledger details at +91 93255 64770 or rbconsultancyjalgaon@gmail.com for a preliminary review."
       },
       hi: {
-        deckSub: "डेक 3 / 3 • कमर्शियल व MSME पेमेंट रिकवरी",
-        prevLabel: "← पिछला",
-        nextLabel: "अगला →",
-        doneLabel: "पूर्ण ✓",
-        counterFmt: (cur, tot) => `स्लाइड ${cur} / ${tot}`,
-        s1Kicker: "कमर्शियल व MSME रिकवरी • व्यापारी, उद्योजक व सप्लायर्स",
-        s1Title: '<span class="gradient-text">अटके MSME व कमर्शियल</span> पेमेंट की व्यवस्थित रिकवरी',
-        s1Lead: "बिल व लेजर मिलान, तय फॉलो-अप और कानूनी प्रक्रिया सहायता—<strong>ऑनसाइट</strong> व <strong>डिजिटल / रिमोट (पैन-इंडिया)</strong>, केवल फैसिलिटेटर के रूप में।",
-        s1BannerHead: "यह प्रेजेंटेशन किसके लिए है",
-        s1BannerBody: "MSME संचालक, व्यापारी, डिस्ट्रीब्यूटर्स और सप्लायर्स जिनका माल या सेवा का पैसा समय पर नहीं मिल रहा है या अटका हुआ है।",
-        s1ReachLabel: "सेवा माध्यम",
-        s1ReachVal: "ऑनसाइट व डिजिटल / रिमोट (पैन-इंडिया)",
-        s1RuleLabel: "कानूनी आधार",
-        s1RuleVal: "MSMED Act, 2006 व अनुबंध सिद्धांत",
-        s2Kicker: "व्यापारिक पैसा क्यों अटकता है",
-        s2Title: "देर से मिलने वाले पेमेंट से MSME को नुकसान",
-        s2Lead: "बिना लिखित रिकॉर्ड व तय फॉलो-अप के बकाया लंबे समय तक अटका रहता है और वर्किंग कैपिटल पर दबाव पड़ता है।",
-        s2Card1Head: "पेमेंट अटकने की आम वजहें",
-        s2C1P1: "तय तारीख के बाद भी खरीदार द्वारा पेमेंट आगे बढ़ाना",
-        s2C1P2: "थोड़ा-थोड़ा पेमेंट देकर बड़ा बकाया बाकी रखना",
-        s2C1P3: "बिना पक्के लिखित रिकॉर्ड के सिर्फ फोन पर बात करते रहना",
-        s2Card2Head: "बिजनेस पर असर",
-        s2C2P1: "स्टाफ, माल, कच्चा माल व रोजमर्रा के खर्च में दिक्कत",
-        s2C2P2: "पैसा अटकने से लोन या उधार पर निर्भरता बढ़ना",
-        s2C2P3: "व्यवस्थित एस्केलेशन न होने से समय की बर्बादी",
-        s3Kicker: "कागजात व लेजर जांच",
-        s3Title: "मजबूत व साफ रिकवरी फाइल तैयार करना",
-        s3Lead: "सफल रिकवरी के लिए हर बिल, डिलीवरी व पेमेंट का हिसाब पक्का होना जरूरी है।",
-        s3C1Head: "1. PO व बिल की जांच",
-        s3C1Body: "परचेज ऑर्डर, टैक्स इनवॉइस, पेमेंट शर्तें और ड्यू डेट की जांच।",
-        s3C2Head: "2. डिलीवरी व लेजर मिलान",
-        s3C2Body: "डिलीवरी चालान/सबूत, आंशिक पेमेंट, क्रेडिट/डेबिट नोट और शुद्ध बकाया का मिलान।",
-        s3C3Head: "3. संवाद व उद्यम रिकॉर्ड",
-        s3C3Body: "पुराने रिमाइंडर, ईमेल, पावती और उद्यम/MSME विवरण व्यवस्थित करना।",
-        s4Kicker: "फॉलो-अप व समाधान प्रक्रिया",
-        s4Title: "व्यवस्थित नोटिस से MSME Samadhaan तक की राह",
-        s4Lead: "लिखित फॉलो-अप व एस्केलेशन से लेकर पात्र मामलों में MSMED Act, 2006 के तहत MSME Samadhaan तक की तैयारी।",
-        s4C1Head: "लिखित नोटिस व एस्केलेशन",
-        s4C1Body: "स्पष्ट मांग/पूछताछ पत्र और जिम्मेदार अधिकारी तक क्रमवार फॉलो-अप व रिकॉर्ड ट्रैकिंग।",
-        s4C2Head: "MSMED Act, 2006 व Samadhaan",
-        s4C2Body: "पात्र MSME मामलों में MSMED Act, 2006 (सेक्शन 15 व 16 प्रावधानों सहित) व अनुबंध नियमों के अनुसार रिकवरी सहायता।",
-        s4Note: "आधिकारिक पत्राचार का स्पष्ट रिकॉर्ड रखें और निर्देशानुसार rbconsultancyjalgaon@gmail.com को CC में रखें।",
-        s5Kicker: "अपेक्षित आदर्श समय",
-        s5Title: "रिकवरी के हर चरण के लिए आदर्श समय",
-        s5Lead: "हमारे कार्य का संभावित समय—अंतिम भुगतान खरीदार के जवाब व संबंधित मंच/काउंसिल की प्रक्रिया पर निर्भर करता है।",
-        s5T1: "1–2 दिन",
-        s5H1: "प्राथमिक जांच",
-        s5B1: "बिल, लेजर व बकाया विवरण मिलने पर शुरुआती समीक्षा।",
-        s5T2: "1–3 दिन",
-        s5H2: "ऑनबोर्डिंग व सेटअप",
-        s5B2: "ऑथराइजेशन व केस कागजात का सेटअप।",
-        s5T3: "2–5 दिन",
-        s5H3: "ऑडिट व नोटिस ड्राफ्ट",
-        s5B3: "लेजर मिलान, नोटिस/आवेदन ड्राफ्ट व फाइलिंग तैयारी।",
-        s5T4: "खरीदार / मंच अनुसार",
-        s5H4: "फॉलो-अप व वसूली",
-        s5B4: "पैसा आने तक फॉलो-अप व एस्केलेशन ट्रैकिंग।",
-        s6Kicker: "शुल्क संरचना व एडवांस नियम",
-        s6Title: "स्पष्ट शुल्क व्यवस्था व नॉन-रिफंडेबल एडवांस",
-        s6Lead: "₹3,00,000 (3L) तक के मामलों के लिए ₹5,000 फीस (केस एनालिसिस के अनुसार बदल सकती है), एडवांस फीस पूरी तरह नॉन-रिफंडेबल और कुल प्राप्त राशि पर 12% हिस्सा।",
-        s6C1Head: "केस फीस, एडवांस व प्राप्त राशि का हिस्सा",
-        s6C1P1: "<strong>फ्री प्राथमिक जांच:</strong> शुरुआत से पहले बकाया व कागजात की प्रारंभिक जांच",
-        s6C1P2: "<strong>₹3,00,000 (3L) तक के केस:</strong> ₹5,000 फीस, जो केस एनालिसिस के बाद बदल सकती है",
-        s6C1P3: "<strong>पूरी तरह नॉन-रिफंडेबल एडवांस:</strong> एडवांस फीस पूरी तरह नॉन-रिफंडेबल है",
-        s6C1P4: "<strong>कुल प्राप्त राशि पर 12%:</strong> जो कुल रकम प्राप्त होगी उस पर 12% हिस्सा (ऑथराइजेशन पत्र में फीस विवरण नहीं लिखा जाता)",
-        s6C2Head: "फैसिलिटेटर व जिम्मेदारी का दायरा",
-        s6C2P1: "<strong>केवल फैसिलिटेटर:</strong> हम फैसिलिटेटर/कंसल्टेंट हैं, कोर्ट वकील या अवैध तरीका अपनाने वाली एजेंसी नहीं",
-        s6C2P2: "<strong>दस्तावेज दायित्व:</strong> दस्तावेजों की मूल तैयारी, सत्यता व शुद्धता तथा कानूनी/वित्तीय दायित्व केवल क्लाइंट व जारी करने वाली संस्था के होंगे",
-        s6C2P3: "<strong>ऑनसाइट व डिजिटल:</strong> महाराष्ट्र व पूरे भारत में सुविधाजनक सेवा",
-        s7Kicker: "MSME व सप्लायर्स को लाभ",
-        s7Title: "व्यापारी RB Consultancy क्यों चुनते हैं",
-        s7Lead: "आप अपने व्यापार पर ध्यान दें, कागजी कार्रवाई व फॉलो-अप का क्रम हम संभालते हैं।",
-        s7C1Head: "व्यवस्थित व अनुशासित तरीका",
-        s7C1Body: "अव्यवस्थित फॉलो-अप के बजाय लिखित रिकॉर्ड, तय समय और क्रमवार एस्केलेशन।",
-        s7C2Head: "समय व ऊर्जा की बचत",
-        s7C2Body: "मालिक और अकाउंट्स स्टाफ का बार-बार चक्कर लगाने का समय बचता है।",
-        s7C3Head: "साफ व पारदर्शी शर्तें",
-        s7C3Body: "₹3,00,000 (3L) तक के केस में ₹5,000 फीस (केस एनालिसिस अनुसार), नॉन-रिफंडेबल एडवांस व कुल प्राप्त राशि पर 12%।",
-        s8Kicker: "अगला कदम",
-        s8Title: "बकाया की प्राथमिक जांच से शुरुआत करें",
-        s8Lead: "शुरुआत के लिए पेंडिंग बिल विवरण, लेजर/संवाद सारांश और उद्यम/बिजनेस जानकारी साझा करें।",
-        s8ContactBody: "<strong>फोन / WhatsApp:</strong> +91 93255 64770<br /><strong>आधिकारिक ईमेल (CC में रखें):</strong> rbconsultancyjalgaon@gmail.com<br /><strong>सेवा माध्यम:</strong> ऑनसाइट व डिजिटल / रिमोट (पैन-इंडिया)",
-        s8NoteHead: "फैसिलिटेटर नोट",
-        s8NoteBody: "केवल फैसिलिटेटर। सभी दस्तावेजी, कानूनी और वित्तीय दायित्व केवल क्लाइंट और दस्तावेज जारी करने वाले प्राधिकारियों पर रहेंगे।"
+        subTitle: "MSME पेमेंट रिकवरी",
+        hubBtn: "← हब",
+        prev: "← पिछला",
+        next: "अगला →",
+        done: "पूर्ण ✓",
+        s1Kicker: "हम क्या करते हैं",
+        s1Head: "अटके MSME पेमेंट की रिकवरी को व्यवस्थित करना",
+        s1Talk: "जब आपका माल या सेवा हो चुकी हो और खरीदार पैसा दबाकर बैठा हो, तो हम बिल व लेजर मिलान, लिखित फॉलो-अप, एस्केलेशन और MSMED Act, 2006 के अनुसार रिकवरी की प्रक्रिया को आगे बढ़ाते हैं।",
+        s2Kicker: "प्रोसेस व फीस",
+        s2Head: "प्रोसेस कैसी होती है और फीस क्या है",
+        s2Talk: "हम पहले आपके बिल, लेजर और बकाया की प्राथमिक जांच करते हैं, फिर कागजात और फॉलो-अप/रिकवरी का क्रम चलाते हैं:",
+        s2P1: "₹3,00,000 (3L) तक के केस: ₹5,000 फीस, जो केस एनालिसिस के अनुसार बदल सकती है।",
+        s2P2: "एडवांस फीस पूरी तरह नॉन-रिफंडेबल है।",
+        s2P3: "कुल प्राप्त राशि पर 12% हिस्सा।",
+        s3Kicker: "एंडिंग",
+        s3Head: "अटके बकाया पर सही शुरुआत करें",
+        s3Talk: "बकाया को बिना साफ रिकॉर्ड के यूं ही लटकाए रखने के बजाय +91 93255 64770 या rbconsultancyjalgaon@gmail.com पर बिल व लेजर विवरण साझा करें, हम शुरुआती जांच करते हैं।"
       },
       mr: {
-        deckSub: "डेक ३ / ३ • कमर्शियल व MSME पेमेंट रिकव्हरी",
-        prevLabel: "← मागील",
-        nextLabel: "पुढील →",
-        doneLabel: "पूर्ण ✓",
-        counterFmt: (cur, tot) => `स्लाइड ${cur} / ${tot}`,
-        s1Kicker: "कमर्शियल व MSME रिकव्हरी • व्यावसायिक, व्यापारी व सप्लायर्स",
-        s1Title: '<span class="gradient-text">अडकलेल्या MSME व कमर्शियल</span> पेमेंटची नियोजनबद्ध रिकव्हरी',
-        s1Lead: "बिल व लेजर ताळमेळ, नियोजनबद्ध पाठपुरावा आणि कायदेशीर प्रक्रिया सहाय्य—<strong>ऑनसाईट</strong> व <strong>डिजिटल / रिमोट (पॅन-इंडिया)</strong>, केवळ फॅसिलिटेटर म्हणून.",
-        s1BannerHead: "हे प्रेझेंटेशन कोणासाठी आहे",
-        s1BannerBody: "MSME व्यावसायिक, उत्पादक, व्यापारी, वितरक आणि सप्लायर्स ज्यांचे मालाचे किंवा सेवेचे पैसे वेळेवर मिळत नाहीत किंवा थकले आहेत.",
-        s1ReachLabel: "सेवा माध्यम",
-        s1ReachVal: "ऑनसाईट व डिजिटल / रिमोट (पॅन-इंडिया)",
-        s1RuleLabel: "कायदेशीर चौकट",
-        s1RuleVal: "MSMED Act, 2006 व करार तत्त्वे",
-        s2Kicker: "व्यावसायिक पैसे का अडकतात",
-        s2Title: "उशिरा मिळणाऱ्या पेमेंटमुळे MSME वर होणारा परिणाम",
-        s2Lead: "लिखित नोंदी व ठोस पाठपुराव्याअभावी थकबाकी लांबते आणि खेळत्या भांडवलावर (वर्किंग कॅपिटल) ताण येतो.",
-        s2Card1Head: "पेमेंट थकण्याची प्रमुख कारणे",
-        s2C1P1: "ठरलेल्या मुदतीनंतरही खरेदीदाराकडून पेमेंट पुढे ढकलणे",
-        s2C1P2: "तुकड्या-तुकड्यात पेमेंट देऊन मोठी रक्कम शिल्लक ठेवणे",
-        s2C1P3: "पक्क्या लिखित पुराव्यांशिवाय केवळ फोनवर पाठपुरावा करणे",
-        s2Card2Head: "व्यवसायावर होणारा परिणाम",
-        s2C2P1: "पगार, माल, कच्चा माल व दैनंदिन खर्चात अडचण",
-        s2C2P2: "पैसे अडकल्याने कर्ज किंवा उसनवारीवर अवलंबित्व वाढणे",
-        s2C2P3: "नियोजनबद्ध एस्केलेशन नसल्याने वेळेचा अपव्यय",
-        s3Kicker: "कागदपत्रे व लेजर तपासणी",
-        s3Title: "स्पष्ट व पडताळणीयोग्य रिकव्हरी फाईल तयार करणे",
-        s3Lead: "यशस्वी रिकव्हरीसाठी प्रत्येक बिल, डिलीवरी व पेमेंटचा हिशेब अचूक असणे महत्त्वाचे आहे.",
-        s3C1Head: "१. PO व बिलांची तपासणी",
-        s3C1Body: "परचेज ऑर्डर, टॅक्स इनव्हॉइस, पेमेंट अटी आणि देय तारखांची खात्री.",
-        s3C2Head: "२. डिलीवरी व लेजर ताळमेळ",
-        s3C2Body: "डिलीवरी चालान/पुरावे, आंशिक पेमेंट, क्रेडिट/डेबिट नोट आणि निव्वळ थकबाकीचा ताळमेळ.",
-        s3C3Head: "३. संवाद व उद्यम नोंदी",
-        s3C3Body: "पूर्वीचे रिमाइंडर, ईमेल, पावत्या आणि उद्यम/MSME माहिती व्यवस्थित लावणे.",
-        s4Kicker: "पाठपुरावा व समाधान प्रक्रिया",
-        s4Title: "नियोजनबद्ध नोटीसपासून MSME Samadhaan पर्यंतचा मार्ग",
-        s4Lead: "लिखित पाठपुरावा व एस्केलेशनपासून पात्र प्रकरणांत MSMED Act, 2006 अंतर्गत MSME Samadhaan अर्जापर्यंतची तयारी.",
-        s4C1Head: "लिखित नोटीस व एस्केलेशन",
-        s4C1Body: "स्पष्ट मागणी/चौकशी पत्रे आणि जबाबदार अधिकाऱ्यांपर्यंत टप्प्याटप्प्याने पाठपुरावा व नोंद.",
-        s4C2Head: "MSMED Act, 2006 व Samadhaan",
-        s4C2Body: "पात्र MSME प्रकरणांत MSMED Act, 2006 (सेक्शन १५ व १६ तरतुदींसह) व करार नियमांनुसार रिकव्हरी सहाय्य.",
-        s4Note: "अधिकृत पत्राचाराची स्पष्ट नोंद ठेवा आणि निर्देशानुसार rbconsultancyjalgaon@gmail.com ला CC मध्ये ठेवा.",
-        s5Kicker: "अपेक्षित आदर्श वेळ",
-        s5Title: "रिकव्हरीच्या प्रत्येक टप्प्यासाठी आदर्श वेळ",
-        s5Lead: "आमच्या कामाचा संभाव्य कालावधी—अंतिम रक्कम खरेदीदाराचा प्रतिसाद व संबंधित मंच/कौन्सिलच्या प्रक्रियेवर अवलंबून असते.",
-        s5T1: "१–२ दिवस",
-        s5H1: "प्राथमिक तपासणी",
-        s5B1: "बिल, लेजर व थकबाकी तपशील मिळाल्यावर सुरुवातीची पाहणी.",
-        s5T2: "१–३ दिवस",
-        s5H2: "ऑनबोर्डिंग व सेटअप",
-        s5B2: "ऑथराइजेशन व केस कागदपत्रांची मांडणी.",
-        s5T3: "२–५ दिवस",
-        s5H3: "ऑडिट व नोटीस मसुदा",
-        s5B3: "लेजर ताळमेळ, नोटीस/अर्ज मसुदा व फाइलिंग तयारी.",
-        s5T4: "खरेदीदार / मंचानुसार",
-        s5H4: "पाठपुरावा व वसुली",
-        s5B4: "रक्कम हातात येईपर्यंत पाठपुरावा व एस्केलेशन ट्रॅकिंग.",
-        s6Kicker: "फी रचना व ॲडव्हान्स नियम",
-        s6Title: "स्पष्ट शुल्क रचना व नॉन-रिफंडेबल ॲडव्हान्स",
-        s6Lead: "₹3,00,000 (3L) पर्यंतच्या केसेससाठी ₹5,000 फी (केस ॲनालिसिसनुसार बदलू शकते), ॲडव्हान्स फी पूर्णपणे नॉन-रिफंडेबल आणि एकूण प्राप्त रकमेवर १२% हिस्सा.",
-        s6C1Head: "केस फी, ॲडव्हान्स व प्राप्त रकमेचा वाटा",
-        s6C1P1: "<strong>मोफत प्राथमिक तपासणी:</strong> सुरुवातीपूर्वी थकबाकी व कागदपत्रांची प्राथमिक पाहणी",
-        s6C1P2: "<strong>₹3,00,000 (3L) पर्यंतची प्रकरणे:</strong> ₹5,000 फी, जी केस ॲनालिसिसनंतर बदलू शकते",
-        s6C1P3: "<strong>पूर्णपणे नॉन-रिफंडेबल ॲडव्हान्स:</strong> ॲडव्हान्स फी पूर्णपणे नॉन-रिफंडेबल आहे",
-        s6C1P4: "<strong>एकूण प्राप्त रकमेवर १२%:</strong> जी एकूण रक्कम प्राप्त होईल त्यावर १२% हिस्सा (ऑथराइजेशन पत्रात फी तपशील लिहिला जात नाही)",
-        s6C2Head: "फॅसिलिटेटर व जबाबदारीची व्याप्ती",
-        s6C2P1: "<strong>केवळ फॅसिलिटेटर:</strong> आम्ही फॅसिलिटेटर/कन्सल्टंट आहोत, कोर्ट वकील किंवा बेकायदेशीर मार्ग वापरणारी एजन्सी नाही",
-        s6C2P2: "<strong>कागदपत्र जबाबदारी:</strong> कागदपत्रांची मूळ निर्मिती, सत्यता व अचूकता तसेच कायदेशीर/आर्थिक जबाबदाऱ्या केवळ क्लायंट व जारी करणाऱ्या संस्थेच्या राहतील",
-        s6C2P3: "<strong>ऑनसाईट व डिजिटल:</strong> महाराष्ट्र व संपूर्ण भारतात लवचिक सेवा",
-        s7Kicker: "MSME व सप्लायर्सना फायदा",
-        s7Title: "व्यावसायिक RB Consultancy का निवडतात",
-        s7Lead: "तुम्ही तुमच्या व्यवसायावर लक्ष केंद्रित करा, कागदपत्रे व पाठपुराव्याचा क्रम आम्ही सांभाळतो.",
-        s7C1Head: "नियोजनबद्ध व शिस्तबद्ध पद्धत",
-        s7C1Body: "अव्यवस्थित पाठपुराव्याऐवजी लिखित नोंदी, ठोस वेळ आणि टप्प्याटप्प्याने एस्केलेशन.",
-        s7C2Head: "वेळ व श्रमाची बचत",
-        s7C2Body: "मालक व अकाउंट्स स्टाफचा वारंवार पाठपुरावा करण्याचा वेळ वाचतो.",
-        s7C3Head: "स्पष्ट व पारदर्शक अटी",
-        s7C3Body: "₹3,00,000 (3L) पर्यंतच्या केसेससाठी ₹5,000 फी (केस ॲनालिसिसनुसार), नॉन-रिफंडेबल ॲडव्हान्स व एकूण प्राप्त रकमेवर १२%.",
-        s8Kicker: "पुढील पाऊल",
-        s8Title: "थकबाकीच्या प्राथमिक तपासणीपासून सुरुवात करा",
-        s8Lead: "सुरुवातीसाठी पेंडिंग बिल तपशील, लेजर/संवाद सारांश आणि उद्यम/व्यवसाय माहिती पाठवा.",
-        s8ContactBody: "<strong>फोन / WhatsApp:</strong> +91 93255 64770<br /><strong>अधिकृत ईमेल (CC मध्ये ठेवा):</strong> rbconsultancyjalgaon@gmail.com<br /><strong>सेवा माध्यम:</strong> ऑनसाईट व डिजिटल / रिमोट (पॅन-इंडिया)",
-        s8NoteHead: "फॅसिलिटेटर सूचना",
-        s8NoteBody: "केवळ फॅसिलिटेटर. सर्व कागदपत्री, कायदेशीर आणि आर्थिक जबाबदाऱ्या केवळ क्लायंट आणि कागदपत्रे जारी करणाऱ्या प्राधिकारियोंवर राहतील."
+        subTitle: "MSME पेमेंट रिकव्हरी",
+        hubBtn: "← हब",
+        prev: "← मागील",
+        next: "पुढील →",
+        done: "पूर्ण ✓",
+        s1Kicker: "आम्ही काय करतो",
+        s1Head: "अडलेल्या MSME पेमेंटची रिकव्हरी नियोजनबद्ध करणे",
+        s1Talk: "तुमचा माल किंवा सेवा पूर्ण होऊनही खरेदीदार पैसे अडवून बसला असेल, तर आम्ही बिल व लेजर ताळमेळ, लिखित पाठपुरावा, एस्केलेशन आणि MSMED Act, 2006 नुसार रिकव्हरीची प्रक्रिया पुढे नेतो.",
+        s2Kicker: "प्रोसेस व फी",
+        s2Head: "प्रोसेस कशी असते आणि फी किती असते",
+        s2Talk: "आम्ही आधी तुमची बिले, लेजर आणि थकबाकीची प्राथमिक तपासणी करतो, त्यानंतर कागदपत्रे व पाठपुरावा/रिकव्हरीचे टप्पे राबवतो:",
+        s2P1: "₹3,00,000 (3L) पर्यंतची प्रकरणे: ₹5,000 फी, जी केस ॲनालिसिसनुसार बदलू शकते.",
+        s2P2: "ॲडव्हान्स फी पूर्णपणे नॉन-रिफंडेबल आहे.",
+        s2P3: "एकूण प्राप्त रकमेवर १२% हिस्सा.",
+        s3Kicker: "एंडिंग",
+        s3Head: "थकबाकीवर योग्य सुरुवात करा",
+        s3Talk: "थकबाकी तशीच पडून ठेवण्याऐवजी +91 93255 64770 किंवा rbconsultancyjalgaon@gmail.com वर बिल व लेजर तपशील पाठवा, आम्ही प्राथमिक पाहणी करतो."
       }
     };
 
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const counterEl = document.getElementById("slideCounter");
-    const progressEl = document.getElementById("progressFill");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const dotsEl = document.getElementById("slideDots");
-
-    function renderDots() {
-      dotsEl.innerHTML = "";
-      slides.forEach((_, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "dot" + (idx === currentIndex ? " active" : "");
-        btn.setAttribute("aria-label", "Go to slide " + (idx + 1));
-        btn.onclick = () => showSlide(idx);
-        dotsEl.appendChild(btn);
-      });
-    }
-
-    function updateControls() {
-      const dict = TRANSLATIONS[currentLang];
-      counterEl.textContent = dict.counterFmt(currentIndex + 1, slides.length);
-      progressEl.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
-      prevBtn.textContent = dict.prevLabel;
-      prevBtn.disabled = currentIndex === 0;
-      nextBtn.textContent = currentIndex === slides.length - 1 ? dict.doneLabel : dict.nextLabel;
-      nextBtn.disabled = currentIndex === slides.length - 1;
-    }
-
-    function showSlide(index) {
-      if (index < 0 || index >= slides.length) return;
-      slides[currentIndex].classList.remove("active");
-      currentIndex = index;
-      slides[currentIndex].classList.add("active");
-      updateControls();
-      renderDots();
-    }
-
-    function changeSlide(step) {
-      showSlide(currentIndex + step);
-    }
-
-    function setLang(lang) {
-      currentLang = ["en", "hi", "mr"].includes(lang) ? lang : "en";
-      const dict = TRANSLATIONS[currentLang];
-      document.documentElement.lang = currentLang;
-      document.getElementById("btnEn").classList.toggle("active", currentLang === "en");
-      document.getElementById("btnHi").classList.toggle("active", currentLang === "hi");
-      document.getElementById("btnMr").classList.toggle("active", currentLang === "mr");
-
+    function render() {
+      const d = I18N[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnHi").classList.toggle("active", lang === "hi");
+      document.getElementById("btnMr").classList.toggle("active", lang === "mr");
       document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) {
-          el.innerHTML = dict[key];
-        }
+        const k = el.getAttribute("data-i18n");
+        if (d[k] !== undefined) el.textContent = d[k];
       });
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      document.getElementById("counter").textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById("progress").style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById("prevBtn").textContent = d.prev;
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("nextBtn").textContent = idx === slides.length - 1 ? d.done : d.next;
+      document.getElementById("nextBtn").disabled = idx === slides.length - 1;
+    }
 
-      updateControls();
+    function move(step) {
+      const nextIdx = idx + step;
+      if (nextIdx >= 0 && nextIdx < slides.length) {
+        idx = nextIdx;
+        render();
+      }
+    }
+
+    function setLang(newLang) {
+      lang = I18N[newLang] ? newLang : "en";
+      render();
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") changeSlide(1);
-      if (e.key === "ArrowLeft") changeSlide(-1);
+      if (e.key === "ArrowRight") move(1);
+      if (e.key === "ArrowLeft") move(-1);
     });
 
-    renderDots();
-    updateControls();
+    render();
   </script>
 </body>
 </html>
