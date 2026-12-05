@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RB Consultancy — Cashless TPA &amp; Desk Management Presentation</title>
+  <title>RB Consultancy — Cashless Desk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -11,52 +11,45 @@
     :root {
       --navy-950: #061326;
       --navy-900: #0b2242;
-      --navy-800: #123566;
       --emerald: #10b981;
       --emerald-dark: #059669;
       --sky: #38bdf8;
       --white: #ffffff;
       --mist: #f4f7fb;
-      --soft: #eaf2fb;
       --ink: #0f172a;
       --muted: #475569;
       --border: rgba(15, 34, 66, 0.11);
-      --radius-md: 16px;
-      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
       --radius-pill: 999px;
-      --shadow-lg: 0 24px 60px rgba(6, 19, 38, 0.24);
+      --shadow-lg: 0 24px 60px rgba(6, 19, 38, 0.26);
       --shadow-md: 0 12px 28px rgba(6, 19, 38, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
         radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.16), transparent 36%),
         radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.18), transparent 40%),
-        linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 60%, #0e2d57 100%);
+        linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 65%, #0e2d57 100%);
       color: var(--ink);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    h1, h2, h3, .deck-brand {
+    h1, h2, .brand-heading {
       font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
       letter-spacing: -0.02em;
     }
 
     .deck-shell {
       width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
+      max-width: 1000px;
       background: var(--mist);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
@@ -64,60 +57,51 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
-    /* Top Bar */
     .deck-topbar {
       background: var(--navy-950);
       color: var(--white);
-      padding: 16px 28px;
+      padding: 16px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
 
-    .rbc-badge {
+    .rbc-logo {
       width: 42px;
       height: 42px;
       border-radius: 50%;
       background: linear-gradient(135deg, #0b2242, #123566);
-      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      border: 1.5px solid rgba(56, 189, 248, 0.7);
       color: var(--white);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .deck-brand {
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
+    .brand-heading { font-size: 1.05rem; font-weight: 800; }
+    .brand-sub { font-size: 0.76rem; color: #93c5fd; }
 
-    .deck-sub {
-      font-size: 0.76rem;
-      color: #93c5fd;
-    }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .hub-link {
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
     }
 
     .lang-switch {
       display: inline-flex;
-      align-items: center;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-pill);
@@ -134,7 +118,6 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
       font-family: "Inter", "Noto Sans Devanagari", sans-serif;
     }
 
@@ -145,879 +128,265 @@
 
     .slide-counter {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #e2e8f0;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
-    .progress-track {
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      width: 100%;
-    }
+    .progress-track { height: 4px; background: rgba(255, 255, 255, 0.08); }
+    .progress-fill { height: 100%; width: 33.33%; background: linear-gradient(90deg, var(--emerald), var(--sky)); transition: width 0.25s ease; }
 
-    .progress-fill {
-      height: 100%;
-      width: 11.11%;
-      background: linear-gradient(90deg, var(--emerald), var(--sky));
-      transition: width 0.3s ease;
-    }
+    .slide-stage { padding: 38px 34px; min-height: 430px; display: flex; align-items: center; }
 
-    /* Slide Stage */
-    .slide-stage {
-      padding: 40px 36px;
-      min-height: 500px;
-      display: flex;
-      align-items: stretch;
-    }
+    .slide { display: none; width: 100%; }
+    .slide.active { display: block; }
 
-    .slide {
-      display: none;
-      width: 100%;
-      animation: fadeSlide 0.25s ease;
-    }
-
-    .slide.active {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .slide-kicker {
+    .kicker {
       display: inline-block;
       background: rgba(16, 185, 129, 0.14);
       color: var(--emerald-dark);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       padding: 5px 12px;
       border-radius: var(--radius-pill);
       margin-bottom: 12px;
     }
 
-    .slide h1 {
-      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+    .slide h1, .slide h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
       color: var(--navy-950);
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-
-    .slide h2 {
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
-      color: var(--navy-950);
+      margin-bottom: 16px;
       line-height: 1.2;
-      margin-bottom: 12px;
     }
 
-    .slide-lead {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 780px;
-      margin-bottom: 24px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, var(--emerald-dark), #0284c7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .card {
+    .talk-box {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 24px;
       box-shadow: var(--shadow-md);
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.75;
     }
 
-    .card h3 {
-      font-size: 1.02rem;
-      color: var(--navy-950);
-      margin-bottom: 8px;
-    }
-
-    .card p, .card li {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .card ul {
-      list-style: none;
+    .talk-list {
+      margin-top: 14px;
+      padding-left: 20px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 8px;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
     }
 
-    .card ul li::before {
-      content: "✓ ";
-      color: var(--emerald-dark);
-      font-weight: 800;
-    }
-
-    .time-pill {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 10px;
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
-      color: var(--white);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .hero-banner p {
-      color: #cbd5e1;
-      font-size: 0.94rem;
-      margin-top: 8px;
-    }
-
-    .banner-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 0.86rem;
-      color: #e2e8f0;
-    }
-
-    .banner-box strong {
-      color: #7dd3fc;
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    /* Bottom Controls */
     .deck-footer {
       background: var(--white);
       border-top: 1px solid var(--border);
-      padding: 14px 28px;
+      padding: 14px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
     .nav-btn {
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       padding: 10px 20px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--mist);
       color: var(--navy-950);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .nav-btn:hover:not(:disabled) {
-      background: #e0f2fe;
-    }
+    .nav-btn.primary { background: linear-gradient(135deg, var(--emerald), #0284c7); color: var(--white); border: none; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .nav-btn.primary {
-      background: linear-gradient(135deg, var(--emerald), #0284c7);
-      color: var(--white);
-      border: none;
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .slide-dots {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #cbd5e1;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .dot.active {
-      width: 22px;
-      border-radius: var(--radius-pill);
-      background: var(--navy-900);
-    }
-
-    @media (max-width: 860px) {
-      .grid-2, .grid-3, .grid-4, .hero-banner {
-        grid-template-columns: 1fr;
-      }
-      .slide-stage {
-        padding: 26px 20px;
-      }
-      body {
-        padding: 12px;
-      }
+    @media (max-width: 760px) {
+      .slide-stage { padding: 24px 18px; }
+      body { padding: 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="deck-shell" role="region" aria-label="RB Consultancy Cashless TPA & Desk Presentation">
+  <div class="deck-shell">
     <div class="deck-topbar">
-      <div class="brand-group">
-        <div class="rbc-badge">RBC</div>
+      <div class="brand-left">
+        <div class="rbc-logo">RBC</div>
         <div>
-          <div class="deck-brand">RB Consultancy</div>
-          <div class="deck-sub" data-i18n="deckSub">Deck 2 of 3 • Cashless TPA &amp; Desk (End-to-End Hospital)</div>
+          <div class="brand-heading">RB Consultancy</div>
+          <div class="brand-sub" data-i18n="subTitle">Cashless Desk</div>
         </div>
       </div>
-      <div class="topbar-right">
-        <div class="lang-switch" role="group" aria-label="Language selector">
+      <div class="top-actions">
+        <a class="hub-link" href="./presentations.html" data-i18n="hubBtn">← Hub</a>
+        <div class="lang-switch">
           <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" id="btnHi" onclick="setLang('hi')">हिंदी</button>
           <button type="button" class="lang-btn" id="btnMr" onclick="setLang('mr')">मराठी</button>
         </div>
-        <div class="slide-counter" id="slideCounter">Slide 1 of 9</div>
+        <div class="slide-counter" id="counter">1 / 3</div>
       </div>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
 
     <main class="slide-stage">
       <!-- Slide 1 -->
-      <section class="slide active" data-slide="1">
-        <span class="slide-kicker" data-i18n="s1Kicker">Cashless TPA &amp; Desk • Hospitals &amp; Billing Teams</span>
-        <h1 data-i18n="s1Title">End-to-End <span class="gradient-text">Cashless TPA &amp; Desk</span> Management for Hospitals</h1>
-        <p class="slide-lead" data-i18n="s1Lead">
-          From admission pre-auth and enhancements to discharge clearance and deadlock recovery—delivered on <strong>Onsite</strong> and <strong>Digital</strong> basis as a Facilitator Only.
-        </p>
-        <div class="hero-banner">
-          <div>
-            <h3 data-i18n="s1BannerHead">Who This Deck Is For</h3>
-            <p data-i18n="s1BannerBody">
-              Hospital owners, directors, TPA/cashless desk coordinators, and IPD billing teams looking for onsite or digital cashless support, query handling, and deadlock recovery.
-            </p>
-          </div>
-          <div class="banner-box">
-            <strong data-i18n="s1ReachLabel">Work Basis</strong>
-            <span data-i18n="s1ReachVal">Onsite &amp; Digital Basis</span>
-            <strong style="margin-top: 10px;" data-i18n="s1RoleLabel">Capacity</strong>
-            <span data-i18n="s1RoleVal">Facilitator Only</span>
-          </div>
+      <section class="slide active">
+        <span class="kicker" data-i18n="s1Kicker">What We Do</span>
+        <h1 data-i18n="s1Head">Hospital Cashless &amp; Deadlock Support</h1>
+        <div class="talk-box">
+          <p data-i18n="s1Talk">
+            For your hospital's cashless desk, we handle pre-auth, enhancement, query replies, discharge, and stuck cashless deadlock recovery—working on both onsite and digital basis, and providing an authorisation letter to our staff if you wish them to come to your hospital for security.
+          </p>
         </div>
       </section>
 
       <!-- Slide 2 -->
-      <section class="slide" data-slide="2">
-        <span class="slide-kicker" data-i18n="s2Kicker">Hospital Cashless Challenges</span>
-        <h2 data-i18n="s2Title">Common Bottlenecks in Hospital TPA &amp; Cashless Desks</h2>
-        <p class="slide-lead" data-i18n="s2Lead">
-          Small gaps at admission, during treatment, or at discharge can hold up approvals or reduce final settled amounts.
-        </p>
-        <div class="grid-2">
-          <div class="card">
-            <h3 data-i18n="s2Card1Head">Pre-Auth &amp; Mid-Stay Delays</h3>
-            <ul>
-              <li data-i18n="s2C1P1">Slow initial pre-authorization or room-category/eligibility mismatch</li>
-              <li data-i18n="s2C1P2">Delayed enhancement requests when ICU/ward stay or treatment expands</li>
-              <li data-i18n="s2C1P3">Repeated TPA deficiency queries holding up patient movement</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s2Card2Head">Discharge &amp; Settlement Leakage</h3>
-            <ul>
-              <li data-i18n="s2C2P1">Last-minute discharge bill holds and patient balance confusion</li>
-              <li data-i18n="s2C2P2">Unexplained deductions on room rent, consumables, or investigations</li>
-              <li data-i18n="s2C2P3">Untracked short-paid cashless settlements and stuck files</li>
-            </ul>
-          </div>
+      <section class="slide">
+        <span class="kicker" data-i18n="s2Kicker">How We Do It &amp; Fees</span>
+        <h2 data-i18n="s2Head">How It Works &amp; What It Costs</h2>
+        <div class="talk-box">
+          <p data-i18n="s2Talk">
+            We review the case and records first and coordinate onsite or digitally as needed—here is the clear fee structure:
+          </p>
+          <ul class="talk-list">
+            <li data-i18n="s2P1">Pre-auth to discharge process for a case: ₹2,000.</li>
+            <li data-i18n="s2P2">Only 1 part (pre-auth, discharge, enhancement, or query reply): ₹1,000.</li>
+            <li data-i18n="s2P3">Hospital cashless deadlock recovery: fee decided as per case analysis.</li>
+          </ul>
         </div>
       </section>
 
       <!-- Slide 3 -->
-      <section class="slide" data-slide="3">
-        <span class="slide-kicker" data-i18n="s3Kicker">Stage 1: Admission &amp; Pre-Auth</span>
-        <h2 data-i18n="s3Title">Clean Pre-Authorization Right From Admission</h2>
-        <p class="slide-lead" data-i18n="s3Lead">
-          Getting policy eligibility, clinical details, and cost estimates right at the start prevents early rejections.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 data-i18n="s3C1Head">1. Eligibility &amp; Policy Check</h3>
-            <p data-i18n="s3C1Body">Verifying policy coverage, TPA empanelment, waiting rules, and eligible room category upfront.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s3C2Head">2. Clinical &amp; Cost Alignment</h3>
-            <p data-i18n="s3C2Body">Matching diagnosis, symptoms, line of treatment, and estimated IPD package/charges clearly.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s3C3Head">3. Initial Approval Follow-Up</h3>
-            <p data-i18n="s3C3Body">Tracking initial cashless sanction and noting any co-pay, sub-limit, or non-payable conditions early.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 4 -->
-      <section class="slide" data-slide="4">
-        <span class="slide-kicker" data-i18n="s4Kicker">Stage 2 &amp; Stage 3: Enhancements, Queries &amp; Discharge</span>
-        <h2 data-i18n="s4Title">Mid-Stay Enhancements, Query Replies &amp; Final Discharge</h2>
-        <p class="slide-lead" data-i18n="s4Lead">
-          Keeping indoor case papers (ICP), billing, and TPA communication synchronized through discharge and settlement.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 data-i18n="s4C1Head">Timely Enhancements</h3>
-            <p data-i18n="s4C1Body">Submitting enhancement requests before approved limits run out, backed by updated clinical notes.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s4C2Head">Structured Query Replies</h3>
-            <p data-i18n="s4C2Body">Answering TPA deficiency queries point-by-point using ICP, investigation reports, and itemized bills.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s4C3Head">Discharge &amp; Settlement Audit</h3>
-            <p data-i18n="s4C3Body">Supporting final discharge approval and tracking settlement / short-paid deductions across onsite and digital work.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 5 -->
-      <section class="slide" data-slide="5">
-        <span class="slide-kicker" data-i18n="s5Kicker">Hospital Cashless Deadlock Recovery</span>
-        <h2 data-i18n="s5Title">Resolving Stuck &amp; Deadlocked Hospital Cashless Cases</h2>
-        <p class="slide-lead" data-i18n="s5Lead">
-          Dedicated recovery support when a hospital cashless file is stuck in deadlock, denial, or disputed settlement.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 data-i18n="s5C1Head">Deadlock Root-Cause Check</h3>
-            <p data-i18n="s5C1Body">Reviewing ICP, clinical notes, billing breakup, and TPA/insurer objections to find where the file stalled.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s5C2Head">Targeted Rebuttal &amp; Escalation</h3>
-            <p data-i18n="s5C2Body">Preparing factual clinical/billing clarification and structured follow-up with the concerned TPA/insurer side.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s5C3Head">Fee As Per Case Analysis</h3>
-            <p data-i18n="s5C3Body">For hospital cashless deadlock recovery, the fee is decided as per case analysis after reviewing the file details.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 6 -->
-      <section class="slide" data-slide="6">
-        <span class="slide-kicker" data-i18n="s6Kicker">Ideal Time Required</span>
-        <h2 data-i18n="s6Title">Ideal Target Timelines Across Desk Stages</h2>
-        <p class="slide-lead" data-i18n="s6Lead">
-          Target turnaround windows for onsite and digital desk work—actual approval/payment speed also depends on TPA/insurer response cycles.
-        </p>
-        <div class="grid-4">
-          <div class="card">
-            <span class="time-pill" data-i18n="s6T1">Same Day / 1–2 Days</span>
-            <h3 data-i18n="s6H1">Desk &amp; File Check</h3>
-            <p data-i18n="s6B1">Initial desk review and case/file check once shared.</p>
-          </div>
-          <div class="card">
-            <span class="time-pill" data-i18n="s6T2">1–2 Days</span>
-            <h3 data-i18n="s6H2">Authorisation &amp; Start</h3>
-            <p data-i18n="s6B2">Authorisation letter for hospital visit security and desk start.</p>
-          </div>
-          <div class="card">
-            <span class="time-pill" data-i18n="s6T3">Prompt / Same-Day</span>
-            <h3 data-i18n="s6H3">Pre-Auth / Part / Query</h3>
-            <p data-i18n="s6B3">Fast handling of pre-auth, enhancement, query reply, or discharge.</p>
-          </div>
-          <div class="card">
-            <span class="time-pill" data-i18n="s6T4">Case / TPA-Dependent</span>
-            <h3 data-i18n="s6H4">Deadlock &amp; Settlement</h3>
-            <p data-i18n="s6B4">Follow-up and closure as per case or TPA timeline.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 7 -->
-      <section class="slide" data-slide="7">
-        <span class="slide-kicker" data-i18n="s7Kicker">Fee Structure &amp; Authorisation</span>
-        <h2 data-i18n="s7Title">Clear Fee Structure &amp; Hospital Visit Authorisation</h2>
-        <p class="slide-lead" data-i18n="s7Lead">
-          Simple, clear rates for full-case or single-part cashless work, case-by-case fee for deadlock recovery, and an authorisation letter for hospital security.
-        </p>
-        <div class="grid-2">
-          <div class="card">
-            <h3 data-i18n="s7C1Head">Cashless Desk &amp; Deadlock Fee Structure</h3>
-            <ul>
-              <li data-i18n="s7C1P1"><strong>Pre-Auth to Discharge Process (Full Case):</strong> ₹2,000 per case</li>
-              <li data-i18n="s7C1P2"><strong>Only 1 Part (Pre-Auth, Discharge, Enhancement, or Query Reply):</strong> ₹1,000</li>
-              <li data-i18n="s7C1P3"><strong>Hospital Cashless Deadlock Recovery:</strong> Fee will be decided as per case analysis</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s7C2Head">Onsite / Digital Work &amp; Authorisation Letter</h3>
-            <ul>
-              <li data-i18n="s7C2P1"><strong>Onsite &amp; Digital Basis:</strong> We do both onsite and digital basis work as per your hospital need</li>
-              <li data-i18n="s7C2P2"><strong>Authorisation Letter for Security:</strong> We provide an authorisation letter to our staff if you wish them to come to your hospital for security</li>
-              <li data-i18n="s7C2P3"><strong>Facilitator Only &amp; Document Liability:</strong> Facilitator Only; primary generation, genuineness &amp; accuracy of documents—and legal/financial liabilities—rest solely on the client and issuing authorities</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 8 -->
-      <section class="slide" data-slide="8">
-        <span class="slide-kicker" data-i18n="s8Kicker">Hospital Benefits</span>
-        <h2 data-i18n="s8Title">How Hospitals Benefit From RB Consultancy</h2>
-        <p class="slide-lead" data-i18n="s8Lead">
-          Practical hospital, pharmacy, and billing domain knowledge applied on an onsite or digital basis.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 data-i18n="s8C1Head">Flexible Onsite &amp; Digital</h3>
-            <p data-i18n="s8C1Body">Use digital support or onsite staff visits backed by an authorisation letter for hospital security.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s8C2Head">Per-Case or Single-Part Clarity</h3>
-            <p data-i18n="s8C2Body">Pay ₹2,000 for pre-auth to discharge or ₹1,000 for a single part (pre-auth, discharge, enhancement, or query reply).</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s8C3Head">Deadlock File Support</h3>
-            <p data-i18n="s8C3Body">Focused analysis and follow-up for stuck cashless cases with fee decided as per case analysis.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 9 -->
-      <section class="slide" data-slide="9">
-        <span class="slide-kicker" data-i18n="s9Kicker">Next Steps</span>
-        <h2 data-i18n="s9Title">Book a Preliminary Cashless Desk Review</h2>
-        <p class="slide-lead" data-i18n="s9Lead">
-          Share your cashless workflow, pending pre-auth/query/discharge/deadlock cases, or onsite/digital requirement to start.
-        </p>
-        <div class="hero-banner">
-          <div>
-            <h3>RB Consultancy</h3>
-            <p data-i18n="s9ContactBody">
-              <strong>Phone / WhatsApp:</strong> +91 93255 64770<br />
-              <strong>Official Email:</strong> rbconsultancyjalgaon@gmail.com<br />
-              <strong>Work Basis:</strong> Onsite &amp; Digital Basis
-            </p>
-          </div>
-          <div class="banner-box">
-            <strong data-i18n="s9NoteHead">Facilitator Note</strong>
-            <span data-i18n="s9NoteBody">Facilitator Only. All document, legal, and financial liabilities rest solely on the client and document-issuing authorities.</span>
-          </div>
+      <section class="slide">
+        <span class="kicker" data-i18n="s3Kicker">Ending</span>
+        <h2 data-i18n="s3Head">Let's Get Your Desk &amp; Stuck Cases Moving</h2>
+        <div class="talk-box">
+          <p data-i18n="s3Talk">
+            Whether you want onsite or digital support—or need help with a stuck cashless file—call or message us at +91 93255 64770 or rbconsultancyjalgaon@gmail.com and we'll take it from there.
+          </p>
         </div>
       </section>
     </main>
 
     <div class="deck-footer">
-      <button type="button" class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
-      <div class="slide-dots" id="slideDots" aria-label="Slide navigation dots"></div>
-      <button type="button" class="nav-btn primary" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+      <button type="button" class="nav-btn" id="prevBtn" onclick="move(-1)" disabled>← Prev</button>
+      <button type="button" class="nav-btn primary" id="nextBtn" onclick="move(1)">Next →</button>
     </div>
   </div>
 
   <script>
-    let currentLang = "en";
-    let currentIndex = 0;
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+    let lang = "en";
 
-    const TRANSLATIONS = {
+    const I18N = {
       en: {
-        deckSub: "Deck 2 of 3 • Cashless TPA & Desk (End-to-End Hospital)",
-        prevLabel: "← Previous",
-        nextLabel: "Next →",
-        doneLabel: "Done ✓",
-        counterFmt: (cur, tot) => `Slide ${cur} of ${tot}`,
-        s1Kicker: "Cashless TPA & Desk • Hospitals & Billing Teams",
-        s1Title: 'End-to-End <span class="gradient-text">Cashless TPA &amp; Desk</span> Management for Hospitals',
-        s1Lead: "From admission pre-auth and enhancements to discharge clearance and deadlock recovery—delivered on <strong>Onsite</strong> and <strong>Digital</strong> basis as a Facilitator Only.",
-        s1BannerHead: "Who This Deck Is For",
-        s1BannerBody: "Hospital owners, directors, TPA/cashless desk coordinators, and IPD billing teams looking for onsite or digital cashless support, query handling, and deadlock recovery.",
-        s1ReachLabel: "Work Basis",
-        s1ReachVal: "Onsite & Digital Basis",
-        s1RoleLabel: "Capacity",
-        s1RoleVal: "Facilitator Only",
-        s2Kicker: "Hospital Cashless Challenges",
-        s2Title: "Common Bottlenecks in Hospital TPA & Cashless Desks",
-        s2Lead: "Small gaps at admission, during treatment, or at discharge can hold up approvals or reduce final settled amounts.",
-        s2Card1Head: "Pre-Auth & Mid-Stay Delays",
-        s2C1P1: "Slow initial pre-authorization or room-category/eligibility mismatch",
-        s2C1P2: "Delayed enhancement requests when ICU/ward stay or treatment expands",
-        s2C1P3: "Repeated TPA deficiency queries holding up patient movement",
-        s2Card2Head: "Discharge & Settlement Leakage",
-        s2C2P1: "Last-minute discharge bill holds and patient balance confusion",
-        s2C2P2: "Unexplained deductions on room rent, consumables, or investigations",
-        s2C2P3: "Untracked short-paid cashless settlements and stuck files",
-        s3Kicker: "Stage 1: Admission & Pre-Auth",
-        s3Title: "Clean Pre-Authorization Right From Admission",
-        s3Lead: "Getting policy eligibility, clinical details, and cost estimates right at the start prevents early rejections.",
-        s3C1Head: "1. Eligibility & Policy Check",
-        s3C1Body: "Verifying policy coverage, TPA empanelment, waiting rules, and eligible room category upfront.",
-        s3C2Head: "2. Clinical & Cost Alignment",
-        s3C2Body: "Matching diagnosis, symptoms, line of treatment, and estimated IPD package/charges clearly.",
-        s3C3Head: "3. Initial Approval Follow-Up",
-        s3C3Body: "Tracking initial cashless sanction and noting any co-pay, sub-limit, or non-payable conditions early.",
-        s4Kicker: "Stage 2 & Stage 3: Enhancements, Queries & Discharge",
-        s4Title: "Mid-Stay Enhancements, Query Replies & Final Discharge",
-        s4Lead: "Keeping indoor case papers (ICP), billing, and TPA communication synchronized through discharge and settlement.",
-        s4C1Head: "Timely Enhancements",
-        s4C1Body: "Submitting enhancement requests before approved limits run out, backed by updated clinical notes.",
-        s4C2Head: "Structured Query Replies",
-        s4C2Body: "Answering TPA deficiency queries point-by-point using ICP, investigation reports, and itemized bills.",
-        s4C3Head: "Discharge & Settlement Audit",
-        s4C3Body: "Supporting final discharge approval and tracking settlement / short-paid deductions across onsite and digital work.",
-        s5Kicker: "Hospital Cashless Deadlock Recovery",
-        s5Title: "Resolving Stuck & Deadlocked Hospital Cashless Cases",
-        s5Lead: "Dedicated recovery support when a hospital cashless file is stuck in deadlock, denial, or disputed settlement.",
-        s5C1Head: "Deadlock Root-Cause Check",
-        s5C1Body: "Reviewing ICP, clinical notes, billing breakup, and TPA/insurer objections to find where the file stalled.",
-        s5C2Head: "Targeted Rebuttal & Escalation",
-        s5C2Body: "Preparing factual clinical/billing clarification and structured follow-up with the concerned TPA/insurer side.",
-        s5C3Head: "Fee As Per Case Analysis",
-        s5C3Body: "For hospital cashless deadlock recovery, the fee is decided as per case analysis after reviewing the file details.",
-        s6Kicker: "Ideal Time Required",
-        s6Title: "Ideal Target Timelines Across Desk Stages",
-        s6Lead: "Target turnaround windows for onsite and digital desk work—actual approval/payment speed also depends on TPA/insurer response cycles.",
-        s6T1: "Same Day / 1–2 Days",
-        s6H1: "Desk & File Check",
-        s6B1: "Initial desk review and case/file check once shared.",
-        s6T2: "1–2 Days",
-        s6H2: "Authorisation & Start",
-        s6B2: "Authorisation letter for hospital visit security and desk start.",
-        s6T3: "Prompt / Same-Day",
-        s6H3: "Pre-Auth / Part / Query",
-        s6B3: "Fast handling of pre-auth, enhancement, query reply, or discharge.",
-        s6T4: "Case / TPA-Dependent",
-        s6H4: "Deadlock & Settlement",
-        s6B4: "Follow-up and closure as per case or TPA timeline.",
-        s7Kicker: "Fee Structure & Authorisation",
-        s7Title: "Clear Fee Structure & Hospital Visit Authorisation",
-        s7Lead: "Simple, clear rates for full-case or single-part cashless work, case-by-case fee for deadlock recovery, and an authorisation letter for hospital security.",
-        s7C1Head: "Cashless Desk & Deadlock Fee Structure",
-        s7C1P1: "<strong>Pre-Auth to Discharge Process (Full Case):</strong> ₹2,000 per case",
-        s7C1P2: "<strong>Only 1 Part (Pre-Auth, Discharge, Enhancement, or Query Reply):</strong> ₹1,000",
-        s7C1P3: "<strong>Hospital Cashless Deadlock Recovery:</strong> Fee will be decided as per case analysis",
-        s7C2Head: "Onsite / Digital Work & Authorisation Letter",
-        s7C2P1: "<strong>Onsite & Digital Basis:</strong> We do both onsite and digital basis work as per your hospital need",
-        s7C2P2: "<strong>Authorisation Letter for Security:</strong> We provide an authorisation letter to our staff if you wish them to come to your hospital for security",
-        s7C2P3: "<strong>Facilitator Only & Document Liability:</strong> Facilitator Only; primary generation, genuineness & accuracy of documents—and legal/financial liabilities—rest solely on the client and issuing authorities",
-        s8Kicker: "Hospital Benefits",
-        s8Title: "How Hospitals Benefit From RB Consultancy",
-        s8Lead: "Practical hospital, pharmacy, and billing domain knowledge applied on an onsite or digital basis.",
-        s8C1Head: "Flexible Onsite & Digital",
-        s8C1Body: "Use digital support or onsite staff visits backed by an authorisation letter for hospital security.",
-        s8C2Head: "Per-Case or Single-Part Clarity",
-        s8C2Body: "Pay ₹2,000 for pre-auth to discharge or ₹1,000 for a single part (pre-auth, discharge, enhancement, or query reply).",
-        s8C3Head: "Deadlock File Support",
-        s8C3Body: "Focused analysis and follow-up for stuck cashless cases with fee decided as per case analysis.",
-        s9Kicker: "Next Steps",
-        s9Title: "Book a Preliminary Cashless Desk Review",
-        s9Lead: "Share your cashless workflow, pending pre-auth/query/discharge/deadlock cases, or onsite/digital requirement to start.",
-        s9ContactBody: "<strong>Phone / WhatsApp:</strong> +91 93255 64770<br /><strong>Official Email:</strong> rbconsultancyjalgaon@gmail.com<br /><strong>Work Basis:</strong> Onsite &amp; Digital Basis",
-        s9NoteHead: "Facilitator Note",
-        s9NoteBody: "Facilitator Only. All document, legal, and financial liabilities rest solely on the client and document-issuing authorities."
+        subTitle: "Cashless Desk",
+        hubBtn: "← Hub",
+        prev: "← Prev",
+        next: "Next →",
+        done: "Done ✓",
+        s1Kicker: "What We Do",
+        s1Head: "Hospital Cashless & Deadlock Support",
+        s1Talk: "For your hospital's cashless desk, we handle pre-auth, enhancement, query replies, discharge, and stuck cashless deadlock recovery—working on both onsite and digital basis, and providing an authorisation letter to our staff if you wish them to come to your hospital for security.",
+        s2Kicker: "How We Do It & Fees",
+        s2Head: "How It Works & What It Costs",
+        s2Talk: "We review the case and records first and coordinate onsite or digitally as needed—here is the clear fee structure:",
+        s2P1: "Pre-auth to discharge process for a case: ₹2,000.",
+        s2P2: "Only 1 part (pre-auth, discharge, enhancement, or query reply): ₹1,000.",
+        s2P3: "Hospital cashless deadlock recovery: fee decided as per case analysis.",
+        s3Kicker: "Ending",
+        s3Head: "Let's Get Your Desk & Stuck Cases Moving",
+        s3Talk: "Whether you want onsite or digital support—or need help with a stuck cashless file—call or message us at +91 93255 64770 or rbconsultancyjalgaon@gmail.com and we'll take it from there."
       },
       hi: {
-        deckSub: "डेक 2 / 3 • कैशलेस TPA व डेस्क (संपूर्ण हॉस्पिटल प्रबंधन)",
-        prevLabel: "← पिछला",
-        nextLabel: "अगला →",
-        doneLabel: "पूर्ण ✓",
-        counterFmt: (cur, tot) => `स्लाइड ${cur} / ${tot}`,
-        s1Kicker: "कैशलेस TPA व डेस्क • हॉस्पिटल्स व बिलिंग टीम",
-        s1Title: 'हॉस्पिटल्स के लिए <span class="gradient-text">कैशलेस TPA व डेस्क</span> का पूरा प्रबंधन',
-        s1Lead: "भर्ती के प्री-ऑथ और एन्हान्समेंट से लेकर डिस्चार्ज मंजूरी व डेडलॉक रिकवरी तक—<strong>ऑनसाइट</strong> व <strong>डिजिटल</strong> दोनों तरह से काम, केवल फैसिलिटेटर के रूप में।",
-        s1BannerHead: "यह प्रेजेंटेशन किसके लिए है",
-        s1BannerBody: "हॉस्पिटल संचालक, डायरेक्टर, TPA/कैशलेस डेस्क स्टाफ और बिलिंग टीम जो ऑनसाइट या डिजिटल कैशलेस सपोर्ट, क्वेरी जवाब और अटके केस की रिकवरी चाहते हैं।",
-        s1ReachLabel: "काम का माध्यम",
-        s1ReachVal: "ऑनसाइट व डिजिटल दोनों",
-        s1RoleLabel: "भूमिका",
-        s1RoleVal: "केवल फैसिलिटेटर",
-        s2Kicker: "हॉस्पिटल कैशलेस की दिक्कतें",
-        s2Title: "TPA व कैशलेस डेस्क में आने वाली आम दिक्कतें",
-        s2Lead: "भर्ती, इलाज या डिस्चार्ज के समय छोटी चूक से मंजूरी अटक सकती है या फाइनल सेटलमेंट कम हो सकता है।",
-        s2Card1Head: "प्री-ऑथ व इलाज के बीच की दिक्कतें",
-        s2C1P1: "शुरुआती प्री-ऑथ में देरी या रूम कैटेगरी / पात्रता का फर्क",
-        s2C1P2: "ICU/वार्ड बढ़ने या इलाज बदलने पर एन्हान्समेंट में देरी",
-        s2C1P3: "बार-बार आने वाली TPA क्वेरी से मरीज के डिस्चार्ज में रुकावट",
-        s2Card2Head: "डिस्चार्ज व सेटलमेंट में कटौती",
-        s2C2P1: "डिस्चार्ज के समय बिल होल्ड या मरीज की देय राशि को लेकर भ्रम",
-        s2C2P2: "रूम रेंट, कंज्यूमेबल्स या जांच पर अस्पष्ट कटौती",
-        s2C2P3: "कम सेटलमेंट व अटकी हुई कैशलेस फाइलें",
-        s3Kicker: "पहला चरण: भर्ती व प्री-ऑथ",
-        s3Title: "भर्ती के समय ही साफ व सही प्री-ऑथ",
-        s3Lead: "शुरुआत में पॉलिसी, क्लिनिकल विवरण और अनुमानित खर्च सही होने से शुरुआती रिजेक्शन कम होते हैं।",
-        s3C1Head: "1. पात्रता व पॉलिसी जांच",
-        s3C1Body: "कवरेज, TPA पैनल, वेटिंग नियम और सही रूम कैटेगरी की शुरुआती जांच।",
-        s3C2Head: "2. इलाज व खर्च का मिलान",
-        s3C2Body: "डायग्नोसिस, लक्षण, उपचार व अनुमानित IPD खर्च का स्पष्ट विवरण।",
-        s3C3Head: "3. शुरुआती मंजूरी फॉलो-अप",
-        s3C3Body: "शुरुआती कैशलेस मंजूरी और को-पे / सब-लिमिट शर्तों पर तुरंत नजर रखना।",
-        s4Kicker: "दूसरा व तीसरा चरण: एन्हान्समेंट, क्वेरी व डिस्चार्ज",
-        s4Title: "एन्हान्समेंट, क्वेरी जवाब व अंतिम डिस्चार्ज",
-        s4Lead: "इनडोर केस पेपर (ICP), बिलिंग और TPA काम को डिस्चार्ज व सेटलमेंट तक तालमेल में रखना।",
-        s4C1Head: "समय पर एन्हान्समेंट",
-        s4C1Body: "मंजूर सीमा खत्म होने से पहले मेडिकल नोट्स के साथ एन्हान्समेंट भेजना।",
-        s4C2Head: "क्वेरी का पक्का जवाब",
-        s4C2Body: "ICP, रिपोर्ट्स और बिल के आधार पर TPA क्वेरी का बिंदुवार उत्तर देना।",
-        s4C3Head: "डिस्चार्ज व सेटलमेंट जांच",
-        s4C3Body: "ऑनसाइट या डिजिटल माध्यम से अंतिम डिस्चार्ज मंजूरी व सेटलमेंट/कटौती का फॉलो-अप।",
-        s5Kicker: "हॉस्पिटल कैशलेस डेडलॉक रिकवरी",
-        s5Title: "अटके व डेडलॉक कैशलेस केसों की रिकवरी",
-        s5Lead: "जब हॉस्पिटल की कैशलेस फाइल डेडलॉक, रिजेक्शन या विवादित सेटलमेंट में अटक जाए तब विशेष रिकवरी मदद।",
-        s5C1Head: "डेडलॉक की असली वजह जांचना",
-        s5C1Body: "ICP, मेडिकल नोट्स, बिल और TPA/कंपनी की आपत्ति देखकर अटकाव की वजह निकालना।",
-        s5C2Head: "तथ्यपूर्ण जवाब व फॉलो-अप",
-        s5C2Body: "मेडिकल व बिलिंग स्पष्टीकरण तैयार करके संबंधित पक्ष से व्यवस्थित फॉलो-अप करना।",
-        s5C3Head: "केस एनालिसिस अनुसार फीस",
-        s5C3Body: "हॉस्पिटल कैशलेस डेडलॉक रिकवरी की फीस केस एनालिसिस के अनुसार तय की जाएगी।",
-        s6Kicker: "अपेक्षित आदर्श समय",
-        s6Title: "डेस्क के हर चरण के लिए आदर्श समय",
-        s6Lead: "ऑनसाइट व डिजिटल काम का संभावित समय—अंतिम मंजूरी या भुगतान TPA/कंपनी के जवाब पर निर्भर करता है।",
-        s6T1: "उसी दिन / 1–2 दिन",
-        s6H1: "डेस्क व फाइल जांच",
-        s6B1: "कागजात मिलने पर शुरुआती जांच व केस सेटअप।",
-        s6T2: "1–2 दिन",
-        s6H2: "ऑथराइजेशन व शुरुआत",
-        s6B2: "हॉस्पिटल विजिट सुरक्षा के लिए ऑथराइजेशन पत्र व काम की शुरुआत।",
-        s6T3: "तत्पर / उसी दिन",
-        s6H3: "प्री-ऑथ / पार्ट / क्वेरी",
-        s6B3: "प्री-ऑथ, एन्हान्समेंट, क्वेरी जवाब या डिस्चार्ज की तेज तैयारी।",
-        s6T4: "केस / TPA अनुसार",
-        s6H4: "डेडलॉक व सेटलमेंट",
-        s6B4: "केस या TPA के हिसाब से फॉलो-अप व निपटारा।",
-        s7Kicker: "शुल्क संरचना व ऑथराइजेशन",
-        s7Title: "स्पष्ट फीस व हॉस्पिटल विजिट ऑथराइजेशन पत्र",
-        s7Lead: "पूरे केस या सिंगल पार्ट की सीधी फीस, डेडलॉक रिकवरी के लिए केस अनुसार फीस, और स्टाफ के लिए सुरक्षा ऑथराइजेशन पत्र।",
-        s7C1Head: "कैशलेस डेस्क व डेडलॉक फीस",
-        s7C1P1: "<strong>प्री-ऑथ से डिस्चार्ज प्रोसेस (पूरा केस):</strong> ₹2,000 प्रति केस",
-        s7C1P2: "<strong>केवल 1 पार्ट (प्री-ऑथ, डिस्चार्ज, एन्हान्समेंट या क्वेरी जवाब):</strong> ₹1,000",
-        s7C1P3: "<strong>हॉस्पिटल कैशलेस डेडलॉक रिकवरी:</strong> फीस केस एनालिसिस के अनुसार तय की जाएगी",
-        s7C2Head: "ऑनसाइट / डिजिटल काम व ऑथराइजेशन पत्र",
-        s7C2P1: "<strong>ऑनसाइट व डिजिटल काम:</strong> जरूरत के हिसाब से ऑनसाइट और डिजिटल दोनों तरह से काम",
-        s7C2P2: "<strong>सुरक्षा हेतु ऑथराइजेशन पत्र:</strong> यदि आप चाहते हैं कि हमारा स्टाफ आपके हॉस्पिटल आए, तो सुरक्षा के लिए ऑथराइजेशन पत्र दिया जाएगा",
-        s7C2P3: "<strong>केवल फैसिलिटेटर व दस्तावेज दायित्व:</strong> केवल फैसिलिटेटर; कागजात की मूल तैयारी, सत्यता व शुद्धता तथा कानूनी/वित्तीय दायित्व केवल क्लाइंट व जारी करने वाली संस्था के होंगे",
-        s8Kicker: "हॉस्पिटल को लाभ",
-        s8Title: "RB Consultancy से हॉस्पिटल को क्या फायदा",
-        s8Lead: "हॉस्पिटल, फार्मसी व बिलिंग के 15+ साल के अनुभव का फायदा ऑनसाइट और डिजिटल दोनों तरह से।",
-        s8C1Head: "ऑनसाइट व डिजिटल सुविधा",
-        s8C1Body: "डिजिटल काम या स्टाफ विजिट—हॉस्पिटल सुरक्षा के लिए ऑथराइजेशन पत्र के साथ।",
-        s8C2Head: "पूरे केस या 1 पार्ट की साफ फीस",
-        s8C2Body: "प्री-ऑथ से डिस्चार्ज के लिए ₹2,000 और केवल 1 पार्ट के लिए ₹1,000।",
-        s8C3Head: "डेडलॉक केस की मदद",
-        s8C3Body: "अटके कैशलेस केस का विश्लेषण व फॉलो-अप, फीस केस एनालिसिस अनुसार।",
-        s9Kicker: "अगला कदम",
-        s9Title: "कैशलेस डेस्क की प्राथमिक जांच बुक करें",
-        s9Lead: "शुरुआत के लिए अपना कैशलेस काम, पेंडिंग केस या ऑनसाइट/डिजिटल जरूरत साझा करें।",
-        s9ContactBody: "<strong>फोन / WhatsApp:</strong> +91 93255 64770<br /><strong>आधिकारिक ईमेल:</strong> rbconsultancyjalgaon@gmail.com<br /><strong>काम का माध्यम:</strong> ऑनसाइट व डिजिटल दोनों",
-        s9NoteHead: "फ फैसिलिटेटर नोट",
-        s9NoteBody: "केवल फैसिलिटेटर। सभी दस्तावेजी, कानूनी और वित्तीय दायित्व केवल क्लाइंट और दस्तावेज जारी करने वाले प्राधिकारियों पर रहेंगे।"
+        subTitle: "कैशलेस डेस्क",
+        hubBtn: "← हब",
+        prev: "← पिछला",
+        next: "अगला →",
+        done: "पूर्ण ✓",
+        s1Kicker: "हम क्या करते हैं",
+        s1Head: "हॉस्पिटल कैशलेस व डेडलॉक केसों में मदद",
+        s1Talk: "आपके हॉस्पिटल के कैशलेस काम में हम प्री-ऑथ, एन्हान्समेंट, क्वेरी रिप्लाई, डिस्चार्ज और अटके हुए डेडलॉक केसों की रिकवरी संभालते हैं—ऑनसाइट और डिजिटल दोनों तरह से काम करते हैं, और यदि आप चाहते हैं कि हमारा स्टाफ हॉस्पिटल आए तो सुरक्षा के लिए ऑथराइजेशन पत्र भी देते हैं।",
+        s2Kicker: "कैसे करते हैं व फीस",
+        s2Head: "काम कैसे होता है और फीस क्या है",
+        s2Talk: "हम पहले केस व कागजात देखते हैं और जरूरत के हिसाब से ऑनसाइट या डिजिटल काम करते हैं—फीस का हिसाब बिल्कुल सीधा है:",
+        s2P1: "प्री-ऑथ से डिस्चार्ज तक पूरे केस के लिए: ₹2,000.",
+        s2P2: "सिर्फ 1 पार्ट (प्री-ऑथ, डिस्चार्ज, एन्हान्समेंट या क्वेरी रिप्लाई): ₹1,000.",
+        s2P3: "हॉस्पिटल कैशलेस डेडलॉक रिकवरी: फीस केस एनालिसिस के अनुसार तय होगी।",
+        s3Kicker: "एंडिंग",
+        s3Head: "आइए मिलकर काम आगे बढ़ाते हैं",
+        s3Talk: "चाहे आपको ऑनसाइट या डिजिटल काम करवाना हो या किसी अटकी कैशलेस फाइल में मदद चाहिए—सीधे +91 93255 64770 या rbconsultancyjalgaon@gmail.com पर संपर्क करें, आगे हम संभाल लेंगे।"
       },
       mr: {
-        deckSub: "डेक २ / ३ • कॅशलेस TPA व डेस्क (संपूर्ण हॉस्पिटल व्यवस्थापन)",
-        prevLabel: "← मागील",
-        nextLabel: "पुढील →",
-        doneLabel: "पूर्ण ✓",
-        counterFmt: (cur, tot) => `स्लाइड ${cur} / ${tot}`,
-        s1Kicker: "कॅशलेस TPA व डेस्क • हॉस्पिटल्स व बिलिंग टीम",
-        s1Title: 'हॉस्पिटल्ससाठी <span class="gradient-text">कॅशलेस TPA व डेस्क</span> चे संपूर्ण व्यवस्थापन',
-        s1Lead: "ॲडमिशनच्या प्री-ऑथ आणि एन्हान्समेंटपासून डिस्चार्ज मंजुरी व डेडलॉक रिकव्हरीपर्यंत—<strong>ऑनसाईट</strong> व <strong>डिजिटल</strong> दोन्ही पद्धतीने काम, केवळ फॅसिलिटेटर म्हणून.",
-        s1BannerHead: "हे प्रेझेंटेशन कोणासाठी आहे",
-        s1BannerBody: "हॉस्पिटल मालक, संचालक, TPA/कॅशलेस डेस्क स्टाफ आणि बिलिंग टीम ज्यांना ऑनसाईट किंवा डिजिटल कॅशलेस सपोर्ट, क्वेरी उत्तरे आणि अडकलेल्या केसेसची रिकव्हरी हवी आहे.",
-        s1ReachLabel: "कामाचे माध्यम",
-        s1ReachVal: "ऑनसाईट व डिजिटल दोन्ही",
-        s1RoleLabel: "भूमिका",
-        s1RoleVal: "केवळ फॅसिलिटेटर",
-        s2Kicker: "हॉस्पिटल कॅशलेसची आव्हाने",
-        s2Title: "TPA व कॅशलेस डेस्कमध्ये येणाऱ्या सामान्य अडचणी",
-        s2Lead: "ॲडमिशन, उपचार किंवा डिस्चार्जच्या टप्प्यावर लहान त्रुटी राहिल्यास मंजुरी लांबू शकते किंवा अंतिम रक्कम कमी येऊ शकते.",
-        s2Card1Head: "प्री-ऑथ व उपचारादरम्यानच्या अडचणी",
-        s2C1P1: "सुरुवातीच्या प्री-ऑथला उशीर किंवा रूम प्रकार / पात्रतेत फरक",
-        s2C1P2: "ICU/वार्ड वाढल्यास किंवा उपचार बदलल्यास एन्हान्समेंटला विलंब",
-        s2C1P3: "वारंवार येणाऱ्या TPA क्वेरीमुळे डिस्चार्जला अडथळा",
-        s2Card2Head: "डिस्चार्ज व सेटलमेंटमधील कपात",
-        s2C2P1: "डिस्चार्ज वेळी बिल होल्ड किंवा रुग्णाच्या देय रकमेवरून संभ्रम",
-        s2C2P2: "रूम रेंट, कन्झ्युमेबल्स किंवा तपासण्यांवर अस्पष्ट कपात",
-        s2C2P3: "कमी सेटलमेंट व अडकलेल्या कॅशलेस फाइल्स",
-        s3Kicker: "पहिला टप्पा: ॲडमिशन व प्री-ऑथ",
-        s3Title: "ॲडमिशनपासूनच स्पष्ट व अचूक प्री-ऑथ",
-        s3Lead: "सुरुवातीलाच पॉलिसी, वैद्यकीय तपशील व अंदाजित खर्च अचूक असल्यास सुरुवातीचे नकार टळतात.",
-        s3C1Head: "१. पात्रता व पॉलिसी तपासणी",
-        s3C1Body: "कव्हरेज, TPA पॅनल, वेटिंग नियम आणि योग्य रूम प्रकाराची सुरुवातीची खात्री.",
-        s3C2Head: "२. उपचार व खर्चाचा ताळमेळ",
-        s3C2Body: "निदान, लक्षणे, उपचार पद्धती व अंदाजित IPD खर्चाची स्पष्ट मांडणी.",
-        s3C3Head: "३. प्राथमिक मंजुरी पाठपुरावा",
-        s3C3Body: "सुरुवातीची कॅशलेस मंजुरी आणि को-पे / सब-लिमिट अटींचा वेळेवर आढावा.",
-        s4Kicker: "दुसरा व तिसरा टप्पा: एन्हान्समेंट, क्वेरी व डिस्चार्ज",
-        s4Title: "एन्हान्समेंट, क्वेरी उत्तरे व अंतिम डिस्चार्ज",
-        s4Lead: "इनडोअर केस पेपर (ICP), बिलिंग आणि TPA काम डिस्चार्ज व सेटलमेंटपर्यंत सुसंगत ठेवणे.",
-        s4C1Head: "वेळेवर एन्हान्समेंट",
-        s4C1Body: "मंजूर मर्यादा संपण्यापूर्वी वैद्यकीय नोंदींसह एन्हान्समेंट सादर करणे.",
-        s4C2Head: "क्वेरीचे मुद्देसूद उत्तर",
-        s4C2Body: "ICP, रिपोर्ट्स व बिलांच्या आधारे TPA क्वेरीला स्पष्ट उत्तर देणे.",
-        s4C3Head: "डिस्चार्ज व सेटलमेंट तपासणी",
-        s4C3Body: "ऑनसाईट किंवा डिजिटल पद्धतीने अंतिम डिस्चार्ज मंजुरी व सेटलमेंट/कपातीचा पाठपुरावा.",
-        s5Kicker: "हॉस्पिटल कॅशलेस डेडलॉक रिकव्हरी",
-        s5Title: "अडकलेल्या व डेडलॉक कॅशलेस केसेसची रिकव्हरी",
-        s5Lead: "हॉस्पिटलची कॅशलेस फाइल डेडलॉक, नकार किंवा वादग्रस्त सेटलमेंटमध्ये अडकल्यास विशेष रिकव्हरी सहाय्य.",
-        s5C1Head: "डेडलॉकचे कारण तपासणे",
-        s5C1Body: "ICP, मेडिकल नोट्स, बिल आणि TPA/कंपनीचा आक्षेप तपासून फाइल कुठे अडकली ते शोधणे.",
-        s5C2Head: "तथ्यपूर्ण उत्तर व पाठपुरावा",
-        s5C2Body: "वैद्यकीय व बिलिंग स्पष्टीकरण तयार करून संबंधित बाजूशी नियोजनबद्ध पाठपुरावा करणे.",
-        s5C3Head: "केस ॲनालिसिसनुसार फी",
-        s5C3Body: "हॉस्पिटल कॅशलेस डेडलॉक रिकव्हरीची फी केस ॲनालिसिसनुसार ठरवली जाईल.",
-        s6Kicker: "अपेक्षित आदर्श वेळ",
-        s6Title: "डेस्कच्या प्रत्येक टप्प्यासाठी आदर्श वेळ",
-        s6Lead: "ऑनसाईट व डिजिटल कामाचा संभाव्य कालावधी—अंतिम मंजुरी किंवा पेमेंट TPA/कंपनीच्या उत्तरावर अवलंबून असते.",
-        s6T1: "त्याच दिवशी / १–२ दिवस",
-        s6H1: "डेस्क व फाईल तपासणी",
-        s6B1: "कागदपत्रे मिळाल्यावर प्राथमिक पाहणी व केस सेटअप.",
-        s6T2: "१–२ दिवस",
-        s6H2: "ऑथराइजेशन व सुरुवात",
-        s6B2: "हॉस्पिटल विजिट सुरक्षिततेसाठी ऑथराइजेशन पत्र व कामाची सुरुवात.",
-        s6T3: "तत्पर / त्याच दिवशी",
-        s6H3: "प्री-ऑथ / पार्ट / क्वेरी",
-        s6B3: "प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर किंवा डिस्चार्जची जलद तयारी.",
-        s6T4: "केस / TPA नुसार",
-        s6H4: "डेडलॉक व सेटलमेंट",
-        s6B4: "केस किंवा TPA नुसार पाठपुरावा व अंतिम निकाल.",
-        s7Kicker: "फी रचना व ऑथराइजेशन",
-        s7Title: "स्पष्ट फी रचना व हॉस्पिटल विजिट ऑथराइजेशन पत्र",
-        s7Lead: "संपूर्ण केस किंवा १ पार्टच्या कामाची स्पष्ट फी, डेडलॉक रिकव्हरीसाठी केस ॲनालिसिसनुसार फी, आणि स्टाफसाठी सुरक्षिततेचे ऑथराइजेशन पत्र.",
-        s7C1Head: "कॅशलेस डेस्क व डेडलॉक फी रचना",
-        s7C1P1: "<strong>प्री-ऑथ ते डिस्चार्ज प्रोसेस (संपूर्ण केस):</strong> ₹2,000 प्रति केस",
-        s7C1P2: "<strong>केवळ १ पार्ट (प्री-ऑथ, डिस्चार्ज, एन्हान्समेंट किंवा क्वेरी उत्तर):</strong> ₹1,000",
-        s7C1P3: "<strong>हॉस्पिटल कॅशलेस डेडलॉक रिकव्हरी:</strong> फी केस ॲनालिसिसनुसार ठरवली जाईल",
-        s7C2Head: "ऑनसाईट / डिजिटल काम व ऑथराइजेशन पत्र",
-        s7C2P1: "<strong>ऑनसाईट व डिजिटल काम:</strong> हॉस्पिटलच्या गरजेनुसार ऑनसाईट आणि डिजिटल दोन्ही पद्धतीने काम",
-        s7C2P2: "<strong>सुरक्षिततेसाठी ऑथराइजेशन पत्र:</strong> आमचा स्टाफ तुमच्या हॉस्पिटलमध्ये यावा अशी इच्छा असल्यास सुरक्षिततेसाठी ऑथराइजेशन पत्र दिले जाईल",
-        s7C2P3: "<strong>केवळ फॅसिलिटेटर व कागदपत्र जबाबदारी:</strong> केवळ फॅसिलिटेटर; कागदपत्रांची मूळ निर्मिती, सत्यता व अचूकता तसेच कायदेशीर/आर्थिक जबाबदाऱ्या केवळ क्लायंट व जारी करणाऱ्या संस्थेच्या राहतील",
-        s8Kicker: "हॉस्पिटलला फायदा",
-        s8Title: "RB Consultancy मुळे हॉस्पिटलला काय फायदा होतो",
-        s8Lead: "हॉस्पिटल, फार्मसी व बिलिंगच्या १५+ वर्षांच्या अनुभवाचा फायदा ऑनसाईट आणि डिजिटल दोन्ही पद्धतीने.",
-        s8C1Head: "ऑनसाईट व डिजिटल सुविधा",
-        s8C1Body: "डिजिटल काम किंवा स्टाफ विजिट—हॉस्पिटल सुरक्षिततेसाठी ऑथराइजेशन पत्रासह.",
-        s8C2Head: "संपूर्ण केस किंवा १ पार्टची साफ फी",
-        s8C2Body: "प्री-ऑथ ते डिस्चार्जसाठी ₹2,000 आणि केवळ १ पार्टसाठी ₹1,000.",
-        s8C3Head: "डेडलॉक केसची मदत",
-        s8C3Body: "अडकलेल्या कॅशलेस केसचे विश्लेषण व पाठपुरावा, फी केस ॲनालिसिसनुसार.",
-        s9Kicker: "पुढील पाऊल",
-        s9Title: "कॅशलेस डेस्कची प्राथमिक तपासणी बुक करा",
-        s9Lead: "सुरुवातीसाठी तुमचे कॅशलेस काम, पेंडिंग केसेस किंवा ऑनसाईट/डिजिटल गरज शेअर करा.",
-        s9ContactBody: "<strong>फोन / WhatsApp:</strong> +91 93255 64770<br /><strong>अधिकृत ईमेल:</strong> rbconsultancyjalgaon@gmail.com<br /><strong>कामाचे माध्यम:</strong> ऑनसाईट व डिजिटल दोन्ही",
-        s9NoteHead: "फॅसिलिटेटर सूचना",
-        s9NoteBody: "केवळ फॅसिलिटेटर. सर्व कागदपत्री, कायदेशीर आणि आर्थिक जबाबदाऱ्या केवळ क्लायंट आणि कागदपत्रे जारी करणाऱ्या प्राधिकारियोंवर राहतील."
+        subTitle: "कॅशलेस डेस्क",
+        hubBtn: "← हब",
+        prev: "← मागील",
+        next: "पुढील →",
+        done: "पूर्ण ✓",
+        s1Kicker: "आम्ही काय करतो",
+        s1Head: "हॉस्पिटल कॅशलेस व डेडलॉक केसेसमध्ये मदत",
+        s1Talk: "तुमच्या हॉस्पिटलच्या कॅशलेस कामात आम्ही प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज आणि अडकलेल्या डेडलॉक केसेसची रिकव्हरी करतो—ऑनसाईट आणि डिजिटल दोन्ही पद्धतीने काम करतो, आणि आमचा स्टाफ हॉस्पिटलमध्ये यावा अशी तुमची इच्छा असल्यास सुरक्षिततेसाठी ऑथराइजेशन पत्र देतो.",
+        s2Kicker: "कसे करतो व फी",
+        s2Head: "काम कसे होते आणि फी किती असते",
+        s2Talk: "आम्ही आधी केस व कागदपत्रे पाहतो आणि गरजेनुसार ऑनसाईट किंवा डिजिटल काम करतो—फीचा तपशील अगदी स्पष्ट आहे:",
+        s2P1: "प्री-ऑथ ते डिस्चार्ज संपूर्ण केससाठी: ₹2,000.",
+        s2P2: "केवळ १ पार्ट (प्री-ऑथ, डिस्चार्ज, एन्हान्समेंट किंवा क्वेरी उत्तर): ₹1,000.",
+        s2P3: "हॉस्पिटल कॅशलेस डेडलॉक रिकव्हरी: फी केस ॲनालिसिसनुसार ठरवली जाईल।",
+        s3Kicker: "एंडिंग",
+        s3Head: "चला, काम पुढे नेऊया",
+        s3Talk: "तुम्हाला ऑनसाईट किंवा डिजिटल काम हवे असेल किंवा अडकलेल्या कॅशलेस फाईलसाठी मदत हवी असेल—तर +91 93255 64770 किंवा rbconsultancyjalgaon@gmail.com वर संपर्क करा, पुढे आम्ही सांभाळतो."
       }
     };
 
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const counterEl = document.getElementById("slideCounter");
-    const progressEl = document.getElementById("progressFill");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const dotsEl = document.getElementById("slideDots");
-
-    function renderDots() {
-      dotsEl.innerHTML = "";
-      slides.forEach((_, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "dot" + (idx === currentIndex ? " active" : "");
-        btn.setAttribute("aria-label", "Go to slide " + (idx + 1));
-        btn.onclick = () => showSlide(idx);
-        dotsEl.appendChild(btn);
-      });
-    }
-
-    function updateControls() {
-      const dict = TRANSLATIONS[currentLang];
-      counterEl.textContent = dict.counterFmt(currentIndex + 1, slides.length);
-      progressEl.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
-      prevBtn.textContent = dict.prevLabel;
-      prevBtn.disabled = currentIndex === 0;
-      nextBtn.textContent = currentIndex === slides.length - 1 ? dict.doneLabel : dict.nextLabel;
-      nextBtn.disabled = currentIndex === slides.length - 1;
-    }
-
-    function showSlide(index) {
-      if (index < 0 || index >= slides.length) return;
-      slides[currentIndex].classList.remove("active");
-      currentIndex = index;
-      slides[currentIndex].classList.add("active");
-      updateControls();
-      renderDots();
-    }
-
-    function changeSlide(step) {
-      showSlide(currentIndex + step);
-    }
-
-    function setLang(lang) {
-      currentLang = ["en", "hi", "mr"].includes(lang) ? lang : "en";
-      const dict = TRANSLATIONS[currentLang];
-      document.documentElement.lang = currentLang;
-      document.getElementById("btnEn").classList.toggle("active", currentLang === "en");
-      document.getElementById("btnHi").classList.toggle("active", currentLang === "hi");
-      document.getElementById("btnMr").classList.toggle("active", currentLang === "mr");
-
+    function render() {
+      const d = I18N[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnHi").classList.toggle("active", lang === "hi");
+      document.getElementById("btnMr").classList.toggle("active", lang === "mr");
       document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) {
-          el.innerHTML = dict[key];
-        }
+        const k = el.getAttribute("data-i18n");
+        if (d[k] !== undefined) el.textContent = d[k];
       });
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      document.getElementById("counter").textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById("progress").style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById("prevBtn").textContent = d.prev;
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("nextBtn").textContent = idx === slides.length - 1 ? d.done : d.next;
+      document.getElementById("nextBtn").disabled = idx === slides.length - 1;
+    }
 
-      updateControls();
+    function move(step) {
+      const nextIdx = idx + step;
+      if (nextIdx >= 0 && nextIdx < slides.length) {
+        idx = nextIdx;
+        render();
+      }
+    }
+
+    function setLang(newLang) {
+      lang = I18N[newLang] ? newLang : "en";
+      render();
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") changeSlide(1);
-      if (e.key === "ArrowLeft") changeSlide(-1);
+      if (e.key === "ArrowRight") move(1);
+      if (e.key === "ArrowLeft") move(-1);
     });
 
-    renderDots();
-    updateControls();
+    render();
   </script>
 </body>
 </html>
