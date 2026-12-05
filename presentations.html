@@ -27,11 +27,7 @@
       --shadow-md: 0 12px 28px rgba(6, 19, 38, 0.09);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -73,11 +69,7 @@
       flex-wrap: wrap;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand-left { display: flex; align-items: center; gap: 14px; }
 
     .rbc-badge {
       width: 46px;
@@ -94,15 +86,8 @@
       flex-shrink: 0;
     }
 
-    .brand-name {
-      font-size: 1.1rem;
-      font-weight: 800;
-    }
-
-    .brand-sub {
-      font-size: 0.8rem;
-      color: #93c5fd;
-    }
+    .brand-name { font-size: 1.1rem; font-weight: 800; }
+    .brand-sub { font-size: 0.8rem; color: #93c5fd; }
 
     .lang-switch {
       display: inline-flex;
@@ -130,9 +115,7 @@
       color: var(--white);
     }
 
-    .hub-body {
-      padding: 36px 32px;
-    }
+    .hub-body { padding: 36px 32px; }
 
     .kicker {
       display: inline-block;
@@ -191,16 +174,18 @@
       margin-bottom: 10px;
     }
 
-    .deck-card h2 {
-      font-size: 1.18rem;
-      color: var(--navy-950);
-      margin-bottom: 8px;
-    }
+    .deck-card h2 { font-size: 1.18rem; color: var(--navy-950); margin-bottom: 8px; }
+    .deck-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
 
-    .deck-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.55;
+    .file-hint {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: monospace;
     }
 
     .open-btn {
@@ -218,10 +203,7 @@
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .open-btn:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
-    }
+    .open-btn:hover { opacity: 0.94; transform: translateY(-1px); }
 
     .hub-footer {
       background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
@@ -236,25 +218,13 @@
       font-size: 0.88rem;
     }
 
-    .hub-footer p {
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-
-    .hub-footer strong {
-      color: #7dd3fc;
-    }
+    .hub-footer p { color: #cbd5e1; line-height: 1.5; }
+    .hub-footer strong { color: #7dd3fc; }
 
     @media (max-width: 880px) {
-      .deck-grid {
-        grid-template-columns: 1fr;
-      }
-      .hub-body {
-        padding: 24px 18px;
-      }
-      body {
-        padding: 12px;
-      }
+      .deck-grid { grid-template-columns: 1fr; }
+      .hub-body { padding: 24px 18px; }
+      body { padding: 12px; }
     }
   </style>
 </head>
@@ -279,7 +249,7 @@
       <span class="kicker" data-i18n="kicker">Quick Meeting Launcher</span>
       <h1 data-i18n="title">Select Presentation by Audience</h1>
       <p class="hub-lead" data-i18n="lead">
-        Open the presentation that matches who you are meeting—each deck includes language switching and clear commercial and timeline details.
+        Open the presentation that matches who you are meeting—each deck includes EN / हिंदी / मराठी switching, ideal timelines, and clear commercial terms.
       </p>
 
       <div class="deck-grid">
@@ -290,8 +260,9 @@
             <p data-i18n="d1Desc">
               Rejected &amp; short-settled claims, escalation path, ideal timelines, ₹3,000 non-refundable advance + 12% success fee, and ₹1,000 + 2% agent commission details.
             </p>
+            <span class="file-hint">deck1-health-claim.html</span>
           </div>
-          <a class="open-btn" href="deck1-health-claim.html" data-i18n="openBtn">Open Presentation →</a>
+          <a class="open-btn" href="./deck1-health-claim.html" data-i18n="openBtn">Open Presentation →</a>
         </article>
 
         <article class="deck-card">
@@ -301,8 +272,9 @@
             <p data-i18n="d2Desc">
               Pre-auth to discharge (₹2,000), single part (₹1,000), cashless deadlock recovery (as per case analysis), onsite/digital work, and staff security authorisation letter.
             </p>
+            <span class="file-hint">deck2-cashless-tpa.html</span>
           </div>
-          <a class="open-btn" href="deck2-cashless-tpa.html" data-i18n="openBtn">Open Presentation →</a>
+          <a class="open-btn" href="./deck2-cashless-tpa.html" data-i18n="openBtn">Open Presentation →</a>
         </article>
 
         <article class="deck-card">
@@ -312,15 +284,16 @@
             <p data-i18n="d3Desc">
               Overdue receivables, MSMED Act, 2006 alignment, ideal timelines, ₹5,000 fee up to 3L (subject to case analysis), non-refundable advance, and 12% on received funds.
             </p>
+            <span class="file-hint">deck3-msme-recovery.html</span>
           </div>
-          <a class="open-btn" href="deck3-msme-recovery.html" data-i18n="openBtn">Open Presentation →</a>
+          <a class="open-btn" href="./deck3-msme-recovery.html" data-i18n="openBtn">Open Presentation →</a>
         </article>
       </div>
 
       <div class="hub-footer">
         <div>
           <strong data-i18n="contactHead">RB Consultancy Contact</strong>
-          <p data-i18n="contactBody">Phone / WhatsApp: +91 93255 64770 • Email: rbconsultancyjalgaon@gmail.com</p>
+          <p data-i18n="contactBody">Founder: Altaf Rangrej • Phone / WhatsApp: +91 93255 64770 • Email: rbconsultancyjalgaon@gmail.com</p>
         </div>
         <div>
           <strong data-i18n="scopeHead">Scope Note</strong>
@@ -336,7 +309,7 @@
         headerSub: "Meeting Presentation Hub • Facilitator Only",
         kicker: "Quick Meeting Launcher",
         title: "Select Presentation by Audience",
-        lead: "Open the presentation that matches who you are meeting—each deck includes language switching and clear commercial and timeline details.",
+        lead: "Open the presentation that matches who you are meeting—each deck includes EN / हिंदी / मराठी switching, ideal timelines, and clear commercial terms.",
         d1Tag: "Deck 1 • Agents, Advisors & Clients",
         d1Title: "Health Claim Recovery",
         d1Desc: "Rejected & short-settled claims, escalation path, ideal timelines, ₹3,000 non-refundable advance + 12% success fee, and ₹1,000 + 2% agent commission details.",
@@ -348,7 +321,7 @@
         d3Desc: "Overdue receivables, MSMED Act, 2006 alignment, ideal timelines, ₹5,000 fee up to 3L (subject to case analysis), non-refundable advance, and 12% on received funds.",
         openBtn: "Open Presentation →",
         contactHead: "RB Consultancy Contact",
-        contactBody: "Phone / WhatsApp: +91 93255 64770 • Email: rbconsultancyjalgaon@gmail.com",
+        contactBody: "Founder: Altaf Rangrej • Phone / WhatsApp: +91 93255 64770 • Email: rbconsultancyjalgaon@gmail.com",
         scopeHead: "Scope Note",
         scopeBody: "Facilitator Only. Document, legal, and financial liabilities rest solely on the client and issuing authorities."
       },
@@ -368,7 +341,7 @@
         d3Desc: "अटका बकाया, MSMED Act, 2006, आदर्श समय, ₹3,00,000 (3L) तक ₹5,000 फीस (केस एनालिसिस अनुसार), नॉन-रिफंडेबल एडवांस व प्राप्त राशि पर 12%।",
         openBtn: "प्रेजेंटेशन खोलें →",
         contactHead: "RB Consultancy संपर्क",
-        contactBody: "फोन / WhatsApp: +91 93255 64770 • ईमेल: rbconsultancyjalgaon@gmail.com",
+        contactBody: "संस्थापक: अल्ताफ रंगरेज • फोन / WhatsApp: +91 93255 64770 • ईमेल: rbconsultancyjalgaon@gmail.com",
         scopeHead: "दायरा सूचना",
         scopeBody: "केवल फैसिलिटेटर। कागजात, कानूनी व वित्तीय दायित्व केवल क्लाइंट और जारी करने वाली संस्था के होंगे।"
       },
@@ -388,7 +361,7 @@
         d3Desc: "थकबाकी, MSMED Act, 2006, आदर्श वेळ, ₹3,00,000 (3L) पर्यंत ₹5,000 फी (केस ॲनालिसिसनुसार), नॉन-रिफंडेबल ॲडव्हान्स व प्राप्त रकमेवर १२%.",
         openBtn: "प्रेझेंटेशन उघडा →",
         contactHead: "RB Consultancy संपर्क",
-        contactBody: "फोन / WhatsApp: +91 93255 64770 • ईमेल: rbconsultancyjalgaon@gmail.com",
+        contactBody: "संस्थापक: अल्ताफ रंगरेज • फोन / WhatsApp: +91 93255 64770 • ईमेल: rbconsultancyjalgaon@gmail.com",
         scopeHead: "व्याप्ती सूचना",
         scopeBody: "केवळ फॅसिलिटेटर. कागदपत्री, कायदेशीर व आर्थिक जबाबदाऱ्या केवळ क्लायंट आणि जारी करणाऱ्या संस्थेच्या राहतील."
       }
