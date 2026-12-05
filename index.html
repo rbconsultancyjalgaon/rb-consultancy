@@ -455,6 +455,117 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* ================= QUICK CATEGORY BUTTONS ================= */
+    .quick-jump-bar {
+      margin-top: 34px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .quick-jump-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7dd3fc;
+      margin-bottom: 12px;
+    }
+
+    .quick-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .quick-jump-btn {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--navy-950);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      line-height: 1.35;
+    }
+
+    .quick-jump-btn:hover {
+      background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.3);
+    }
+
+    /* ================= DROPDOWN / ACCORDION SYSTEM ================= */
+    details.rb-dropdown {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    details.rb-dropdown summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 24px;
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-950);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+      transition: var(--transition);
+    }
+
+    details.rb-dropdown summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.rb-dropdown summary:hover {
+      background: var(--surface-soft);
+    }
+
+    details.rb-dropdown summary::after {
+      content: "+";
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: var(--navy-900);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    details.rb-dropdown[open] summary::after {
+      content: "−";
+      background: var(--navy-900);
+      color: #ffffff;
+    }
+
+    details.rb-dropdown[open] summary {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .rb-dropdown-body {
+      padding: 24px;
+    }
+
     /* ================= WHO WE WORK WITH STRIP ================= */
     .audience-strip {
       margin-top: 38px;
@@ -744,7 +855,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
-      margin-bottom: 44px;
+      margin-bottom: 20px;
     }
 
     .step-card {
@@ -778,16 +889,9 @@
     }
 
     .docs-panel {
-      background: var(--surface-soft);
-      border: 1px solid rgba(14, 165, 233, 0.2);
-      border-radius: var(--radius-lg);
-      padding: 28px 30px;
-    }
-
-    .docs-panel h3 {
-      font-size: 1.15rem;
-      color: var(--navy-950);
-      margin-bottom: 16px;
+      background: transparent;
+      border: none;
+      padding: 0;
     }
 
     .docs-grid {
@@ -822,21 +926,21 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 26px;
-      margin-bottom: 36px;
+      margin-bottom: 20px;
     }
 
     .gov-panel {
       background: var(--surface-white);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 30px;
+      padding: 24px;
       box-shadow: var(--shadow-sm);
     }
 
     .gov-panel h3 {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       color: var(--navy-950);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .gov-panel p {
@@ -877,7 +981,7 @@
       background: var(--surface-white);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -1093,6 +1197,7 @@
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1020px) {
       .hero-grid,
+      .quick-jump-grid,
       .audience-strip,
       .about-grid,
       .services-grid,
@@ -1151,14 +1256,14 @@
         </div>
         <div class="brand-meta">
           <span class="brand-name">RB Consultancy</span>
-          <span class="brand-sub" data-i18n="brandSub">Clear Claim | Secure Cash Flow • Onsite &amp; Digital (Pan-India)</span>
+          <span class="brand-sub" data-i18n="brandSub">Clear Claim | Secure Cash Flow</span>
         </div>
       </a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#about" data-i18n="navAbout">About &amp; Vision</a></li>
         <li><a href="#services" data-i18n="navServices">Recovery Services</a></li>
-        <li><a href="#cashless" data-i18n="navCashless">TPA &amp; Cashless Desk</a></li>
+        <li><a href="#cashless" data-i18n="navCashless">Cashless TPA &amp; Desk</a></li>
         <li><a href="#inquiry-builder" data-i18n="navBuilder">Inquiry Builder</a></li>
         <li><a href="#governance" data-i18n="navGov">Rules &amp; FAQ</a></li>
         <li><a href="#contact" data-i18n="navContact">Contact</a></li>
@@ -1239,6 +1344,25 @@
             <strong>Facilitator Note:</strong> RB Consultancy acts strictly as a facilitator/advisor. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely on the client and document-issuing authorities.
           </div>
         </aside>
+      </div>
+
+      <!-- ================= QUICK CATEGORY BUTTONS ================= -->
+      <div class="quick-jump-bar" role="navigation" aria-label="Quick Service Selection">
+        <span class="quick-jump-label" data-i18n="quickJumpLabel">Select What You Need Help With:</span>
+        <div class="quick-jump-grid">
+          <button type="button" class="quick-jump-btn" onclick="jumpToService('fresh_claim', 'srv-fresh')" data-i18n="qjFresh">
+            Fresh Claim Submissions
+          </button>
+          <button type="button" class="quick-jump-btn" onclick="jumpToService('rejected_claim', 'srv-rejected')" data-i18n="qjRejected">
+            Rejected, Short-Settled &amp; Recovery Claims
+          </button>
+          <button type="button" class="quick-jump-btn" onclick="jumpToService('cashless_desk', 'cashless')" data-i18n="qjCashless">
+            Cashless TPA &amp; Desk (End-to-End Hospital)
+          </button>
+          <button type="button" class="quick-jump-btn" onclick="jumpToService('msme_recovery', 'srv-msme')" data-i18n="qjMsme">
+            MSME Cases
+          </button>
+        </div>
       </div>
 
       <div class="audience-strip">
@@ -1323,17 +1447,33 @@
         <span class="section-tag" data-i18n="srvTag">Core Recovery &amp; RCM Practice</span>
         <h2 data-i18n="srvTitle">Recovery &amp; Hospital Cashless Solutions</h2>
         <p data-i18n="srvDesc">
-          Focused services delivered onsite and digitally for Pan-India clients to recover stuck claim or commercial money and keep hospital cashless approvals moving smoothly.
+          Quick summaries delivered onsite and digitally for Pan-India clients—pick your case type to prepare your inquiry directly.
         </p>
       </div>
 
       <div class="services-grid">
-        <article class="service-card">
+        <article class="service-card" id="srv-fresh">
           <div>
             <div class="icon-badge">01</div>
-            <h3 data-i18n="srv1Title">Rejected &amp; Short-Settled Health Claims</h3>
+            <h3 data-i18n="srv2Title">Fresh Claim Submissions &amp; Query Handling</h3>
+            <p data-i18n="srv2Desc">
+              Document review, clean claim submission support, and consolidated replies to TPA/insurer queries aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024.
+            </p>
+            <ul class="service-points">
+              <li data-i18n="srv2P1">Pre-submission check &amp; clinical/tariff alignment</li>
+              <li data-i18n="srv2P2">Structured single-window reply to insurer/TPA queries</li>
+              <li data-i18n="srv2P3">Single-sided A4 print standard &amp; mandatory CC tracking</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('fresh_claim')" data-i18n="srv2Cta">Prepare Fresh Claim Note</button>
+        </article>
+
+        <article class="service-card" id="srv-rejected">
+          <div>
+            <div class="icon-badge">02</div>
+            <h3 data-i18n="srv1Title">Rejected, Short-Settled &amp; Recovery Claims</h3>
             <p data-i18n="srv1Desc">
-              Detailed clinical and billing audit with point-by-point rebuttals for mediclaim or corporate health claims that were repudiated, delayed, or settled with heavy deductions.
+              Focused audit and recovery support for rejected claims, short-settled deductions, or delayed settlements—covering reconsideration, GRO, and Insurance Ombudsman escalation.
             </p>
             <ul class="service-points">
               <li data-i18n="srv1P1">Review of discharge summary, ICP &amp; deduction matrix</li>
@@ -1341,47 +1481,31 @@
               <li data-i18n="srv1P3">Insurance Ombudsman complaint preparation &amp; follow-up</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('rejected_claim')" data-i18n="srv1Cta">Prepare Rejected Claim Note</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('rejected_claim')" data-i18n="srv1Cta">Prepare Rejected / Recovery Note</button>
         </article>
 
-        <article class="service-card">
-          <div>
-            <div class="icon-badge">02</div>
-            <h3 data-i18n="srv2Title">Fresh Reimbursement &amp; Query Handling</h3>
-            <p data-i18n="srv2Desc">
-              Pre-submission document scrutiny and consolidated responses to TPA/insurer queries aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024.
-            </p>
-            <ul class="service-points">
-              <li data-i18n="srv2P1">Deficiency check &amp; clinical/tariff alignment</li>
-              <li data-i18n="srv2P2">Structured single-window reply to insurer/TPA queries</li>
-              <li data-i18n="srv2P3">Single-sided A4 print standard &amp; mandatory CC tracking</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('reimbursement_query')" data-i18n="srv2Cta">Prepare Reimbursement Note</button>
-        </article>
-
-        <article class="service-card">
+        <article class="service-card" id="srv-msme">
           <div>
             <div class="icon-badge">03</div>
-            <h3 data-i18n="srv3Title">MSME &amp; Commercial Payment Recovery</h3>
+            <h3 data-i18n="srv3Title">MSME Cases &amp; Commercial Payment Recovery</h3>
             <p data-i18n="srv3Desc">
-              Systematic follow-up, demand notices, and recovery facilitation for overdue trade and service invoices under the MSMED Act, 2006 and Indian contract law.
+              Systematic follow-up, demand correspondence, and recovery facilitation for overdue trade and service invoices under the MSMED Act, 2006.
             </p>
             <ul class="service-points">
               <li data-i18n="srv3P1">Invoice, PO, delivery proof &amp; ledger reconciliation</li>
               <li data-i18n="srv3P2">Demand correspondence &amp; MSME recovery workflows</li>
-              <li data-i18n="srv3P3">Clear processing &amp; success-linked fee structure</li>
+              <li data-i18n="srv3P3">Onsite &amp; digital tracking with mandatory CC</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('msme_recovery')" data-i18n="srv3Cta">Prepare MSME Due Note</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('msme_recovery')" data-i18n="srv3Cta">Prepare MSME Case Note</button>
         </article>
 
-        <article class="service-card">
+        <article class="service-card" id="srv-cashless-card">
           <div>
             <div class="icon-badge">04</div>
-            <h3 data-i18n="srv4Title">Hospital TPA &amp; Cashless Desk Summary</h3>
+            <h3 data-i18n="srv4Title">Cashless TPA &amp; Desk (End-to-End Hospital)</h3>
             <p data-i18n="srv4Desc">
-              Dedicated onsite and remote facilitation support for hospital cashless desks from admission pre-authorization and interim enhancements to discharge clearance and settlement follow-up.
+              End-to-end hospital cashless and TPA desk support from pre-authorization and enhancements to discharge approval and settlement follow-up.
             </p>
             <ul class="service-points">
               <li data-i18n="srv4P1">Pre-auth &amp; enhancement coordination with clinical records</li>
@@ -1399,8 +1523,8 @@
   <section class="cashless-band" id="cashless">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag" style="background: rgba(56,189,248,0.16); color: #7dd3fc;" data-i18n="clTag">Hospital Cashless Desk</span>
-        <h2 data-i18n="clTitle">End-to-End Cashless Management of Hospital TPA &amp; Cashless Desk</h2>
+        <span class="section-tag" style="background: rgba(56,189,248,0.16); color: #7dd3fc;" data-i18n="clTag">Cashless TPA &amp; Desk (End-to-End Hospital)</span>
+        <h2 data-i18n="clTitle">Cashless TPA &amp; Desk (End-to-End Hospital)</h2>
         <p data-i18n="clDesc">
           Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly—onsite or digitally across India.
         </p>
@@ -1456,146 +1580,165 @@
     </div>
   </section>
 
-  <!-- ================= PROCESS & DOCUMENTS ================= -->
+  <!-- ================= PROCESS & DOCUMENTS (DROPDOWNS) ================= -->
   <section class="process-band" id="process">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag" data-i18n="procTag">Step-by-Step Workflow</span>
-        <h2 data-i18n="procTitle">How We Handle Your File</h2>
+        <span class="section-tag" data-i18n="procTag">Quick Guide &amp; Checklists</span>
+        <h2 data-i18n="procTitle">Process &amp; Documents (Expandable)</h2>
         <p data-i18n="procDesc">
-          A clear, transparent four-step process from initial review to final escalation, discharge, or closure.
+          Open a dropdown below only when you want to view our 4-step workflow or required document checklist.
         </p>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-num" data-i18n="step1Num">STEP 01</span>
-          <h3 data-i18n="step1Title">Free Preliminary Audit</h3>
-          <p data-i18n="step1Desc">
-            Send your claim, rejection letter, pending bill, or cashless workflow details for an initial check at no upfront cost.
-          </p>
+      <details class="rb-dropdown" id="process-dropdown">
+        <summary data-i18n="sumProcess">How We Handle Your File — 4-Step Process</summary>
+        <div class="rb-dropdown-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num" data-i18n="step1Num">STEP 01</span>
+              <h3 data-i18n="step1Title">Free Preliminary Audit</h3>
+              <p data-i18n="step1Desc">
+                Send your claim, rejection letter, pending bill, or cashless workflow details for an initial check at no upfront cost.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num" data-i18n="step2Num">STEP 02</span>
+              <h3 data-i18n="step2Title">Authorization &amp; Onboarding</h3>
+              <p data-i18n="step2Desc">
+                Complete Authorization-cum-NOA or desk coordination terms with clear rules and mandatory CC registration.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num" data-i18n="step3Num">STEP 03</span>
+              <h3 data-i18n="step3Title">Technical Audit &amp; Filing</h3>
+              <p data-i18n="step3Desc">
+                We prepare organized clinical, billing, pre-auth/query, or commercial representations backed by supporting records.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num" data-i18n="step4Num">STEP 04</span>
+              <h3 data-i18n="step4Title">Escalation &amp; Settlement</h3>
+              <p data-i18n="step4Desc">
+                Follow up with TPA/Insurer/GRO/Ombudsman, hospital desk, or recovery forum and track settlement through to closure.
+              </p>
+            </div>
+          </div>
         </div>
-        <div class="step-card">
-          <span class="step-num" data-i18n="step2Num">STEP 02</span>
-          <h3 data-i18n="step2Title">Authorization &amp; Onboarding</h3>
-          <p data-i18n="step2Desc">
-            Complete Authorization-cum-NOA or desk coordination terms with clear fee rules and mandatory CC registration.
-          </p>
-        </div>
-        <div class="step-card">
-          <span class="step-num" data-i18n="step3Num">STEP 03</span>
-          <h3 data-i18n="step3Title">Technical Audit &amp; Filing</h3>
-          <p data-i18n="step3Desc">
-            We prepare organized clinical, billing, pre-auth/query, or commercial representations backed by supporting records.
-          </p>
-        </div>
-        <div class="step-card">
-          <span class="step-num" data-i18n="step4Num">STEP 04</span>
-          <h3 data-i18n="step4Title">Escalation &amp; Settlement</h3>
-          <p data-i18n="step4Desc">
-            Follow up with TPA/Insurer/GRO/Ombudsman, hospital desk, or recovery forum and track settlement through to closure.
-          </p>
-        </div>
-      </div>
+      </details>
 
-      <div class="docs-panel">
-        <h3 data-i18n="docsTitle">Helpful Documents Checklist Before You Reach Out</h3>
-        <div class="docs-grid">
-          <div class="docs-col">
-            <h4 data-i18n="docsHealthHead">For Health Claim Recovery</h4>
-            <ul>
-              <li data-i18n="docsH1">Policy copy, health card / e-card &amp; claim / CCN number</li>
-              <li data-i18n="docsH2">Rejection letter, deduction sheet, or query letter from TPA/Insurer</li>
-              <li data-i18n="docsH3">Discharge summary, indoor case papers (ICP) &amp; doctor's notes</li>
-              <li data-i18n="docsH4">Final hospital bill, itemized break-up, reports &amp; payment receipts</li>
-            </ul>
-          </div>
-          <div class="docs-col">
-            <h4 data-i18n="docsCashlessHead">For Hospital TPA &amp; Cashless Desk</h4>
-            <ul>
-              <li data-i18n="docsC1">Empanelled TPA/insurer list &amp; active cashless portal status</li>
-              <li data-i18n="docsC2">Pre-auth forms, enhancement letters &amp; pending TPA query logs</li>
-              <li data-i18n="docsC3">IPD billing format, discharge summary &amp; investigation sheets</li>
-              <li data-i18n="docsC4">Settlement advices, TDS statements &amp; short-paid claim trackers</li>
-            </ul>
-          </div>
-          <div class="docs-col">
-            <h4 data-i18n="docsMsmeHead">For MSME &amp; Commercial Dues</h4>
-            <ul>
-              <li data-i18n="docsM1">Udyam Registration certificate &amp; GST/business details</li>
-              <li data-i18n="docsM2">Tax invoices, challans / delivery proof &amp; PO / agreement</li>
-              <li data-i18n="docsM3">Account statement / ledger showing overdue &amp; part-payments</li>
-              <li data-i18n="docsM4">Email, WhatsApp, or written payment reminders sent to buyer</li>
-            </ul>
+      <details class="rb-dropdown" id="docs-dropdown">
+        <summary data-i18n="sumDocs">Helpful Documents Checklist Before You Reach Out</summary>
+        <div class="rb-dropdown-body">
+          <div class="docs-panel">
+            <div class="docs-grid">
+              <div class="docs-col">
+                <h4 data-i18n="docsHealthHead">For Fresh, Rejected &amp; Recovery Claims</h4>
+                <ul>
+                  <li data-i18n="docsH1">Policy copy, health card / e-card &amp; claim / CCN number</li>
+                  <li data-i18n="docsH2">Rejection letter, deduction sheet, or query letter from TPA/Insurer</li>
+                  <li data-i18n="docsH3">Discharge summary, indoor case papers (ICP) &amp; doctor's notes</li>
+                  <li data-i18n="docsH4">Final hospital bill, itemized break-up, reports &amp; payment receipts</li>
+                </ul>
+              </div>
+              <div class="docs-col">
+                <h4 data-i18n="docsCashlessHead">For Cashless TPA &amp; Desk (End-to-End Hospital)</h4>
+                <ul>
+                  <li data-i18n="docsC1">Empanelled TPA/insurer list &amp; active cashless portal status</li>
+                  <li data-i18n="docsC2">Pre-auth forms, enhancement letters &amp; pending TPA query logs</li>
+                  <li data-i18n="docsC3">IPD billing format, discharge summary &amp; investigation sheets</li>
+                  <li data-i18n="docsC4">Settlement advices, TDS statements &amp; short-paid claim trackers</li>
+                </ul>
+              </div>
+              <div class="docs-col">
+                <h4 data-i18n="docsMsmeHead">For MSME Cases &amp; Commercial Dues</h4>
+                <ul>
+                  <li data-i18n="docsM1">Udyam Registration certificate &amp; GST/business details</li>
+                  <li data-i18n="docsM2">Tax invoices, challans / delivery proof &amp; PO / agreement</li>
+                  <li data-i18n="docsM3">Account statement / ledger showing overdue &amp; part-payments</li>
+                  <li data-i18n="docsM4">Email, WhatsApp, or written payment reminders sent to buyer</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </details>
     </div>
   </section>
 
-  <!-- ================= GOVERNANCE & FAQ ================= -->
+  <!-- ================= GOVERNANCE & FAQ (DROPDOWNS) ================= -->
   <section id="governance">
     <div class="container">
       <div class="section-head">
         <span class="section-tag" data-i18n="govTag">Compliance &amp; Clarity</span>
-        <h2 data-i18n="govTitle">Important Terms &amp; Common Questions</h2>
+        <h2 data-i18n="govTitle">Terms, Liability &amp; Common Questions</h2>
         <p data-i18n="govDesc">
-          Clear rules on our facilitator role, document responsibility, and how recovery and cashless matters proceed.
+          Expand any box below to read facilitator scope, document responsibility, or answers to common questions.
         </p>
       </div>
 
-      <div class="gov-grid">
-        <div class="gov-panel">
-          <h3 data-i18n="govLeftTitle">Facilitator-Only Role &amp; Scope</h3>
-          <p data-i18n="govLeftIntro">
-            RB Consultancy works strictly as a claim/recovery facilitator and technical consultant. We do not sell insurance policies, issue TPA cards, or act as a court advocate.
-          </p>
-          <ul class="gov-list">
-            <li data-i18n="govLeft1">Aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024 and applicable recovery laws.</li>
-            <li data-i18n="govLeft2">Please keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on all claim/recovery emails.</li>
-            <li data-i18n="govLeft3">Physical papers for formal submissions are prepared strictly single-sided on A4 sheets.</li>
-          </ul>
-        </div>
+      <details class="rb-dropdown">
+        <summary data-i18n="sumGov">Facilitator-Only Role, IRDAI / MSMED Scope &amp; Document Liability</summary>
+        <div class="rb-dropdown-body">
+          <div class="gov-grid">
+            <div class="gov-panel">
+              <h3 data-i18n="govLeftTitle">Facilitator-Only Role &amp; Scope</h3>
+              <p data-i18n="govLeftIntro">
+                RB Consultancy works strictly as a claim/recovery facilitator and technical consultant. We do not sell insurance policies, issue TPA cards, or act as a court advocate.
+              </p>
+              <ul class="gov-list">
+                <li data-i18n="govLeft1">Aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024 and applicable recovery laws.</li>
+                <li data-i18n="govLeft2">Please keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on all claim/recovery emails.</li>
+                <li data-i18n="govLeft3">Physical papers for formal submissions are prepared strictly single-sided on A4 sheets.</li>
+              </ul>
+            </div>
 
-        <div class="gov-panel">
-          <h3 data-i18n="govRightTitle">Document &amp; Legal Liability Disclaimer</h3>
-          <p data-i18n="govRightIntro">
-            RB Consultancy is a Facilitator Only. Our audit and representations rely on records furnished by the client and issuing institutions.
-          </p>
-          <ul class="gov-list">
-            <li data-i18n="govRight1">Responsibility for primary generation, genuineness, and accuracy of all documents rests solely on the client and document-issuing authorities.</li>
-            <li data-i18n="govRight2">All legal and financial liabilities arising from submitted records or client non-compliance rest solely on the client and issuing authorities.</li>
-            <li data-i18n="govRight3">Claim approvals, deduction reversals, cashless sanctions, or payment recoveries depend on merits, policy terms, and paying/adjudicating authorities.</li>
-          </ul>
+            <div class="gov-panel">
+              <h3 data-i18n="govRightTitle">Document &amp; Legal Liability Disclaimer</h3>
+              <p data-i18n="govRightIntro">
+                RB Consultancy is a Facilitator Only. Our audit and representations rely on records furnished by the client and issuing institutions.
+              </p>
+              <ul class="gov-list">
+                <li data-i18n="govRight1">Responsibility for primary generation, genuineness, and accuracy of all documents rests solely on the client and document-issuing authorities.</li>
+                <li data-i18n="govRight2">All legal and financial liabilities arising from submitted records or client non-compliance rest solely on the client and issuing authorities.</li>
+                <li data-i18n="govRight3">Claim approvals, deduction reversals, cashless sanctions, or payment recoveries depend on merits, policy terms, and paying/adjudicating authorities.</li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
 
-      <div class="faq-list">
-        <div class="faq-item">
-          <h4 data-i18n="faq1Q">1. Can you help if my health claim was partly paid with heavy deductions?</h4>
-          <p data-i18n="faq1A">
-            Yes. Short-settled claims where room rent, co-pay, consumables, or treatment charges were deducted can be audited against policy clauses and clinical records for reconsideration or GRO/Ombudsman escalation.
-          </p>
+      <details class="rb-dropdown">
+        <summary data-i18n="sumFaq">Common Questions (FAQ)</summary>
+        <div class="rb-dropdown-body">
+          <div class="faq-list">
+            <div class="faq-item">
+              <h4 data-i18n="faq1Q">1. Can you help if my health claim was partly paid with heavy deductions?</h4>
+              <p data-i18n="faq1A">
+                Yes. Short-settled claims where room rent, co-pay, consumables, or treatment charges were deducted can be audited against policy clauses and clinical records for reconsideration or GRO/Ombudsman escalation.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="faq2Q">2. How does end-to-end hospital TPA and cashless desk support work?</h4>
+              <p data-i18n="faq2A">
+                We support hospital cashless workflows onsite and remotely across pre-authorization, enhancement, TPA deficiency query replies, final discharge clearance, and settlement/deduction follow-up so your team saves time and reduces rejections.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="faq3Q">3. What types of commercial payment delays do you take up?</h4>
+              <p data-i18n="faq3A">
+                We assist eligible MSMEs and business claimants across India with overdue trade receivables, pending supply/service invoices, and structured recovery follow-ups under the MSMED Act, 2006.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="faq4Q">4. Why is keeping rbconsultancyjalgaon@gmail.com in CC important?</h4>
+              <p data-i18n="faq4A">
+                Keeping our official email in CC ensures every query, pre-auth/enhancement update, or reply from the TPA, insurer, or counterparty is logged on time without missed follow-up windows.
+              </p>
+            </div>
+          </div>
         </div>
-        <div class="faq-item">
-          <h4 data-i18n="faq2Q">2. How does end-to-end hospital TPA and cashless desk support work?</h4>
-          <p data-i18n="faq2A">
-            We support hospital cashless workflows onsite and remotely across pre-authorization, enhancement, TPA deficiency query replies, final discharge clearance, and settlement/deduction follow-up so your team saves time and reduces rejections.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h4 data-i18n="faq3Q">3. What types of commercial payment delays do you take up?</h4>
-          <p data-i18n="faq3A">
-            We assist eligible MSMEs and business claimants across India with overdue trade receivables, pending supply/service invoices, and structured recovery follow-ups under the MSMED Act, 2006.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h4 data-i18n="faq4Q">4. Why is keeping rbconsultancyjalgaon@gmail.com in CC important?</h4>
-          <p data-i18n="faq4A">
-            Keeping our official email in CC ensures every query, pre-auth/enhancement update, or reply from the TPA, insurer, or counterparty is logged on time without missed follow-up windows.
-          </p>
-        </div>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -1627,10 +1770,10 @@
             <div class="form-group">
               <label for="caseCategory" data-i18n="lblCategory">Inquiry Type</label>
               <select id="caseCategory" class="form-control" onchange="updatePreview()">
-                <option value="rejected_claim" data-i18n="optRejected">Rejected / Short-Settled Health Claim</option>
-                <option value="reimbursement_query" data-i18n="optReimb">Fresh Reimbursement / TPA Query</option>
-                <option value="msme_recovery" data-i18n="optMsme">MSME / Commercial Overdue Recovery</option>
-                <option value="cashless_desk" data-i18n="optCashless">Hospital TPA &amp; Cashless Desk</option>
+                <option value="fresh_claim" data-i18n="optFresh">Fresh Claim Submissions</option>
+                <option value="rejected_claim" data-i18n="optRejected">Rejected, Short-Settled &amp; Recovery Claims</option>
+                <option value="cashless_desk" data-i18n="optCashless">Cashless TPA &amp; Desk (End-to-End Hospital)</option>
+                <option value="msme_recovery" data-i18n="optMsme">MSME Cases</option>
               </select>
             </div>
             <div class="form-group">
@@ -1713,8 +1856,8 @@
             RB Consultancy • UDYAM-MH-14-0183662
           </div>
           <div>
-            <span data-i18n="metaAddr">Office Address</span>
-            201, Taimur Heights, Dr. Iqbal Colony, Mehrun, Jalgaon – 425103, Maharashtra
+            <span data-i18n="metaAddr">Registered Office Address</span>
+            <span data-i18n="metaAddrVal" style="display:inline; font-size:inherit; text-transform:none; letter-spacing:normal; color:inherit; font-weight:normal; margin-bottom:0;">Registered Office Address: 201, Taimur Heights, Dr. Iqbal Colony, Mehrun, Jalgaon 425003.</span>
           </div>
           <div>
             <span data-i18n="metaPhone">Phone / WhatsApp</span>
@@ -1747,10 +1890,10 @@
 
     const TRANSLATIONS = {
       en: {
-        brandSub: "Clear Claim | Secure Cash Flow • Onsite & Digital (Pan-India)",
+        brandSub: "Clear Claim | Secure Cash Flow",
         navAbout: "About & Vision",
         navServices: "Recovery Services",
-        navCashless: "TPA & Cashless Desk",
+        navCashless: "Cashless TPA & Desk",
         navBuilder: "Inquiry Builder",
         navGov: "Rules & FAQ",
         navContact: "Contact",
@@ -1774,6 +1917,11 @@
         cardPoint3: "<strong>Onsite &amp; Pan-India Digital Desk:</strong> Pre-authorization, enhancement, query rebuttal, discharge approval, and settlement follow-up.",
         cardPoint4: "<strong>Mandatory CC Tracking:</strong> Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official correspondence for audit clarity.",
         cardNote: "<strong>Facilitator Note:</strong> RB Consultancy acts strictly as a facilitator/advisor. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely on the client and document-issuing authorities.",
+        quickJumpLabel: "Select What You Need Help With:",
+        qjFresh: "Fresh Claim Submissions",
+        qjRejected: "Rejected, Short-Settled & Recovery Claims",
+        qjCashless: "Cashless TPA & Desk (End-to-End Hospital)",
+        qjMsme: "MSME Cases",
         aud1Title: "Policyholders & Families",
         aud1Desc: "Support for rejected mediclaim/corporate health claims, heavy bill deductions, settlement delays, and GRO/Ombudsman escalations across India.",
         aud2Title: "Hospitals & Cashless Desks",
@@ -1796,33 +1944,33 @@
         missionBody: "To deliver structured preliminary audits, complete documentation discipline, prompt TPA/insurer/GRO/Ombudsman and MSME escalations, and full communication transparency with <code>rbconsultancyjalgaon@gmail.com</code> kept in CC.",
         srvTag: "Core Recovery & RCM Practice",
         srvTitle: "Recovery & Hospital Cashless Solutions",
-        srvDesc: "Focused services delivered onsite and digitally for Pan-India clients to recover stuck claim or commercial money and keep hospital cashless approvals moving smoothly.",
-        srv1Title: "Rejected & Short-Settled Health Claims",
-        srv1Desc: "Detailed clinical and billing audit with point-by-point rebuttals for mediclaim or corporate health claims that were repudiated, delayed, or settled with heavy deductions.",
+        srvDesc: "Quick summaries delivered onsite and digitally for Pan-India clients—pick your case type to prepare your inquiry directly.",
+        srv2Title: "Fresh Claim Submissions & Query Handling",
+        srv2Desc: "Document review, clean claim submission support, and consolidated replies to TPA/insurer queries aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024.",
+        srv2P1: "Pre-submission check & clinical/tariff alignment",
+        srv2P2: "Structured single-window reply to insurer/TPA queries",
+        srv2P3: "Single-sided A4 print standard & mandatory CC tracking",
+        srv2Cta: "Prepare Fresh Claim Note",
+        srv1Title: "Rejected, Short-Settled & Recovery Claims",
+        srv1Desc: "Focused audit and recovery support for rejected claims, short-settled deductions, or delayed settlements—covering reconsideration, GRO, and Insurance Ombudsman escalation.",
         srv1P1: "Review of discharge summary, ICP & deduction matrix",
         srv1P2: "Reconsideration & Grievance Redressal Officer (GRO) escalation",
         srv1P3: "Insurance Ombudsman complaint preparation & follow-up",
-        srv1Cta: "Prepare Rejected Claim Note",
-        srv2Title: "Fresh Reimbursement & Query Handling",
-        srv2Desc: "Pre-submission document scrutiny and consolidated responses to TPA/insurer queries aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024.",
-        srv2P1: "Deficiency check & clinical/tariff alignment",
-        srv2P2: "Structured single-window reply to insurer/TPA queries",
-        srv2P3: "Single-sided A4 print standard & mandatory CC tracking",
-        srv2Cta: "Prepare Reimbursement Note",
-        srv3Title: "MSME & Commercial Payment Recovery",
-        srv3Desc: "Systematic follow-up, demand notices, and recovery facilitation for overdue trade and service invoices under the MSMED Act, 2006 and Indian contract law.",
+        srv1Cta: "Prepare Rejected / Recovery Note",
+        srv3Title: "MSME Cases & Commercial Payment Recovery",
+        srv3Desc: "Systematic follow-up, demand correspondence, and recovery facilitation for overdue trade and service invoices under the MSMED Act, 2006.",
         srv3P1: "Invoice, PO, delivery proof & ledger reconciliation",
         srv3P2: "Demand correspondence & MSME recovery workflows",
-        srv3P3: "Clear processing & success-linked fee structure",
-        srv3Cta: "Prepare MSME Due Note",
-        srv4Title: "Hospital TPA & Cashless Desk Summary",
-        srv4Desc: "Dedicated onsite and remote facilitation support for hospital cashless desks from admission pre-authorization and interim enhancements to discharge clearance and settlement follow-up.",
+        srv3P3: "Onsite & digital tracking with mandatory CC",
+        srv3Cta: "Prepare MSME Case Note",
+        srv4Title: "Cashless TPA & Desk (End-to-End Hospital)",
+        srv4Desc: "End-to-end hospital cashless and TPA desk support from pre-authorization and enhancements to discharge approval and settlement follow-up.",
         srv4P1: "Pre-auth & enhancement coordination with clinical records",
         srv4P2: "TPA query responses & final discharge bill review",
         srv4P3: "Settlement & short-paid deduction tracking",
         srv4Cta: "Prepare Cashless Desk Note",
-        clTag: "Hospital Cashless Desk",
-        clTitle: "End-to-End Cashless Management of Hospital TPA & Cashless Desk",
+        clTag: "Cashless TPA & Desk (End-to-End Hospital)",
+        clTitle: "Cashless TPA & Desk (End-to-End Hospital)",
         clDesc: "Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly—onsite or digitally across India.",
         cl1Title: "1. Pre-Auth & Admission Desk",
         cl1Desc: "Standardizing initial cashless submissions so TPA portals receive complete clinical and policy details upfront.",
@@ -1841,40 +1989,43 @@
         cl3P3: "Post-discharge deduction & settlement tracking",
         clScope: "<strong>Desk Facilitation Scope:</strong> RB Consultancy works as a facilitator/advisor alongside the hospital's cashless/billing team and patient/policyholder—not as a TPA or insurance company.",
         clCta: "Prepare Hospital Cashless Desk Inquiry →",
-        procTag: "Step-by-Step Workflow",
-        procTitle: "How We Handle Your File",
-        procDesc: "A clear, transparent four-step process from initial review to final escalation, discharge, or closure.",
+        procTag: "Quick Guide & Checklists",
+        procTitle: "Process & Documents (Expandable)",
+        procDesc: "Open a dropdown below only when you want to view our 4-step workflow or required document checklist.",
+        sumProcess: "How We Handle Your File — 4-Step Process",
+        sumDocs: "Helpful Documents Checklist Before You Reach Out",
         step1Num: "STEP 01",
         step1Title: "Free Preliminary Audit",
         step1Desc: "Send your claim, rejection letter, pending bill, or cashless workflow details for an initial check at no upfront cost.",
         step2Num: "STEP 02",
         step2Title: "Authorization & Onboarding",
-        step2Desc: "Complete Authorization-cum-NOA or desk coordination terms with clear fee rules and mandatory CC registration.",
+        step2Desc: "Complete Authorization-cum-NOA or desk coordination terms with clear rules and mandatory CC registration.",
         step3Num: "STEP 03",
         step3Title: "Technical Audit & Filing",
         step3Desc: "We prepare organized clinical, billing, pre-auth/query, or commercial representations backed by supporting records.",
         step4Num: "STEP 04",
         step4Title: "Escalation & Settlement",
         step4Desc: "Follow up with TPA/Insurer/GRO/Ombudsman, hospital desk, or recovery forum and track settlement through to closure.",
-        docsTitle: "Helpful Documents Checklist Before You Reach Out",
-        docsHealthHead: "For Health Claim Recovery",
+        docsHealthHead: "For Fresh, Rejected & Recovery Claims",
         docsH1: "Policy copy, health card / e-card & claim / CCN number",
         docsH2: "Rejection letter, deduction sheet, or query letter from TPA/Insurer",
         docsH3: "Discharge summary, indoor case papers (ICP) & doctor's notes",
         docsH4: "Final hospital bill, itemized break-up, reports & payment receipts",
-        docsCashlessHead: "For Hospital TPA & Cashless Desk",
+        docsCashlessHead: "For Cashless TPA & Desk (End-to-End Hospital)",
         docsC1: "Empanelled TPA/insurer list & active cashless portal status",
         docsC2: "Pre-auth forms, enhancement letters & pending TPA query logs",
         docsC3: "IPD billing format, discharge summary & investigation sheets",
         docsC4: "Settlement advices, TDS statements & short-paid claim trackers",
-        docsMsmeHead: "For MSME & Commercial Dues",
+        docsMsmeHead: "For MSME Cases & Commercial Dues",
         docsM1: "Udyam Registration certificate & GST/business details",
         docsM2: "Tax invoices, challans / delivery proof & PO / agreement",
         docsM3: "Account statement / ledger showing overdue & part-payments",
         docsM4: "Email, WhatsApp, or written payment reminders sent to buyer",
         govTag: "Compliance & Clarity",
-        govTitle: "Important Terms & Common Questions",
-        govDesc: "Clear rules on our facilitator role, document responsibility, and how recovery and cashless matters proceed.",
+        govTitle: "Terms, Liability & Common Questions",
+        govDesc: "Expand any box below to read facilitator scope, document responsibility, or answers to common questions.",
+        sumGov: "Facilitator-Only Role, IRDAI / MSMED Scope & Document Liability",
+        sumFaq: "Common Questions (FAQ)",
         govLeftTitle: "Facilitator-Only Role & Scope",
         govLeftIntro: "RB Consultancy works strictly as a claim/recovery facilitator and technical consultant. We do not sell insurance policies, issue TPA cards, or act as a court advocate.",
         govLeft1: "Aligned with IRDAI (Protection of Policyholders' Interests) Regulations, 2024 and applicable recovery laws.",
@@ -1899,10 +2050,10 @@
         lblName: "Your Name / Hospital or Firm Name",
         lblPhone: "Mobile / WhatsApp Number",
         lblCategory: "Inquiry Type",
-        optRejected: "Rejected / Short-Settled Health Claim",
-        optReimb: "Fresh Reimbursement / TPA Query",
-        optMsme: "MSME / Commercial Overdue Recovery",
-        optCashless: "Hospital TPA & Cashless Desk",
+        optFresh: "Fresh Claim Submissions",
+        optRejected: "Rejected, Short-Settled & Recovery Claims",
+        optCashless: "Cashless TPA & Desk (End-to-End Hospital)",
+        optMsme: "MSME Cases",
         lblRef: "Policy / Claim / CCN / Invoice No.",
         lblParty: "Insurer / TPA / Buyer / Hospital",
         lblAmount: "Claim / Due / Bill Amount (₹)",
@@ -1921,22 +2072,23 @@
         conBtnWa: "WhatsApp +91 93255 64770",
         conBtnMail: "Email rbconsultancyjalgaon@gmail.com",
         metaFirm: "Consultancy & Udyam",
-        metaAddr: "Office Address",
+        metaAddr: "Registered Office Address",
+        metaAddrVal: "Registered Office Address: 201, Taimur Heights, Dr. Iqbal Colony, Mehrun, Jalgaon 425003.",
         metaPhone: "Phone / WhatsApp",
         metaEmail: "Official Email",
         footBrand: "RB Consultancy • Clear Claim | Secure Cash Flow",
         footDisclaimer: "Facilitator Only. Document & legal liabilities rest solely on Client and document-issuing authorities."
       },
       mr: {
-        brandSub: "Clear Claim | Secure Cash Flow • ऑनसाईट व डिजिटल सेवा (संपूर्ण भारत)",
+        brandSub: "Clear Claim | Secure Cash Flow",
         navAbout: "आमच्याबद्दल व व्हिजन",
         navServices: "रिकव्हरी सेवा",
-        navCashless: "TPA व कॅशलेस डेस्क",
+        navCashless: "कॅशलेस TPA व डेस्क",
         navBuilder: "चौकशी नोट तयार करा",
         navGov: "नियम व प्रश्नोत्तरे",
         navContact: "संपर्क",
         navCta: "नोट तयार करा",
-        tickerText: '<span class="csr-ticker-badge">संधी</span> Hiring: Consultancy Representatives | Full / Part-Time | Case-Based (No Fixed Salary) | Across All Maharashtra',
+        tickerText: '<span class="csr-ticker-badge">संधी</span> भरती: कन्सल्टन्सी रिप्रेझेंटेटिव्ह | पूर्णवेळ / अर्धवेळ | केस-बेस्ड (फिक्स पगार नाही) | संपूर्ण महाराष्ट्रात',
         heroPill: "<span>◆</span> क्लेम रिकव्हरी, MSME थकबाकी व हॉस्पिटल कॅशलेस डेस्क",
         heroTitle: 'अडकलेले <span class="gradient-text">हेल्थ क्लेम</span>, थकबाकी परत मिळवा व <span class="gradient-text">कॅशलेस डेस्क</span> सुरळीत करा',
         heroLead: "RB Consultancy क्लेम व थकबाकी रिकव्हरीसोबतच हॉस्पिटल TPA व कॅशलेस डेस्कचे संपूर्ण व्यवस्थापन करते—संपूर्ण भारतातील क्लायंटसाठी <strong>ऑनसाईट</strong> आणि <strong>डिजिटल / रिमोट</strong> पद्धतीने, IRDAI (PPHI) Regulations 2024 आणि MSMED Act 2006 नुसार.",
@@ -1955,6 +2107,11 @@
         cardPoint3: "<strong>ऑनसाईट व पॅन-इंडिया डिजिटल डेस्क:</strong> प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी व सेटलमेंट पाठपुरावा.",
         cardPoint4: "<strong>CC मध्ये ईमेल अनिवार्य:</strong> सर्व अधिकृत पत्रव्यवहारात <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवणे आवश्यक.",
         cardNote: "<strong>फॅसिलिटेटर सूचना:</strong> RB Consultancy केवळ फॅसिलिटेटर/सल्लागार म्हणून काम करते. कागदपत्रांची मूळ निर्मिती, सत्यता आणि त्यावरील सर्व कायदेशीर व आर्थिक जबाबदारी केवळ क्लायंट आणि कागदपत्रे देणाऱ्या संस्थांची राहील.",
+        quickJumpLabel: "तुम्हाला नेमकी कोणती मदत हवी आहे ते निवडा:",
+        qjFresh: "Fresh Claim Submissions",
+        qjRejected: "Rejected, Short-Settled & Recovery Claims",
+        qjCashless: "Cashless TPA & Desk (End-to-End Hospital)",
+        qjMsme: "MSME Cases",
         aud1Title: "पॉलिसीधारक व कुटुंबे",
         aud1Desc: "संपूर्ण भारतात नाकारलेले किंवा कमी रकमेत सेटल झालेले हेल्थ क्लेम, सेटलमेंट विलंब आणि GRO/ओंबड्समन पाठपुराव्यासाठी मदत.",
         aud2Title: "हॉस्पिटल्स व कॅशलेस डेस्क",
@@ -1977,33 +2134,33 @@
         missionBody: "प्रत्येक फाईलची मोफत प्राथमिक तपासणी, अचूक कागदपत्रांची शिस्त, TPA/विमा कंपनी/GRO/ओंबड्समन व MSME स्तरावर वेळेवर पाठपुरावा आणि <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवून पूर्ण पारदर्शकता राखणे.",
         srvTag: "मुख्य रिकव्हरी व RCM सेवा",
         srvTitle: "रिकव्हरी व हॉस्पिटल कॅशलेस सेवा",
-        srvDesc: "संपूर्ण भारतातील क्लायंटसाठी ऑनसाईट व डिजिटल पद्धतीने अडकलेला पैसा परत मिळवण्यासाठी आणि हॉस्पिटल कॅशलेस मंजुरी सुरळीत ठेवण्यासाठी तयार केलेल्या सेवा.",
-        srv1Title: "नाकारलेले व कमी रकमेत सेटल झालेले हेल्थ क्लेम",
-        srv1Desc: "मेडिक्लेम किंवा कॉर्पोरेट हेल्थ क्लेम नाकारले गेल्यास, रक्कम कापली गेल्यास किंवा उशीर झाल्यास कागदपत्रांनुसार सविस्तर बाजू मांडणे.",
+        srvDesc: "संपूर्ण भारतातील क्लायंटसाठी ऑनसाईट व डिजिटल पद्धतीने तत्पर मार्गदर्शन—तुमचा प्रकार निवडून थेट चौकशी नोट तयार करा.",
+        srv2Title: "Fresh Claim Submissions व क्वेरी निराकरण",
+        srv2Desc: "IRDAI (Protection of Policyholders' Interests) Regulations 2024 नुसार कागदपत्रे तपासणे, क्लेम सादरीकरणास मदत आणि TPA/विमा कंपनीच्या क्वेरींना मुद्देसूद उत्तर देणे.",
+        srv2P1: "सादर करण्यापूर्वी कागदपत्रे व बिल स्पष्टतेची तपासणी",
+        srv2P2: "विमा कंपनी/TPA च्या क्वेरींचे एकत्रित निराकरण",
+        srv2P3: "A4 सिंगल-साईड कागदपत्रे व CC नोंदीची शिस्त",
+        srv2Cta: "Fresh Claim नोट तयार करा",
+        srv1Title: "Rejected, Short-Settled & Recovery Claims",
+        srv1Desc: "नाकारलेले क्लेम, कमी रकमेत सेटल झालेले क्लेम किंवा सेटलमेंट विलंबासाठी सखोल ऑडिट, पुनर्विचार आणि GRO/ओंबड्समन पाठपुरावा.",
         srv1P1: "डिस्चार्ज समरी, ICP व कपात पत्रकाची तपासणी",
         srv1P2: "पुनर्विचार (Reconsideration) व GRO कडे पाठपुरावा",
         srv1P3: "इन्शुरन्स ओंबड्समन तक्रार व तयारी",
-        srv1Cta: "नाकारलेल्या क्लेमची नोट तयार करा",
-        srv2Title: "नवीन रिइम्बर्समेंट व क्वेरी निराकरण",
-        srv2Desc: "IRDAI (Protection of Policyholders' Interests) Regulations 2024 नुसार कागदपत्रे तपासणे आणि TPA/विमा कंपनीच्या क्वेरींना मुद्देसूद उत्तर देणे.",
-        srv2P1: "अपूर्ण कागदपत्रे व बिल स्पष्टतेची तपासणी",
-        srv2P2: "विमा कंपनी/TPA च्या क्वेरींचे एकत्रित निराकरण",
-        srv2P3: "A4 सिंगल-साईड कागदपत्रे व CC नोंदीची शिस्त",
-        srv2Cta: "रिइम्बर्समेंट नोट तयार करा",
-        srv3Title: "MSME व व्यावसायिक थकबाकी रिकव्हरी",
-        srv3Desc: "MSMED Act 2006 आणि करार कायद्यानुसार थकित व्यावसायिक बिलांचा नियोजनबद्ध पाठपुरावा, मागणी नोटीस व रिकव्हरी सहाय्य.",
+        srv1Cta: "Rejected / Recovery नोट तयार करा",
+        srv3Title: "MSME Cases व व्यावसायिक थकबाकी रिकव्हरी",
+        srv3Desc: "MSMED Act 2006 नुसार थकित व्यावसायिक बिलांचा नियोजनबद्ध पाठपुरावा, मागणी पत्रे आणि रिकव्हरी सहाय्य.",
         srv3P1: "इनव्हॉइस, ऑर्डर, डिलिव्हरी पुरावा व लेजर पडताळणी",
         srv3P2: "मागणी नोटीस व MSME रिकव्हरी कार्यवाही",
-        srv3P3: "प्रोसेसिंग व सक्सेस फीचे स्पष्ट नियम",
-        srv3Cta: "MSME थकबाकी नोट तयार करा",
-        srv4Title: "हॉस्पिटल TPA व कॅशलेस डेस्क सारांश",
-        srv4Desc: "रुग्ण भरतीपासून प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी आणि सेटलमेंट पाठपुराव्यापर्यंत हॉस्पिटल कॅशलेस डेस्कला ऑनसाईट व रिमोट सहाय्य.",
+        srv3P3: "ऑनसाईट व डिजिटल पाठपुरावा व CC नोंद",
+        srv3Cta: "MSME Case नोट तयार करा",
+        srv4Title: "Cashless TPA & Desk (End-to-End Hospital)",
+        srv4Desc: "रुग्ण भरतीपासून प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी आणि सेटलमेंट पाठपुराव्यापर्यंत हॉस्पिटल कॅशलेस व TPA डेस्कला सहाय्य.",
         srv4P1: "प्री-ऑथ व एन्हान्समेंटसाठी वैद्यकीय कागदपत्रांचा समन्वय",
         srv4P2: "TPA क्वेरी उत्तरे व अंतिम डिस्चार्ज बिलाची तपासणी",
         srv4P3: "सेटलमेंट व कमी मिळालेल्या रकमेचा पाठपुरावा",
         srv4Cta: "कॅशलेस डेस्क नोट तयार करा",
-        clTag: "हॉस्पिटल कॅशलेस डेस्क",
-        clTitle: "हॉस्पिटल TPA व कॅशलेस डेस्कचे संपूर्ण व्यवस्थापन",
+        clTag: "Cashless TPA & Desk (End-to-End Hospital)",
+        clTitle: "Cashless TPA & Desk (End-to-End Hospital)",
         clDesc: "संपूर्ण भारतातील हॉस्पिटल आणि कॅशलेस डेस्क टीमसाठी ऑनसाईट किंवा डिजिटल पद्धतीने प्री-ऑथ विलंब कमी करणे, TPA क्वेरींना जलद उत्तर देणे आणि अंतिम कॅशलेस सेटलमेंटचा व्यवस्थित पाठपुरावा करणे.",
         cl1Title: "१. प्री-ऑथ व ॲडमिशन डेस्क",
         cl1Desc: "सुरुवातीच्या कॅशलेस अर्जासोबतच योग्य वैद्यकीय व पॉलिसी तपशील सादर करून कामकाज सुरळीत करणे.",
@@ -2022,40 +2179,43 @@
         cl3P3: "डिस्चार्ज नंतरच्या कपाती व सेटलमेंटचा पाठपुरावा",
         clScope: "<strong>डेस्क कार्यकक्षा:</strong> RB Consultancy हॉस्पिटलच्या कॅशलेस/बिलिंग टीम आणि रुग्ण/पॉलिसीधारकासोबत केवळ फॅसिलिटेटर/सल्लागार म्हणून काम करते—TPA किंवा विमा कंपनी म्हणून नाही.",
         clCta: "हॉस्पिटल कॅशलेस डेस्क चौकशी नोट तयार करा →",
-        procTag: "कामकाजाची प्रक्रिया",
-        procTitle: "तुमच्या फाईलवर कसे काम चालते",
-        procDesc: "प्राथमिक पाहणीपासून तक्रार/पाठपुरावा, डिस्चार्ज किंवा सेटलमेंटपर्यंत स्पष्ट चार टप्पे.",
+        procTag: "तपशील ड्रॉपडाऊन",
+        procTitle: "प्रक्रिया व आवश्यक कागदपत्रे (ड्रॉपडाऊन)",
+        procDesc: "४-टप्प्यांची प्रक्रिया किंवा कागदपत्रांची यादी पाहण्यासाठी खालील ड्रॉपडाऊन उघडा.",
+        sumProcess: "तुमच्या फाईलवर कसे काम चालते — ४ टप्पे",
+        sumDocs: "संपर्क करण्यापूर्वी सोबत ठेवण्यास उपयुक्त कागदपत्रे",
         step1Num: "टप्पा ०१",
         step1Title: "मोफत प्राथमिक तपासणी",
         step1Desc: "सुरुवातीला कोणतेही शुल्क न घेता क्लेम, थकबाकी बिल किंवा कॅशलेस कामाची प्राथमिक शक्यता तपासली जाते.",
         step2Num: "टप्पा ०२",
         step2Title: "अधिकारपत्र व नोंदणी",
-        step2Desc: "Authorization-cum-NOA किंवा डेस्क अटी, फी नियम आणि CC नोंदणी पूर्ण करून काम सुरू केले जाते.",
+        step2Desc: "Authorization-cum-NOA किंवा डेस्क अटी व CC नोंदणी पूर्ण करून काम सुरू केले जाते.",
         step3Num: "टप्पा ०३",
         step3Title: "तांत्रिक ऑडिट व सादरीकरण",
         step3Desc: "कागदपत्रांच्या आधारे वैद्यकीय, बिलिंग, प्री-ऑथ/क्वेरी किंवा व्यावसायिक बाजू मुद्देसूद तयार केली जाते.",
         step4Num: "टप्पा ०४",
         step4Title: "पाठपुरावा व सेटलमेंट",
         step4Desc: "TPA/विमा कंपनी/GRO/ओंबड्समन, हॉस्पिटल डेस्क किंवा रिकव्हरी मंचावर पाठपुरावा करून अंतिम निष्कर्षापर्यंत नेले जाते.",
-        docsTitle: "संपर्क करण्यापूर्वी सोबत ठेवण्यास उपयुक्त कागदपत्रे",
-        docsHealthHead: "हेल्थ क्लेम रिकव्हरीसाठी",
+        docsHealthHead: "Fresh, Rejected व Recovery क्लेमसाठी",
         docsH1: "पॉलिसी प्रत, हेल्थ कार्ड / ई-कार्ड व क्लेम / CCN क्रमांक",
         docsH2: "TPA किंवा विमा कंपनीचे रिजेक्शन लेटर, कपात पत्रक किंवा क्वेरी",
         docsH3: "डिस्चार्ज समरी, इनडोअर केस पेपर्स (ICP) व डॉक्टरांच्या नोंदी",
         docsH4: "अंतिम हॉस्पिटल बिल, तपशीलवार ब्रेक-अप, रिपोर्ट्स व पेमेंट पावत्या",
-        docsCashlessHead: "हॉस्पिटल TPA व कॅशलेस डेस्कसाठी",
+        docsCashlessHead: "Cashless TPA & Desk (End-to-End Hospital) साठी",
         docsC1: "पॅनलवरील TPA/विमा कंपन्यांची यादी व पोर्टल स्थिती",
         docsC2: "प्री-ऑथ फॉर्म, एन्हान्समेंट पत्रे व प्रलंबित TPA क्वेरी तपशील",
         docsC3: "IPD बिलिंग तपशील, डिस्चार्ज समरी व तपासणी अहवाल",
         docsC4: "सेटलमेंट पत्रे, TDS तपशील व कमी मिळालेल्या क्लेमचा हिशेब",
-        docsMsmeHead: "MSME व व्यावसायिक थकबाकीसाठी",
+        docsMsmeHead: "MSME Cases व व्यावसायिक थकबाकीसाठी",
         docsM1: "उद्यम नोंदणी प्रमाणपत्र व GST / व्यवसायाचा तपशील",
         docsM2: "टॅक्स इनव्हॉइस, डिलिव्हरी पुरावा व परचेस ऑर्डर / करार",
         docsM3: "थकित मुद्दल व जमा रकमेचा तपशील दाखवणारे लेजर",
         docsM4: "खरेदीदार/संबंधित पक्षाला पाठवलेले ईमेल, WhatsApp किंवा तगादे",
         govTag: "नियम व स्पष्टता",
-        govTitle: "महत्त्वाच्या अटी व सामान्य प्रश्न",
-        govDesc: "फॅसिलिटेटर भूमिका, कागदपत्रांची जबाबदारी आणि रिकव्हरी व कॅशलेस प्रक्रियेबाबत स्पष्ट माहिती.",
+        govTitle: "अटी, जबाबदारी व सामान्य प्रश्न (ड्रॉपडाऊन)",
+        govDesc: "फॅसिलिटेटर भूमिका, कागदपत्रांची जबाबदारी किंवा सामान्य प्रश्न पाहण्यासाठी खालील ड्रॉपडाऊन उघडा.",
+        sumGov: "केवळ फॅसिलिटेटर भूमिका, IRDAI / MSMED व्याप्ती व कागदपत्र जबाबदारी",
+        sumFaq: "सामान्य प्रश्न (FAQ)",
         govLeftTitle: "केवळ फॅसिलिटेटर भूमिका व मर्यादा",
         govLeftIntro: "RB Consultancy केवळ क्लेम/रिकव्हरी फॅसिलिटेटर आणि तांत्रिक सल्लागार म्हणून काम करते. आम्ही विमा पॉलिसी विकणे, TPA कार्ड देणे किंवा कोर्टातील वकील म्हणून काम करणे करत नाही.",
         govLeft1: "IRDAI (Protection of Policyholders' Interests) Regulations 2024 व लागू रिकव्हरी नियमांनुसार कार्यवाही.",
@@ -2080,10 +2240,10 @@
         lblName: "तुमचे नाव / हॉस्पिटल किंवा फर्मचे नाव",
         lblPhone: "मोबाईल / WhatsApp नंबर",
         lblCategory: "चौकशीचा प्रकार",
-        optRejected: "नाकारलेला / कमी रकमेत सेटल झालेला हेल्थ क्लेम",
-        optReimb: "नवीन रिइम्बर्समेंट / TPA क्वेरी",
-        optMsme: "MSME / व्यावसायिक थकबाकी रिकव्हरी",
-        optCashless: "हॉस्पिटल TPA व कॅशलेस डेस्क",
+        optFresh: "Fresh Claim Submissions",
+        optRejected: "Rejected, Short-Settled & Recovery Claims",
+        optCashless: "Cashless TPA & Desk (End-to-End Hospital)",
+        optMsme: "MSME Cases",
         lblRef: "पॉलिसी / क्लेम / CCN / इनव्हॉइस क्रमांक",
         lblParty: "विमा कंपनी / TPA / खरेदीदार / हॉस्पिटल",
         lblAmount: "क्लेम / थकबाकी / बिल रक्कम (₹)",
@@ -2102,7 +2262,8 @@
         conBtnWa: "WhatsApp +91 93255 64770",
         conBtnMail: "ईमेल rbconsultancyjalgaon@gmail.com",
         metaFirm: "कन्सल्टन्सी व उद्यम क्रमांक",
-        metaAddr: "कार्यालयाचा पत्ता",
+        metaAddr: "नोंदणीकृत कार्यालयाचा पत्ता",
+        metaAddrVal: "नोंदणीकृत कार्यालयाचा पत्ता: 201, Taimur Heights, Dr. Iqbal Colony, Mehrun, Jalgaon 425003.",
         metaPhone: "फोन / WhatsApp",
         metaEmail: "अधिकृत ईमेल",
         footBrand: "RB Consultancy • Clear Claim | Secure Cash Flow",
@@ -2113,16 +2274,16 @@
     function getCategoryLabel(val, lang) {
       const map = {
         en: {
-          rejected_claim: "Rejected / Short-Settled Health Claim",
-          reimbursement_query: "Fresh Reimbursement / TPA Query",
-          msme_recovery: "MSME / Commercial Overdue Recovery",
-          cashless_desk: "Hospital TPA & Cashless Desk"
+          fresh_claim: "Fresh Claim Submissions",
+          rejected_claim: "Rejected, Short-Settled & Recovery Claims",
+          cashless_desk: "Cashless TPA & Desk (End-to-End Hospital)",
+          msme_recovery: "MSME Cases"
         },
         mr: {
-          rejected_claim: "नाकारलेला / कमी रकमेत सेटल झालेला हेल्थ क्लेम",
-          reimbursement_query: "नवीन रिइम्बर्समेंट / TPA क्वेरी",
-          msme_recovery: "MSME / व्यावसायिक थकबाकी रिकव्हरी",
-          cashless_desk: "हॉस्पिटल TPA व कॅशलेस डेस्क"
+          fresh_claim: "Fresh Claim Submissions",
+          rejected_claim: "Rejected, Short-Settled & Recovery Claims",
+          cashless_desk: "Cashless TPA & Desk (End-to-End Hospital)",
+          msme_recovery: "MSME Cases"
         }
       };
       return (map[lang] && map[lang][val]) || val;
@@ -2183,6 +2344,18 @@
         "https://wa.me/919325564770?text=" + encodeURIComponent(text);
       document.getElementById("mailSendLink").href =
         "mailto:rbconsultancyjalgaon@gmail.com?subject=" + subject + "&body=" + body;
+    }
+
+    function jumpToService(categoryKey, targetId) {
+      const selectEl = document.getElementById("caseCategory");
+      if (selectEl) {
+        selectEl.value = categoryKey;
+        updatePreview();
+      }
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
     }
 
     function selectCategoryAndScroll(categoryKey) {
