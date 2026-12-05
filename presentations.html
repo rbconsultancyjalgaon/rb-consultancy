@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RB Consultancy — Presentation Hub</title>
+  <title>RB Consultancy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -17,6 +17,7 @@
       --sky: #38bdf8;
       --white: #ffffff;
       --mist: #f4f7fb;
+      --soft: #eaf2fb;
       --ink: #0f172a;
       --muted: #475569;
       --border: rgba(15, 34, 66, 0.11);
@@ -43,14 +44,14 @@
       justify-content: center;
     }
 
-    h1, h2, h3, .brand-name {
+    h1, h2, h3, .brand-heading {
       font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
       letter-spacing: -0.02em;
     }
 
     .hub-shell {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1040px;
       background: var(--mist);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
@@ -61,7 +62,7 @@
     .hub-header {
       background: var(--navy-950);
       color: var(--white);
-      padding: 20px 32px;
+      padding: 20px 30px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,23 +72,23 @@
 
     .brand-left { display: flex; align-items: center; gap: 14px; }
 
-    .rbc-badge {
-      width: 46px;
-      height: 46px;
+    .rbc-logo {
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: linear-gradient(135deg, #0b2242, #123566);
-      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      border: 1.5px solid rgba(56, 189, 248, 0.75);
       color: var(--white);
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .brand-name { font-size: 1.1rem; font-weight: 800; }
-    .brand-sub { font-size: 0.8rem; color: #93c5fd; }
+    .brand-heading { font-size: 1.2rem; font-weight: 800; line-height: 1.15; }
+    .brand-tag { font-size: 0.78rem; color: #93c5fd; margin-top: 2px; }
 
     .lang-switch {
       display: inline-flex;
@@ -115,43 +116,48 @@
       color: var(--white);
     }
 
-    .hub-body { padding: 36px 32px; }
+    .hub-body { padding: 34px 30px; }
 
-    .kicker {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--emerald-dark);
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 12px;
+    .intro-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
     }
 
-    .hub-body h1 {
-      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    .intro-card h1 {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
       color: var(--navy-950);
-      line-height: 1.15;
       margin-bottom: 10px;
     }
 
-    .hub-lead {
-      font-size: 0.98rem;
+    .intro-card p {
+      font-size: 1rem;
       color: var(--muted);
-      margin-bottom: 28px;
-      max-width: 760px;
+      line-height: 1.65;
     }
 
-    .deck-grid {
+    .role-pill {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .types-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 28px;
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
-    .deck-card {
+    .type-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -160,35 +166,22 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .deck-tag {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 10px;
+    .type-card h2 {
+      font-size: 1.15rem;
+      color: var(--navy-950);
+      margin-bottom: 8px;
     }
 
-    .deck-card h2 { font-size: 1.18rem; color: var(--navy-950); margin-bottom: 8px; }
-    .deck-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
-
-    .file-hint {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 0.76rem;
-      color: #64748b;
-      background: #f1f5f9;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-family: monospace;
+    .type-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
     }
 
-    .open-btn {
+    .go-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -197,33 +190,32 @@
       color: var(--white);
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       padding: 12px 18px;
       border-radius: var(--radius-pill);
-      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .open-btn:hover { opacity: 0.94; transform: translateY(-1px); }
-
-    .hub-footer {
+    .facilitation-note {
       background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
       color: var(--white);
       border-radius: var(--radius-md);
-      padding: 22px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
+      padding: 20px 24px;
+      font-size: 0.9rem;
+      line-height: 1.6;
     }
 
-    .hub-footer p { color: #cbd5e1; line-height: 1.5; }
-    .hub-footer strong { color: #7dd3fc; }
+    .facilitation-note strong {
+      color: #7dd3fc;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
 
-    @media (max-width: 880px) {
-      .deck-grid { grid-template-columns: 1fr; }
-      .hub-body { padding: 24px 18px; }
+    @media (max-width: 860px) {
+      .types-grid { grid-template-columns: 1fr; }
+      .hub-body { padding: 22px 16px; }
       body { padding: 12px; }
     }
   </style>
@@ -232,10 +224,10 @@
   <div class="hub-shell">
     <div class="hub-header">
       <div class="brand-left">
-        <div class="rbc-badge">RBC</div>
+        <div class="rbc-logo">RBC</div>
         <div>
-          <div class="brand-name">RB Consultancy</div>
-          <div class="brand-sub" data-i18n="headerSub">Meeting Presentation Hub • Facilitator Only</div>
+          <div class="brand-heading">RB Consultancy</div>
+          <div class="brand-tag" data-i18n="headerTag">Facilitator Only • +91 93255 64770</div>
         </div>
       </div>
       <div class="lang-switch" role="group" aria-label="Language selector">
@@ -246,136 +238,110 @@
     </div>
 
     <div class="hub-body">
-      <span class="kicker" data-i18n="kicker">Quick Meeting Launcher</span>
-      <h1 data-i18n="title">Select Presentation by Audience</h1>
-      <p class="hub-lead" data-i18n="lead">
-        Open the presentation that matches who you are meeting—each deck includes EN / हिंदी / मराठी switching, ideal timelines, and clear commercial terms.
-      </p>
+      <section class="intro-card">
+        <h1>RB Consultancy</h1>
+        <p data-i18n="introTalk">
+          Welcome! At RB Consultancy, our Principal Consultant &amp; Founder and our team are experts in these cases, bringing 15+ years of practical experience. We start with a free preliminary check and guide the case forward clearly—pick the section you want to talk about today.
+        </p>
+        <span class="role-pill" data-i18n="roleBadge">Facilitator Only • Free Preliminary Check</span>
+      </section>
 
-      <div class="deck-grid">
-        <article class="deck-card">
+      <section class="types-grid">
+        <article class="type-card">
           <div>
-            <span class="deck-tag" data-i18n="d1Tag">Deck 1 • Agents, Advisors &amp; Clients</span>
-            <h2 data-i18n="d1Title">Health Claim Recovery</h2>
-            <p data-i18n="d1Desc">
-              Rejected &amp; short-settled claims, escalation path, ideal timelines, ₹3,000 non-refundable advance + 12% success fee, and ₹1,000 + 2% agent commission details.
+            <h2 data-i18n="t1Head">1. Health Insurance Claim</h2>
+            <p data-i18n="t1Talk">
+              Rejected, short-settled, or stuck health claims—how we help recover them, how the process works, and our fee &amp; agent referral terms.
             </p>
-            <span class="file-hint">deck1-health-claim.html</span>
           </div>
-          <a class="open-btn" href="./deck1-health-claim.html" data-i18n="openBtn">Open Presentation →</a>
+          <a class="go-btn" href="./deck1-health-claim.html" data-i18n="openLabel">Open →</a>
         </article>
 
-        <article class="deck-card">
+        <article class="type-card">
           <div>
-            <span class="deck-tag" data-i18n="d2Tag">Deck 2 • Hospitals &amp; Billing</span>
-            <h2 data-i18n="d2Title">Cashless TPA &amp; Desk Management</h2>
-            <p data-i18n="d2Desc">
-              Pre-auth to discharge (₹2,000), single part (₹1,000), cashless deadlock recovery (as per case analysis), onsite/digital work, and staff security authorisation letter.
+            <h2 data-i18n="t2Head">2. Cashless Desk</h2>
+            <p data-i18n="t2Talk">
+              Pre-auth, enhancement, query reply, discharge, and deadlock recovery—onsite or digital, with a staff security authorisation letter when needed.
             </p>
-            <span class="file-hint">deck2-cashless-tpa.html</span>
           </div>
-          <a class="open-btn" href="./deck2-cashless-tpa.html" data-i18n="openBtn">Open Presentation →</a>
+          <a class="go-btn" href="./deck2-cashless-tpa.html" data-i18n="openLabel">Open →</a>
         </article>
 
-        <article class="deck-card">
+        <article class="type-card">
           <div>
-            <span class="deck-tag" data-i18n="d3Tag">Deck 3 • MSMEs &amp; Suppliers</span>
-            <h2 data-i18n="d3Title">Commercial &amp; MSME Payment Recovery</h2>
-            <p data-i18n="d3Desc">
-              Overdue receivables, MSMED Act, 2006 alignment, ideal timelines, ₹5,000 fee up to 3L (subject to case analysis), non-refundable advance, and 12% on received funds.
+            <h2 data-i18n="t3Head">3. MSME Recovery</h2>
+            <p data-i18n="t3Talk">
+              Stuck commercial and MSME payments—how we organize follow-ups and recovery, plus our fee, advance, and received-funds share.
             </p>
-            <span class="file-hint">deck3-msme-recovery.html</span>
           </div>
-          <a class="open-btn" href="./deck3-msme-recovery.html" data-i18n="openBtn">Open Presentation →</a>
+          <a class="go-btn" href="./deck3-msme-recovery.html" data-i18n="openLabel">Open →</a>
         </article>
-      </div>
+      </section>
 
-      <div class="hub-footer">
-        <div>
-          <strong data-i18n="contactHead">RB Consultancy Contact</strong>
-          <p data-i18n="contactBody">Founder: Altaf Rangrej • Phone / WhatsApp: +91 93255 64770 • Email: rbconsultancyjalgaon@gmail.com</p>
-        </div>
-        <div>
-          <strong data-i18n="scopeHead">Scope Note</strong>
-          <p data-i18n="scopeBody">Facilitator Only. Document, legal, and financial liabilities rest solely on the client and issuing authorities.</p>
-        </div>
-      </div>
+      <section class="facilitation-note">
+        <strong data-i18n="noteHead">Facilitation Note</strong>
+        <span data-i18n="noteBody">
+          We act strictly as a Facilitator Only (not an insurer, TPA, court advocate, or policy agent). Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities—rest solely on the client and document-issuing authorities.
+        </span>
+      </section>
     </div>
   </div>
 
   <script>
-    const HUB_TEXT = {
+    const TEXT = {
       en: {
-        headerSub: "Meeting Presentation Hub • Facilitator Only",
-        kicker: "Quick Meeting Launcher",
-        title: "Select Presentation by Audience",
-        lead: "Open the presentation that matches who you are meeting—each deck includes EN / हिंदी / मराठी switching, ideal timelines, and clear commercial terms.",
-        d1Tag: "Deck 1 • Agents, Advisors & Clients",
-        d1Title: "Health Claim Recovery",
-        d1Desc: "Rejected & short-settled claims, escalation path, ideal timelines, ₹3,000 non-refundable advance + 12% success fee, and ₹1,000 + 2% agent commission details.",
-        d2Tag: "Deck 2 • Hospitals & Billing",
-        d2Title: "Cashless TPA & Desk Management",
-        d2Desc: "Pre-auth to discharge (₹2,000), single part (₹1,000), cashless deadlock recovery (as per case analysis), onsite/digital work, and staff security authorisation letter.",
-        d3Tag: "Deck 3 • MSMEs & Suppliers",
-        d3Title: "Commercial & MSME Payment Recovery",
-        d3Desc: "Overdue receivables, MSMED Act, 2006 alignment, ideal timelines, ₹5,000 fee up to 3L (subject to case analysis), non-refundable advance, and 12% on received funds.",
-        openBtn: "Open Presentation →",
-        contactHead: "RB Consultancy Contact",
-        contactBody: "Founder: Altaf Rangrej • Phone / WhatsApp: +91 93255 64770 • Email: rbconsultancyjalgaon@gmail.com",
-        scopeHead: "Scope Note",
-        scopeBody: "Facilitator Only. Document, legal, and financial liabilities rest solely on the client and issuing authorities."
+        headerTag: "Facilitator Only • +91 93255 64770",
+        introTalk: "Welcome! At RB Consultancy, our Principal Consultant & Founder and our team are experts in these cases, bringing 15+ years of practical experience. We start with a free preliminary check and guide the case forward clearly—pick the section you want to talk about today.",
+        roleBadge: "Facilitator Only • Free Preliminary Check",
+        t1Head: "1. Health Insurance Claim",
+        t1Talk: "Rejected, short-settled, or stuck health claims—how we help recover them, how the process works, and our fee & agent referral terms.",
+        t2Head: "2. Cashless Desk",
+        t2Talk: "Pre-auth, enhancement, query reply, discharge, and deadlock recovery—onsite or digital, with a staff security authorisation letter when needed.",
+        t3Head: "3. MSME Recovery",
+        t3Talk: "Stuck commercial and MSME payments—how we organize follow-ups and recovery, plus our fee, advance, and received-funds share.",
+        openLabel: "Open →",
+        noteHead: "Facilitation Note",
+        noteBody: "We act strictly as a Facilitator Only (not an insurer, TPA, court advocate, or policy agent). Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities—rest solely on the client and document-issuing authorities."
       },
       hi: {
-        headerSub: "मीटिंग प्रेजेंटेशन हब • केवल फैसिलिटेटर",
-        kicker: "तुरंत प्रेजेंटेशन खोलें",
-        title: "मिलने वाले व्यक्ति के अनुसार प्रेजेंटेशन चुनें",
-        lead: "सामने वाले व्यक्ति के हिसाब से सही डेक खोलें—हर प्रेजेंटेशन में भाषा बदलने की सुविधा, समय और साफ शुल्क विवरण मौजूद है।",
-        d1Tag: "डेक 1 • एजेंट्स, एडवाइजर्स व क्लाइंट्स",
-        d1Title: "हेल्थ क्लेम रिकवरी",
-        d1Desc: "रिजेक्ट व कम सेटल क्लेम, आगे की प्रक्रिया, आदर्श समय, ₹3,000 नॉन-रिफंडेबल एडवांस + 12% सक्सेस फी और ₹1,000 + 2% एजेंट कमीशन विवरण।",
-        d2Tag: "डेक 2 • हॉस्पिटल्स व बिलिंग",
-        d2Title: "कैशलेस TPA व डेस्क प्रबंधन",
-        d2Desc: "प्री-ऑथ से डिस्चार्ज (₹2,000), 1 पार्ट (₹1,000), डेडलॉक रिकवरी (केस एनालिसिस अनुसार), ऑनसाइट/डिजिटल काम और सुरक्षा ऑथराइजेशन पत्र।",
-        d3Tag: "डेक 3 • MSME व सप्लायर्स",
-        d3Title: "कमर्शियल व MSME पेमेंट रिकवरी",
-        d3Desc: "अटका बकाया, MSMED Act, 2006, आदर्श समय, ₹3,00,000 (3L) तक ₹5,000 फीस (केस एनालिसिस अनुसार), नॉन-रिफंडेबल एडवांस व प्राप्त राशि पर 12%।",
-        openBtn: "प्रेजेंटेशन खोलें →",
-        contactHead: "RB Consultancy संपर्क",
-        contactBody: "संस्थापक: अल्ताफ रंगरेज • फोन / WhatsApp: +91 93255 64770 • ईमेल: rbconsultancyjalgaon@gmail.com",
-        scopeHead: "दायरा सूचना",
-        scopeBody: "केवल फैसिलिटेटर। कागजात, कानूनी व वित्तीय दायित्व केवल क्लाइंट और जारी करने वाली संस्था के होंगे।"
+        headerTag: "केवल फैसिलिटेटर • +91 93255 64770",
+        introTalk: "नमस्ते और स्वागत है! RB Consultancy में हमारे प्रिंसिपल कंसल्टेंट व फाउंडर और पूरी टीम इन मामलों में विशेषज्ञ हैं, जिन्हें 15+ वर्षों का अनुभव है। हम पहले फ्री प्राथमिक जांच करते हैं और साफ तरीके से आगे बढ़ते हैं—आज जिस विषय पर बात करनी है, वह चुन लीजिए।",
+        roleBadge: "केवल फैसिलिटेटर • फ्री प्राथमिक जांच",
+        t1Head: "1. हेल्थ इंश्योरेंस क्लेम",
+        t1Talk: "रिजेक्ट, कम सेटल या अटके हेल्थ क्लेम—हम कैसे मदद करते हैं, प्रोसेस कैसी होती है, और फीस व एजेंट रेफरल का क्या हिसाब है।",
+        t2Head: "2. कैशलेस डेस्क",
+        t2Talk: "प्री-ऑथ, एन्हान्समेंट, क्वेरी रिप्लाई, डिस्चार्ज और डेडलॉक रिकवरी—ऑनसाइट या डिजिटल, और जरूरत पर सुरक्षा के लिए ऑथराइजेशन पत्र।",
+        t3Head: "3. MSME रिकवरी",
+        t3Talk: "अटका हुआ व्यापारिक व MSME पैसा—हम किस तरह आगे बढ़ाते हैं, और फीस, एडवांस व प्राप्त राशि का क्या हिसाब है।",
+        openLabel: "खोलें →",
+        noteHead: "फैसिलिटेशन नोट",
+        noteBody: "हम केवल फैसिलिटेटर के रूप में काम करते हैं (बीमा कंपनी, TPA, कोर्ट वकील या एजेंट नहीं)। कागजात की मूल तैयारी, सत्यता व शुद्धता तथा सभी कानूनी या वित्तीय दायित्व केवल क्लाइंट और कागजात जारी करने वाली संस्था पर रहेंगे।"
       },
       mr: {
-        headerSub: "मीटिंग प्रेझेंटेशन हब • केवळ फॅसिलिटेटर",
-        kicker: "त्वरित प्रेझेंटेशन निवडा",
-        title: "भेटणाऱ्या व्यक्तीनुसार प्रेझेंटेशन निवडा",
-        lead: "समोरच्या व्यक्तीनुसार योग्य डेक उघडा—प्रत्येक प्रेझेंटेशनमध्ये भाषा बदलण्याची सोय, वेळापत्रक आणि स्पष्ट फी तपशील दिला आहे.",
-        d1Tag: "डेक १ • एजंट्स, ॲडव्हायझर्स व क्लायंट्स",
-        d1Title: "हेल्थ क्लेम रिकव्हरी",
-        d1Desc: "नाकारलेले व कमी सेटल क्लेम, पुढील प्रक्रिया, आदर्श वेळ, ₹3,000 नॉन-रिफंडेबल ॲडव्हान्स + १२% सक्सेस फी आणि ₹1,000 + २% एजंट कमिशन तपशील.",
-        d2Tag: "डेक २ • हॉस्पिटल्स व बिलिंग",
-        d2Title: "कॅशलेस TPA व डेस्क व्यवस्थापन",
-        d2Desc: "प्री-ऑथ ते डिस्चार्ज (₹2,000), १ पार्ट (₹1,000), डेडलॉक रिकव्हरी (केस ॲनालिसिसनुसार), ऑनसाईट/डिजिटल काम आणि सुरक्षिततेसाठी ऑथराइजेशन पत्र.",
-        d3Tag: "डेक ३ • MSME व सप्लायर्स",
-        d3Title: "कमर्शियल व MSME पेमेंट रिकव्हरी",
-        d3Desc: "थकबाकी, MSMED Act, 2006, आदर्श वेळ, ₹3,00,000 (3L) पर्यंत ₹5,000 फी (केस ॲनालिसिसनुसार), नॉन-रिफंडेबल ॲडव्हान्स व प्राप्त रकमेवर १२%.",
-        openBtn: "प्रेझेंटेशन उघडा →",
-        contactHead: "RB Consultancy संपर्क",
-        contactBody: "संस्थापक: अल्ताफ रंगरेज • फोन / WhatsApp: +91 93255 64770 • ईमेल: rbconsultancyjalgaon@gmail.com",
-        scopeHead: "व्याप्ती सूचना",
-        scopeBody: "केवळ फॅसिलिटेटर. कागदपत्री, कायदेशीर व आर्थिक जबाबदाऱ्या केवळ क्लायंट आणि जारी करणाऱ्या संस्थेच्या राहतील."
+        headerTag: "केवळ फॅसिलिटेटर • +91 93255 64770",
+        introTalk: "नमस्कार आणि स्वागत आहे! RB Consultancy मध्ये आमचे प्रिन्सिपल कन्सल्टंट व फाउंडर आणि टीम या प्रकरणांत तज्ञ आहेत, ज्यांना १५+ वर्षांचा अनुभव आहे. आम्ही आधी फ्री प्राथमिक तपासणी करतो आणि स्पष्टपणे पुढे जातो—आज ज्या विषयावर बोलायचे आहे तो विभाग निवडा.",
+        roleBadge: "केवळ फॅसिलिटेटर • फ्री प्राथमिक तपासणी",
+        t1Head: "१. हेल्थ इन्शुरन्स क्लेम",
+        t1Talk: "नाकारलेले, कमी सेटल किंवा अडकलेले हेल्थ क्लेम—आम्ही कशी मदत करतो, प्रोसेस कशी असते, आणि फी व एजंट रेफरलचा हिशेब काय आहे.",
+        t2Head: "२. कॅशलेस डेस्क",
+        t2Talk: "प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज आणि डेडलॉक रिकव्हरी—ऑनसाईट किंवा डिजिटल, आणि गरज असल्यास सुरक्षिततेसाठी ऑथराइजेशन पत्र.",
+        t3Head: "३. MSME रिकव्हरी",
+        t3Talk: "अडलेले व्यावसायिक व MSME पैसे—आम्ही कसे पुढे नेतो, आणि फी, ॲडव्हान्स व प्राप्त रकमेचा हिशेब काय आहे.",
+        openLabel: "उघडा →",
+        noteHead: "फॅसिलिटेशन सूचना",
+        noteBody: "आम्ही केवळ फॅसिलिटेटर म्हणून काम करतो (विमा कंपनी, TPA, कोर्ट वकील किंवा एजंट नाही). कागदपत्रांची मूळ निर्मिती, सत्यता व अचूकता तसेच सर्व कायदेशीर किंवा आर्थिक जबाबदाऱ्या केवळ क्लायंट आणि कागदपत्रे जारी करणाऱ्या संस्थेवर राहतील."
       }
     };
 
     function setLang(lang) {
-      const dict = HUB_TEXT[lang] || HUB_TEXT.en;
+      const dict = TEXT[lang] || TEXT.en;
       document.documentElement.lang = lang;
       document.getElementById("btnEn").classList.toggle("active", lang === "en");
       document.getElementById("btnHi").classList.toggle("active", lang === "hi");
       document.getElementById("btnMr").classList.toggle("active", lang === "mr");
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) el.innerHTML = dict[key];
+        if (dict[key] !== undefined) el.textContent = dict[key];
       });
     }
   </script>
