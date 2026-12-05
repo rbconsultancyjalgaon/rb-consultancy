@@ -178,34 +178,27 @@
       color: #ffffff;
     }
 
-    /* Circular Logo Frame */
+    /* Circular RBC Badge */
     .brand-logo-wrap {
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background: #ffffff;
-      padding: 3px;
+      background: linear-gradient(135deg, #0b2242 0%, #123566 100%);
+      border: 2px solid rgba(56, 189, 248, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(56, 189, 248, 0.35);
-      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
       flex-shrink: 0;
     }
 
-    .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-logo-fallback {
-      display: none;
+    .brand-logo-text {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
       font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--navy-900);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1;
     }
 
     .brand-meta {
@@ -261,6 +254,53 @@
       padding: 8px 12px;
       font-size: 1.1rem;
       cursor: pointer;
+    }
+
+    /* ================= RECRUITMENT TICKER BAR ================= */
+    .csr-ticker-bar {
+      background: linear-gradient(90deg, #0b2242 0%, #123566 50%, #0b2242 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      color: #f8fafc;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 9px 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .csr-ticker-link {
+      display: inline-block;
+      color: #f8fafc;
+      text-decoration: none;
+      padding-left: 100%;
+      animation: rbcTickerScroll 24s linear infinite;
+    }
+
+    .csr-ticker-bar:hover .csr-ticker-link {
+      animation-play-state: paused;
+    }
+
+    .csr-ticker-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: var(--radius-pill);
+      padding: 1px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-right: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    @keyframes rbcTickerScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
     }
 
     /* ================= HERO ================= */
@@ -509,6 +549,20 @@
     .about-card p, .vision-stack-card p {
       font-size: 0.93rem;
       color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .credentials-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-900);
       margin-bottom: 14px;
     }
 
@@ -1019,13 +1073,21 @@
       font-weight: 700;
     }
 
-    .footer-brand img {
+    .footer-logo-badge {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      object-fit: cover;
-      background: #fff;
-      padding: 2px;
+      background: linear-gradient(135deg, #0b2242 0%, #123566 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      flex-shrink: 0;
     }
 
     /* ================= RESPONSIVE ================= */
@@ -1084,18 +1146,12 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand-link">
-        <div class="brand-logo-wrap">
-          <img
-            src="LOGO.png"
-            alt="RB Consultancy Logo"
-            onload="this.style.display='block';"
-            onerror="this.style.display='none'; document.getElementById('headerLogoFallback').style.display='inline-block';"
-          />
-          <span id="headerLogoFallback" class="brand-logo-fallback">RBC</span>
+        <div class="brand-logo-wrap" aria-label="RB Consultancy Circular Emblem">
+          <span class="brand-logo-text">RBC</span>
         </div>
         <div class="brand-meta">
           <span class="brand-name">RB Consultancy</span>
-          <span class="brand-sub" data-i18n="brandSub">Clear Claim | Secure Cash Flow • UDYAM-MH-14-0183662</span>
+          <span class="brand-sub" data-i18n="brandSub">Clear Claim | Secure Cash Flow • Onsite &amp; Digital (Pan-India)</span>
         </div>
       </a>
 
@@ -1120,6 +1176,13 @@
 
       <button type="button" class="mobile-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
     </div>
+
+    <!-- ================= MOVING RECRUITMENT BAR ================= -->
+    <div class="csr-ticker-bar" role="region" aria-label="Consultancy Representative Opportunity">
+      <a href="#contact" class="csr-ticker-link" data-i18n="tickerText">
+        <span class="csr-ticker-badge">Career</span> Hiring: Consultancy Representatives | Full / Part-Time | Case-Based (No Fixed Salary) | Across All Maharashtra
+      </a>
+    </div>
   </header>
 
   <!-- ================= HERO ================= -->
@@ -1134,7 +1197,7 @@
             Recover <span class="gradient-text">Rejected Health Claims</span>, Overdue Dues &amp; Streamline <span class="gradient-text">Cashless Desk</span>
           </h1>
           <p class="lead" data-i18n="heroLead">
-            RB Consultancy provides dedicated claim and payment recovery facilitation alongside end-to-end hospital TPA and cashless desk management—aligned with IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.
+            RB Consultancy provides dedicated claim and payment recovery facilitation alongside end-to-end hospital TPA and cashless desk management—delivered both <strong>Onsite</strong> and <strong>Digitally / Remotely for Pan-India clients</strong>, aligned with IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.
           </p>
 
           <div class="hero-actions">
@@ -1143,8 +1206,8 @@
           </div>
 
           <div class="hero-trust-strip">
-            <div><strong data-i18n="trustLeadLabel">Principal Consultant:</strong> Altaf Rangrej</div>
-            <div><strong data-i18n="trustUdyamLabel">MSME Udyam:</strong> UDYAM-MH-14-0183662</div>
+            <div><strong data-i18n="trustModeLabel">Service Mode:</strong> <span data-i18n="trustModeVal">Onsite &amp; Digital / Remote (Pan-India)</span></div>
+            <div><strong data-i18n="trustFocusLabel">Coverage:</strong> <span data-i18n="trustFocusVal">Rejected, Short-Settled &amp; Delayed Claims</span></div>
             <div><strong data-i18n="trustRoleLabel">Capacity:</strong> <span data-i18n="trustRoleVal">Facilitator Only</span></div>
           </div>
         </div>
@@ -1165,7 +1228,7 @@
             </li>
             <li>
               <span class="check-dot">✓</span>
-              <span data-i18n="cardPoint3"><strong>End-to-End Hospital Cashless Desk:</strong> Pre-authorization, enhancement, query rebuttal, discharge approval, and settlement follow-up.</span>
+              <span data-i18n="cardPoint3"><strong>Onsite &amp; Pan-India Digital Desk:</strong> Pre-authorization, enhancement, query rebuttal, discharge approval, and settlement follow-up.</span>
             </li>
             <li>
               <span class="check-dot">✓</span>
@@ -1181,11 +1244,11 @@
       <div class="audience-strip">
         <div class="audience-item">
           <h3 data-i18n="aud1Title">Policyholders &amp; Families</h3>
-          <p data-i18n="aud1Desc">Support for rejected mediclaim/corporate health claims, heavy bill deductions, reimbursement queries, and GRO/Ombudsman escalations.</p>
+          <p data-i18n="aud1Desc">Support for rejected mediclaim/corporate health claims, heavy bill deductions, settlement delays, and GRO/Ombudsman escalations across India.</p>
         </div>
         <div class="audience-item">
           <h3 data-i18n="aud2Title">Hospitals &amp; Cashless Desks</h3>
-          <p data-i18n="aud2Desc">End-to-end coordination across pre-authorization, enhancements, TPA deficiency replies, final discharge clearance, and settlement follow-up.</p>
+          <p data-i18n="aud2Desc">Onsite and remote coordination across pre-authorization, enhancements, TPA deficiency replies, final discharge clearance, and settlement follow-up.</p>
         </div>
         <div class="audience-item">
           <h3 data-i18n="aud3Title">MSMEs &amp; Business Owners</h3>
@@ -1202,18 +1265,21 @@
         <span class="section-tag" data-i18n="aboutTag">About Us &amp; Vision</span>
         <h2 data-i18n="aboutTitle">Practical Claim Expertise &amp; Transparent Facilitation</h2>
         <p data-i18n="aboutDesc">
-          Led by Principal Consultant Altaf Rangrej, RB Consultancy supports policyholders, hospitals, and MSMEs with structured documentation, audit clarity, and timely escalation.
+          Led by Principal Consultant Altaf Rangrej, RB Consultancy supports policyholders, hospitals, and MSMEs with structured documentation, audit clarity, and timely escalation—both onsite and digitally across India.
         </p>
       </div>
 
       <div class="about-grid">
         <article class="about-card">
           <h3 data-i18n="aboutHeading">About RB Consultancy</h3>
+          <div class="credentials-pill" data-i18n="aboutCredBadge">
+            Consultancy Credentials • MSME Udyam: UDYAM-MH-14-0183662
+          </div>
           <p data-i18n="aboutP1">
-            RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm. Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.
+            RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm (Udyam Registration: <strong>UDYAM-MH-14-0183662</strong>). Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience led by Founder &amp; Principal Consultant <strong>Altaf Rangrej</strong>, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.
           </p>
           <p data-i18n="aboutP2">
-            We operate strictly as a <strong>Facilitator Only</strong>—never as an insurer, TPA, insurance agent/broker, or court advocate—ensuring every representation stays grounded in clinical facts, policy terms, and regulatory rules.
+            We operate strictly as a <strong>Facilitator Only</strong>—never as an insurer, TPA, insurance agent/broker, or court advocate—serving clients both <strong>onsite</strong> and <strong>digitally / remotely across Pan-India</strong> while ensuring every representation stays grounded in clinical facts, policy terms, and regulatory rules.
           </p>
           <div class="pill-metrics">
             <div class="metric-box">
@@ -1225,8 +1291,8 @@
               <span data-i18n="stat2">Policyholder Rule Alignment</span>
             </div>
             <div class="metric-box">
-              <strong>MSMED 2006</strong>
-              <span data-i18n="stat3">Commercial Due Recovery</span>
+              <strong>Pan-India</strong>
+              <span data-i18n="stat3">Onsite &amp; Digital Reach</span>
             </div>
           </div>
         </article>
@@ -1257,7 +1323,7 @@
         <span class="section-tag" data-i18n="srvTag">Core Recovery &amp; RCM Practice</span>
         <h2 data-i18n="srvTitle">Recovery &amp; Hospital Cashless Solutions</h2>
         <p data-i18n="srvDesc">
-          Focused services designed to recover stuck claim or commercial money and keep hospital cashless approvals moving smoothly.
+          Focused services delivered onsite and digitally for Pan-India clients to recover stuck claim or commercial money and keep hospital cashless approvals moving smoothly.
         </p>
       </div>
 
@@ -1315,7 +1381,7 @@
             <div class="icon-badge">04</div>
             <h3 data-i18n="srv4Title">Hospital TPA &amp; Cashless Desk Summary</h3>
             <p data-i18n="srv4Desc">
-              Dedicated facilitation support for hospital cashless desks from admission pre-authorization and interim enhancements to discharge clearance and settlement follow-up.
+              Dedicated onsite and remote facilitation support for hospital cashless desks from admission pre-authorization and interim enhancements to discharge clearance and settlement follow-up.
             </p>
             <ul class="service-points">
               <li data-i18n="srv4P1">Pre-auth &amp; enhancement coordination with clinical records</li>
@@ -1336,7 +1402,7 @@
         <span class="section-tag" style="background: rgba(56,189,248,0.16); color: #7dd3fc;" data-i18n="clTag">Hospital Cashless Desk</span>
         <h2 data-i18n="clTitle">End-to-End Cashless Management of Hospital TPA &amp; Cashless Desk</h2>
         <p data-i18n="clDesc">
-          Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly.
+          Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly—onsite or digitally across India.
         </p>
       </div>
 
@@ -1514,13 +1580,13 @@
         <div class="faq-item">
           <h4 data-i18n="faq2Q">2. How does end-to-end hospital TPA and cashless desk support work?</h4>
           <p data-i18n="faq2A">
-            We support hospital cashless workflows across pre-authorization, enhancement, TPA deficiency query replies, final discharge clearance, and settlement/deduction follow-up so your team saves time and reduces rejections.
+            We support hospital cashless workflows onsite and remotely across pre-authorization, enhancement, TPA deficiency query replies, final discharge clearance, and settlement/deduction follow-up so your team saves time and reduces rejections.
           </p>
         </div>
         <div class="faq-item">
           <h4 data-i18n="faq3Q">3. What types of commercial payment delays do you take up?</h4>
           <p data-i18n="faq3A">
-            We assist eligible MSMEs and business claimants with overdue trade receivables, pending supply/service invoices, and structured recovery follow-ups under the MSMED Act, 2006.
+            We assist eligible MSMEs and business claimants across India with overdue trade receivables, pending supply/service invoices, and structured recovery follow-ups under the MSMED Act, 2006.
           </p>
         </div>
         <div class="faq-item">
@@ -1626,13 +1692,13 @@
           <span class="section-tag" style="background: rgba(56,189,248,0.16); color: #7dd3fc;" data-i18n="conTag">Direct Desk</span>
           <h2 data-i18n="conTitle">Share Your Claim, Due, or Cashless Desk Details</h2>
           <p data-i18n="conDesc">
-            Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy via WhatsApp or email to start with a complimentary preliminary check.
+            Reach out directly to <strong>RB Consultancy</strong> via WhatsApp or email to start with a complimentary preliminary check—onsite or digitally across India.
           </p>
           <div class="mail-tip" data-i18n="mailTip">
             <strong>Email Tip:</strong> Include your Policy/Claim/CCN number or Invoice/PO reference in the subject line and keep <code>rbconsultancyjalgaon@gmail.com</code> in CC.
           </div>
           <div class="hero-actions" style="margin-bottom: 0;">
-            <a href="https://wa.me/919325564770?text=Namaste%20Altaf%20Sir%2C%20I%20want%20to%20share%20details%20for%20a%20recovery%20or%20cashless%20desk%20review%20with%20RB%20Consultancy." target="_blank" rel="noopener" class="btn btn-glow" data-i18n="conBtnWa">
+            <a href="https://wa.me/919325564770?text=Hello%20RB%20Consultancy%2C%20I%20want%20to%20share%20details%20for%20a%20recovery%20or%20cashless%20desk%20review." target="_blank" rel="noopener" class="btn btn-glow" data-i18n="conBtnWa">
               WhatsApp +91 93255 64770
             </a>
             <a href="mailto:rbconsultancyjalgaon@gmail.com?subject=RB%20Consultancy%20-%20Recovery%20%26%20Cashless%20Desk%20Inquiry%20%5BPolicy%2FClaim%2FInvoice%20No.%5D" class="btn btn-glass" data-i18n="conBtnMail">
@@ -1667,11 +1733,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img
-          src="LOGO.png"
-          alt="RB Consultancy Logo"
-          onerror="this.style.display='none';"
-        />
+        <span class="footer-logo-badge" aria-hidden="true">RBC</span>
         <span data-i18n="footBrand">RB Consultancy • Clear Claim | Secure Cash Flow</span>
       </div>
       <div data-i18n="footDisclaimer">
@@ -1685,7 +1747,7 @@
 
     const TRANSLATIONS = {
       en: {
-        brandSub: "Clear Claim | Secure Cash Flow • UDYAM-MH-14-0183662",
+        brandSub: "Clear Claim | Secure Cash Flow • Onsite & Digital (Pan-India)",
         navAbout: "About & Vision",
         navServices: "Recovery Services",
         navCashless: "TPA & Cashless Desk",
@@ -1693,44 +1755,48 @@
         navGov: "Rules & FAQ",
         navContact: "Contact",
         navCta: "Prepare Inquiry",
+        tickerText: '<span class="csr-ticker-badge">Career</span> Hiring: Consultancy Representatives | Full / Part-Time | Case-Based (No Fixed Salary) | Across All Maharashtra',
         heroPill: "<span>◆</span> Claim Recovery, MSME Dues &amp; Hospital Cashless Desk",
         heroTitle: 'Recover <span class="gradient-text">Rejected Health Claims</span>, Overdue Dues &amp; Streamline <span class="gradient-text">Cashless Desk</span>',
-        heroLead: "RB Consultancy provides dedicated claim and payment recovery facilitation alongside end-to-end hospital TPA and cashless desk management—aligned with IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.",
+        heroLead: "RB Consultancy provides dedicated claim and payment recovery facilitation alongside end-to-end hospital TPA and cashless desk management—delivered both <strong>Onsite</strong> and <strong>Digitally / Remotely for Pan-India clients</strong>, aligned with IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.",
         heroBtnPrimary: "Prepare Recovery / Cashless Note →",
         heroBtnSecondary: "Explore Cashless Desk",
-        trustLeadLabel: "Principal Consultant:",
-        trustUdyamLabel: "MSME Udyam:",
+        trustModeLabel: "Service Mode:",
+        trustModeVal: "Onsite & Digital / Remote (Pan-India)",
+        trustFocusLabel: "Coverage:",
+        trustFocusVal: "Rejected, Short-Settled & Delayed Claims",
         trustRoleLabel: "Capacity:",
         trustRoleVal: "Facilitator Only",
         cardTitle: "Recovery & Cashless Standard",
         cardBadge: "Active Desk",
         cardPoint1: "<strong>Complimentary Preliminary Check:</strong> Initial document and feasibility review before onboarding any recovery or cashless file.",
         cardPoint2: "<strong>Clinical &amp; Billing Audit:</strong> Thorough review of discharge summaries, indoor case papers (ICP), diagnostic reports, and itemized bills.",
-        cardPoint3: "<strong>End-to-End Hospital Cashless Desk:</strong> Pre-authorization, enhancement, query rebuttal, discharge approval, and settlement follow-up.",
+        cardPoint3: "<strong>Onsite &amp; Pan-India Digital Desk:</strong> Pre-authorization, enhancement, query rebuttal, discharge approval, and settlement follow-up.",
         cardPoint4: "<strong>Mandatory CC Tracking:</strong> Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official correspondence for audit clarity.",
         cardNote: "<strong>Facilitator Note:</strong> RB Consultancy acts strictly as a facilitator/advisor. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely on the client and document-issuing authorities.",
         aud1Title: "Policyholders & Families",
-        aud1Desc: "Support for rejected mediclaim/corporate health claims, heavy bill deductions, reimbursement queries, and GRO/Ombudsman escalations.",
+        aud1Desc: "Support for rejected mediclaim/corporate health claims, heavy bill deductions, settlement delays, and GRO/Ombudsman escalations across India.",
         aud2Title: "Hospitals & Cashless Desks",
-        aud2Desc: "End-to-end coordination across pre-authorization, enhancements, TPA deficiency replies, final discharge clearance, and settlement follow-up.",
+        aud2Desc: "Onsite and remote coordination across pre-authorization, enhancements, TPA deficiency replies, final discharge clearance, and settlement follow-up.",
         aud3Title: "MSMEs & Business Owners",
         aud3Desc: "Structured recovery follow-ups, demand correspondence, and statutory recovery support for overdue commercial dues under MSMED Act, 2006.",
         aboutTag: "About Us & Vision",
         aboutTitle: "Practical Claim Expertise & Transparent Facilitation",
-        aboutDesc: "Led by Principal Consultant Altaf Rangrej, RB Consultancy supports policyholders, hospitals, and MSMEs with structured documentation, audit clarity, and timely escalation.",
+        aboutDesc: "Led by Principal Consultant Altaf Rangrej, RB Consultancy supports policyholders, hospitals, and MSMEs with structured documentation, audit clarity, and timely escalation—both onsite and digitally across India.",
         aboutHeading: "About RB Consultancy",
-        aboutP1: "RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm. Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.",
-        aboutP2: "We operate strictly as a <strong>Facilitator Only</strong>—never as an insurer, TPA, insurance agent/broker, or court advocate—ensuring every representation stays grounded in clinical facts, policy terms, and regulatory rules.",
+        aboutCredBadge: "Consultancy Credentials • MSME Udyam: UDYAM-MH-14-0183662",
+        aboutP1: "RB Consultancy is an MSME-registered facilitation and healthcare claim/revenue advisory firm (Udyam Registration: <strong>UDYAM-MH-14-0183662</strong>). Backed by over 15 years of hands-on hospital, pharmacy, billing, and insurance claim experience led by Founder &amp; Principal Consultant <strong>Altaf Rangrej</strong>, we help clients resolve stuck reimbursements, arbitrary bill deductions, delayed commercial payments, and hospital cashless bottlenecks.",
+        aboutP2: "We operate strictly as a <strong>Facilitator Only</strong>—never as an insurer, TPA, insurance agent/broker, or court advocate—serving clients both <strong>onsite</strong> and <strong>digitally / remotely across Pan-India</strong> while ensuring every representation stays grounded in clinical facts, policy terms, and regulatory rules.",
         stat1: "Healthcare & Billing Depth",
         stat2: "Policyholder Rule Alignment",
-        stat3: "Commercial Due Recovery",
+        stat3: "Onsite & Digital Reach",
         visionHeading: "Our Vision",
         visionBody: "To build a dependable, rule-driven claim recovery and hospital cashless coordination practice where genuine policyholders and healthcare providers are not weighed down by avoidable rejections, unverified deductions, or prolonged payment delays.",
         missionHeading: "Our Mission",
         missionBody: "To deliver structured preliminary audits, complete documentation discipline, prompt TPA/insurer/GRO/Ombudsman and MSME escalations, and full communication transparency with <code>rbconsultancyjalgaon@gmail.com</code> kept in CC.",
         srvTag: "Core Recovery & RCM Practice",
         srvTitle: "Recovery & Hospital Cashless Solutions",
-        srvDesc: "Focused services designed to recover stuck claim or commercial money and keep hospital cashless approvals moving smoothly.",
+        srvDesc: "Focused services delivered onsite and digitally for Pan-India clients to recover stuck claim or commercial money and keep hospital cashless approvals moving smoothly.",
         srv1Title: "Rejected & Short-Settled Health Claims",
         srv1Desc: "Detailed clinical and billing audit with point-by-point rebuttals for mediclaim or corporate health claims that were repudiated, delayed, or settled with heavy deductions.",
         srv1P1: "Review of discharge summary, ICP & deduction matrix",
@@ -1750,14 +1816,14 @@
         srv3P3: "Clear processing & success-linked fee structure",
         srv3Cta: "Prepare MSME Due Note",
         srv4Title: "Hospital TPA & Cashless Desk Summary",
-        srv4Desc: "Dedicated facilitation support for hospital cashless desks from admission pre-authorization and interim enhancements to discharge clearance and settlement follow-up.",
+        srv4Desc: "Dedicated onsite and remote facilitation support for hospital cashless desks from admission pre-authorization and interim enhancements to discharge clearance and settlement follow-up.",
         srv4P1: "Pre-auth & enhancement coordination with clinical records",
         srv4P2: "TPA query responses & final discharge bill review",
         srv4P3: "Settlement & short-paid deduction tracking",
         srv4Cta: "Prepare Cashless Desk Note",
         clTag: "Hospital Cashless Desk",
         clTitle: "End-to-End Cashless Management of Hospital TPA & Cashless Desk",
-        clDesc: "Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly.",
+        clDesc: "Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly—onsite or digitally across India.",
         cl1Title: "1. Pre-Auth & Admission Desk",
         cl1Desc: "Standardizing initial cashless submissions so TPA portals receive complete clinical and policy details upfront.",
         cl1P1: "Policy & TPA eligibility / room-category check",
@@ -1822,9 +1888,9 @@
         faq1Q: "1. Can you help if my health claim was partly paid with heavy deductions?",
         faq1A: "Yes. Short-settled claims where room rent, co-pay, consumables, or treatment charges were deducted can be audited against policy clauses and clinical records for reconsideration or GRO/Ombudsman escalation.",
         faq2Q: "2. How does end-to-end hospital TPA and cashless desk support work?",
-        faq2A: "We support hospital cashless workflows across pre-authorization, enhancement, TPA deficiency query replies, final discharge clearance, and settlement/deduction follow-up so your team saves time and reduces rejections.",
+        faq2A: "We support hospital cashless workflows onsite and remotely across pre-authorization, enhancement, TPA deficiency query replies, final discharge clearance, and settlement/deduction follow-up so your team saves time and reduces rejections.",
         faq3Q: "3. What types of commercial payment delays do you take up?",
-        faq3A: "We assist eligible MSMEs and business claimants with overdue trade receivables, pending supply/service invoices, and structured recovery follow-ups under the MSMED Act, 2006.",
+        faq3A: "We assist eligible MSMEs and business claimants across India with overdue trade receivables, pending supply/service invoices, and structured recovery follow-ups under the MSMED Act, 2006.",
         faq4Q: "4. Why is keeping rbconsultancyjalgaon@gmail.com in CC important?",
         faq4A: "Keeping our official email in CC ensures every query, pre-auth/enhancement update, or reply from the TPA, insurer, or counterparty is logged on time without missed follow-up windows.",
         bldTag: "Interactive Inquiry Builder",
@@ -1850,7 +1916,7 @@
         copiedMsg: "Summary copied to clipboard.",
         conTag: "Direct Desk",
         conTitle: "Share Your Claim, Due, or Cashless Desk Details",
-        conDesc: "Reach out directly to <strong>Altaf Rangrej</strong> at RB Consultancy via WhatsApp or email to start with a complimentary preliminary check.",
+        conDesc: "Reach out directly to <strong>RB Consultancy</strong> via WhatsApp or email to start with a complimentary preliminary check—onsite or digitally across India.",
         mailTip: "<strong>Email Tip:</strong> Include your Policy/Claim/CCN number or Invoice/PO reference in the subject line and keep <code>rbconsultancyjalgaon@gmail.com</code> in CC.",
         conBtnWa: "WhatsApp +91 93255 64770",
         conBtnMail: "Email rbconsultancyjalgaon@gmail.com",
@@ -1862,7 +1928,7 @@
         footDisclaimer: "Facilitator Only. Document & legal liabilities rest solely on Client and document-issuing authorities."
       },
       mr: {
-        brandSub: "Clear Claim | Secure Cash Flow • UDYAM-MH-14-0183662",
+        brandSub: "Clear Claim | Secure Cash Flow • ऑनसाईट व डिजिटल सेवा (संपूर्ण भारत)",
         navAbout: "आमच्याबद्दल व व्हिजन",
         navServices: "रिकव्हरी सेवा",
         navCashless: "TPA व कॅशलेस डेस्क",
@@ -1870,44 +1936,48 @@
         navGov: "नियम व प्रश्नोत्तरे",
         navContact: "संपर्क",
         navCta: "नोट तयार करा",
+        tickerText: '<span class="csr-ticker-badge">संधी</span> Hiring: Consultancy Representatives | Full / Part-Time | Case-Based (No Fixed Salary) | Across All Maharashtra',
         heroPill: "<span>◆</span> क्लेम रिकव्हरी, MSME थकबाकी व हॉस्पिटल कॅशलेस डेस्क",
         heroTitle: 'अडकलेले <span class="gradient-text">हेल्थ क्लेम</span>, थकबाकी परत मिळवा व <span class="gradient-text">कॅशलेस डेस्क</span> सुरळीत करा',
-        heroLead: "RB Consultancy क्लेम व थकबाकी रिकव्हरीसोबतच हॉस्पिटल TPA व कॅशलेस डेस्कचे संपूर्ण व्यवस्थापन करते—IRDAI (PPHI) Regulations 2024 आणि MSMED Act 2006 नुसार.",
+        heroLead: "RB Consultancy क्लेम व थकबाकी रिकव्हरीसोबतच हॉस्पिटल TPA व कॅशलेस डेस्कचे संपूर्ण व्यवस्थापन करते—संपूर्ण भारतातील क्लायंटसाठी <strong>ऑनसाईट</strong> आणि <strong>डिजिटल / रिमोट</strong> पद्धतीने, IRDAI (PPHI) Regulations 2024 आणि MSMED Act 2006 नुसार.",
         heroBtnPrimary: "रिकव्हरी / कॅशलेस नोट तयार करा →",
         heroBtnSecondary: "कॅशलेस डेस्क सेवा पहा",
-        trustLeadLabel: "प्रिन्सिपल कन्सल्टंट:",
-        trustUdyamLabel: "उद्यम नोंदणी:",
+        trustModeLabel: "सेवा पद्धत:",
+        trustModeVal: "ऑनसाईट व डिजिटल / रिमोट (संपूर्ण भारत)",
+        trustFocusLabel: "कार्यक्षेत्र:",
+        trustFocusVal: "रिजेक्ट, कमी रक्कम व विलंबित क्लेम",
         trustRoleLabel: "भूमिका:",
         trustRoleVal: "केवळ फॅसिलिटेटर (Facilitator Only)",
         cardTitle: "रिकव्हरी व कॅशलेस मानके",
         cardBadge: "सक्रिय डेस्क",
         cardPoint1: "<strong>मोफत प्राथमिक तपासणी:</strong> कोणत्याही रिकव्हरी किंवा कॅशलेस फाईलपूर्वी कागदपत्रे व शक्यता तपासली जाते.",
         cardPoint2: "<strong>वैद्यकीय व बिल ऑडिट:</strong> डिस्चार्ज समरी, इनडोअर केस पेपर्स (ICP), तपासण्या व बिलांचे सखोल विश्लेषण.",
-        cardPoint3: "<strong>हॉस्पिटल कॅशलेस डेस्क व्यवस्थापन:</strong> प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी व सेटलमेंट पाठपुरावा.",
+        cardPoint3: "<strong>ऑनसाईट व पॅन-इंडिया डिजिटल डेस्क:</strong> प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी व सेटलमेंट पाठपुरावा.",
         cardPoint4: "<strong>CC मध्ये ईमेल अनिवार्य:</strong> सर्व अधिकृत पत्रव्यवहारात <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवणे आवश्यक.",
         cardNote: "<strong>फॅसिलिटेटर सूचना:</strong> RB Consultancy केवळ फॅसिलिटेटर/सल्लागार म्हणून काम करते. कागदपत्रांची मूळ निर्मिती, सत्यता आणि त्यावरील सर्व कायदेशीर व आर्थिक जबाबदारी केवळ क्लायंट आणि कागदपत्रे देणाऱ्या संस्थांची राहील.",
         aud1Title: "पॉलिसीधारक व कुटुंबे",
-        aud1Desc: "नाकारलेले किंवा कमी रकमेत सेटल झालेले हेल्थ क्लेम, बिलातील कपात, रिइम्बर्समेंट क्वेरी आणि GRO/ओंबड्समन पाठपुराव्यासाठी मदत.",
+        aud1Desc: "संपूर्ण भारतात नाकारलेले किंवा कमी रकमेत सेटल झालेले हेल्थ क्लेम, सेटलमेंट विलंब आणि GRO/ओंबड्समन पाठपुराव्यासाठी मदत.",
         aud2Title: "हॉस्पिटल्स व कॅशलेस डेस्क",
-        aud2Desc: "प्री-ऑथ, एन्हान्समेंट, TPA क्वेरी उत्तरे, डिस्चार्ज मंजुरी आणि सेटलमेंट व कपातीच्या पाठपुराव्यासाठी संपूर्ण समन्वय.",
+        aud2Desc: "प्री-ऑथ, एन्हान्समेंट, TPA क्वेरी उत्तरे, डिस्चार्ज मंजुरी आणि सेटलमेंट पाठपुराव्यासाठी ऑनसाईट व रिमोट समन्वय.",
         aud3Title: "MSME व व्यावसायिक",
         aud3Desc: "MSMED Act 2006 नुसार थकित व्यावसायिक देणी, मागणी पत्रे आणि नियोजनबद्ध रिकव्हरी पाठपुराव्यासाठी सहाय्य.",
         aboutTag: "आमच्याबद्दल व व्हिजन",
         aboutTitle: "अनुभवी क्लेम मार्गदर्शन व पारदर्शक कार्यवाही",
-        aboutDesc: "प्रिन्सिपल कन्सल्टंट अल्ताफ रंगरेज यांच्या मार्गदर्शनाखाली RB Consultancy पॉलिसीधारक, हॉस्पिटल्स व MSME व्यवसायांना सुव्यवस्थित कागदपत्रे, ऑडिट व पाठपुराव्याची सेवा देते.",
+        aboutDesc: "प्रिन्सिपल कन्सल्टंट अल्ताफ रंगरेज यांच्या मार्गदर्शनाखाली RB Consultancy संपूर्ण भारतातील पॉलिसीधारक, हॉस्पिटल्स व MSME व्यवसायांना ऑनसाईट व डिजिटल माध्यमातून सुव्यवस्थित कागदपत्रे, ऑडिट व पाठपुराव्याची सेवा देते.",
         aboutHeading: "RB Consultancy विषयी",
-        aboutP1: "RB Consultancy ही MSME नोंदणीकृत क्लेम व हेल्थकेअर क्लेम/रेव्हेन्यू सल्लागार संस्था आहे. हॉस्पिटल, फार्मसी, बिलिंग आणि इन्शुरन्स क्लेम क्षेत्रातील १५+ वर्षांच्या प्रत्यक्ष अनुभवाच्या आधारे आम्ही नाकारलेले क्लेम, बिलातील अवाजवी कपात, थकित व्यावसायिक देणी आणि हॉस्पिटल कॅशलेस अडचणी सोडवण्यास मदत करतो.",
-        aboutP2: "आम्ही केवळ <strong>फॅसिलिटेटर (Facilitator Only)</strong> म्हणून काम करतो—विमा कंपनी, TPA, विमा एजंट/ब्रोकर किंवा कोर्टातील वकील म्हणून नाही—जेणेकरून प्रत्येक बाजू कागदपत्रे, पॉलिसी अटी व नियमांच्या आधारे मांडली जाईल.",
+        aboutCredBadge: "कन्सल्टन्सी नोंदणी • MSME उद्यम: UDYAM-MH-14-0183662",
+        aboutP1: "RB Consultancy ही MSME नोंदणीकृत क्लेम व हेल्थकेअर क्लेम/रेव्हेन्यू सल्लागार संस्था आहे (उद्यम नोंदणी: <strong>UDYAM-MH-14-0183662</strong>). संस्थापक व प्रिन्सिपल कन्सल्टंट <strong>अल्ताफ रंगरेज</strong> यांच्या हॉस्पिटल, फार्मसी, बिलिंग आणि इन्शुरन्स क्लेम क्षेत्रातील १५+ वर्षांच्या प्रत्यक्ष अनुभवाच्या आधारे आम्ही नाकारलेले क्लेम, बिलातील अवाजवी कपात, थकित व्यावसायिक देणी आणि हॉस्पिटल कॅशलेस अडचणी सोडवण्यास मदत करतो.",
+        aboutP2: "आम्ही केवळ <strong>फॅसिलिटेटर (Facilitator Only)</strong> म्हणून काम करतो—विमा कंपनी, TPA, विमा एजंट/ब्रोकर किंवा कोर्टातील वकील म्हणून नाही—आणि संपूर्ण भारतातील क्लायंटसाठी <strong>ऑनसाईट</strong> व <strong>डिजिटल / रिमोट</strong> पद्धतीने कागदपत्रे, पॉलिसी अटी व नियमांच्या आधारे बाजू मांडतो.",
         stat1: "हेल्थकेअर व बिलिंग अनुभव",
         stat2: "पॉलिसीधारक नियमांनुसार",
-        stat3: "व्यावसायिक थकबाकी सहाय्य",
+        stat3: "ऑनसाईट व डिजिटल सेवा",
         visionHeading: "आमचे व्हिजन (Vision)",
         visionBody: "प्रामाणिक पॉलिसीधारक आणि आरोग्य सेवा संस्थांना अनावश्यक नकार, अस्पष्ट कपात किंवा दीर्घकाळ चालणाऱ्या पेमेंट विलंबामुळे त्रास होऊ नये, अशी नियमबद्ध, विश्वासार्ह रिकव्हरी व कॅशलेस समन्वय व्यवस्था उभारणे.",
         missionHeading: "आमचे मिशन (Mission)",
         missionBody: "प्रत्येक फाईलची मोफत प्राथमिक तपासणी, अचूक कागदपत्रांची शिस्त, TPA/विमा कंपनी/GRO/ओंबड्समन व MSME स्तरावर वेळेवर पाठपुरावा आणि <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवून पूर्ण पारदर्शकता राखणे.",
         srvTag: "मुख्य रिकव्हरी व RCM सेवा",
         srvTitle: "रिकव्हरी व हॉस्पिटल कॅशलेस सेवा",
-        srvDesc: "अडकलेला पैसा परत मिळवण्यासाठी आणि हॉस्पिटल कॅशलेस मंजुरी जलद व व्यवस्थित होण्यासाठी तयार केलेल्या सेवा.",
+        srvDesc: "संपूर्ण भारतातील क्लायंटसाठी ऑनसाईट व डिजिटल पद्धतीने अडकलेला पैसा परत मिळवण्यासाठी आणि हॉस्पिटल कॅशलेस मंजुरी सुरळीत ठेवण्यासाठी तयार केलेल्या सेवा.",
         srv1Title: "नाकारलेले व कमी रकमेत सेटल झालेले हेल्थ क्लेम",
         srv1Desc: "मेडिक्लेम किंवा कॉर्पोरेट हेल्थ क्लेम नाकारले गेल्यास, रक्कम कापली गेल्यास किंवा उशीर झाल्यास कागदपत्रांनुसार सविस्तर बाजू मांडणे.",
         srv1P1: "डिस्चार्ज समरी, ICP व कपात पत्रकाची तपासणी",
@@ -1927,14 +1997,14 @@
         srv3P3: "प्रोसेसिंग व सक्सेस फीचे स्पष्ट नियम",
         srv3Cta: "MSME थकबाकी नोट तयार करा",
         srv4Title: "हॉस्पिटल TPA व कॅशलेस डेस्क सारांश",
-        srv4Desc: "रुग्ण भरतीपासून प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी आणि सेटलमेंट पाठपुराव्यापर्यंत हॉस्पिटल कॅशलेस डेस्कला सहाय्य.",
+        srv4Desc: "रुग्ण भरतीपासून प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तर, डिस्चार्ज मंजुरी आणि सेटलमेंट पाठपुराव्यापर्यंत हॉस्पिटल कॅशलेस डेस्कला ऑनसाईट व रिमोट सहाय्य.",
         srv4P1: "प्री-ऑथ व एन्हान्समेंटसाठी वैद्यकीय कागदपत्रांचा समन्वय",
         srv4P2: "TPA क्वेरी उत्तरे व अंतिम डिस्चार्ज बिलाची तपासणी",
         srv4P3: "सेटलमेंट व कमी मिळालेल्या रकमेचा पाठपुरावा",
         srv4Cta: "कॅशलेस डेस्क नोट तयार करा",
         clTag: "हॉस्पिटल कॅशलेस डेस्क",
         clTitle: "हॉस्पिटल TPA व कॅशलेस डेस्कचे संपूर्ण व्यवस्थापन",
-        clDesc: "हॉस्पिटल आणि कॅशलेस डेस्क टीमसाठी प्री-ऑथ विलंब कमी करणे, TPA क्वेरींना जलद उत्तर देणे आणि अंतिम कॅशलेस सेटलमेंटचा व्यवस्थित पाठपुरावा करणे.",
+        clDesc: "संपूर्ण भारतातील हॉस्पिटल आणि कॅशलेस डेस्क टीमसाठी ऑनसाईट किंवा डिजिटल पद्धतीने प्री-ऑथ विलंब कमी करणे, TPA क्वेरींना जलद उत्तर देणे आणि अंतिम कॅशलेस सेटलमेंटचा व्यवस्थित पाठपुरावा करणे.",
         cl1Title: "१. प्री-ऑथ व ॲडमिशन डेस्क",
         cl1Desc: "सुरुवातीच्या कॅशलेस अर्जासोबतच योग्य वैद्यकीय व पॉलिसी तपशील सादर करून कामकाज सुरळीत करणे.",
         cl1P1: "पॉलिसी व TPA पात्रता / रूम कॅटेगरी तपासणी",
@@ -1999,9 +2069,9 @@
         faq1Q: "१. हेल्थ क्लेममधून मोठी रक्कम कापून कमी रक्कम मिळाली असेल तर मदत मिळू शकते का?",
         faq1A: "होय. रूम रेंट, को-पे, कन्झ्युमेबल्स किंवा उपचारातील कपातीचे पॉलिसी अटी आणि वैद्यकीय कागदपत्रांनुसार ऑडिट करून पुनर्विचार किंवा GRO/ओंबड्समनकडे बाजू मांडता येते.",
         faq2Q: "२. हॉस्पिटल TPA व कॅशलेस डेस्क व्यवस्थापनात नेमके काय केले जाते?",
-        faq2A: "प्री-ऑथ दाखल करणे, एन्हान्समेंट, TPA क्वेरींना उत्तर देणे, डिस्चार्ज मंजुरी आणि सेटलमेंट/कपातीचा पाठपुरावा अशा संपूर्ण प्रक्रियेत आम्ही समन्वय व मार्गदर्शन देतो.",
+        faq2A: "प्री-ऑथ दाखल करणे, एन्हान्समेंट, TPA क्वेरींना उत्तर देणे, डिस्चार्ज मंजुरी आणि सेटलमेंट/कपातीचा पाठपुरावा अशा संपूर्ण प्रक्रियेत आम्ही ऑनसाईट व रिमोट समन्वय देतो.",
         faq3Q: "३. कोणत्या प्रकारच्या व्यावसायिक थकबाकीसाठी मदत केली जाते?",
-        faq3A: "MSMED Act 2006 आणि लागू नियमांनुसार पात्र MSME व व्यावसायिक बाबींतील थकित बिलांचा नियोजनबद्ध पाठपुरावा व रिकव्हरी सहाय्य दिले जाते.",
+        faq3A: "MSMED Act 2006 आणि लागू नियमांनुसार संपूर्ण भारतातील पात्र MSME व व्यावसायिक बाबींतील थकित बिलांचा नियोजनबद्ध पाठपुरावा व रिकव्हरी सहाय्य दिले जाते.",
         faq4Q: "४. rbconsultancyjalgaon@gmail.com ला CC ठेवणे का गरजेचे आहे?",
         faq4A: "ईमेलमध्ये CC ठेवल्यामुळे TPA, विमा कंपनी किंवा संबंधित पक्षाकडून येणारी क्वेरी, मंजुरी किंवा उत्तर वेळेवर लक्षात येते आणि पाठपुरावा चुकत नाही.",
         bldTag: "इंटरॲक्टिव्ह चौकशी नोट",
@@ -2027,7 +2097,7 @@
         copiedMsg: "मजकूर कॉपी केला आहे.",
         conTag: "थेट डेस्क",
         conTitle: "क्लेम, थकबाकी किंवा कॅशलेस डेस्क तपशील पाठवा",
-        conDesc: "मोफत प्राथमिक पाहणीसाठी RB Consultancy चे प्रिन्सिपल कन्सल्टंट <strong>अल्ताफ रंगरेज</strong> यांच्याशी WhatsApp किंवा ईमेलद्वारे थेट संपर्क साधा.",
+        conDesc: "मोफत प्राथमिक पाहणीसाठी <strong>RB Consultancy</strong> शी WhatsApp किंवा ईमेलद्वारे थेट संपर्क साधा—संपूर्ण भारतात ऑनसाईट व डिजिटल सेवा उपलब्ध.",
         mailTip: "<strong>ईमेल सूचना:</strong> ईमेलच्या Subject मध्ये पॉलिसी/क्लेम/CCN क्रमांक किंवा इनव्हॉइस/PO संदर्भ लिहा आणि <code>rbconsultancyjalgaon@gmail.com</code> ला CC ठेवा.",
         conBtnWa: "WhatsApp +91 93255 64770",
         conBtnMail: "ईमेल rbconsultancyjalgaon@gmail.com",
@@ -2070,7 +2140,7 @@
 
       if (currentLang === "mr") {
         return [
-          "नमस्कार अल्ताफ सर (RB Consultancy),",
+          "Hello RB Consultancy,",
           "प्राथमिक तपासणी व मार्गदर्शनासाठी खालील तपशील पाठवत आहे:",
           "• नाव / संस्था: " + name,
           "• मोबाईल: " + phone,
@@ -2084,7 +2154,7 @@
       }
 
       return [
-        "Namaste Altaf Sir (RB Consultancy),",
+        "Hello RB Consultancy,",
         "Sharing initial details for preliminary review:",
         "• Name / Entity: " + name,
         "• Mobile: " + phone,
