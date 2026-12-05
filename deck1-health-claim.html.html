@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RB Consultancy — Health Claim Recovery Presentation</title>
+  <title>RB Consultancy — Health Claim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -11,52 +11,45 @@
     :root {
       --navy-950: #061326;
       --navy-900: #0b2242;
-      --navy-800: #123566;
       --emerald: #10b981;
       --emerald-dark: #059669;
       --sky: #38bdf8;
       --white: #ffffff;
       --mist: #f4f7fb;
-      --soft: #eaf2fb;
       --ink: #0f172a;
       --muted: #475569;
       --border: rgba(15, 34, 66, 0.11);
-      --radius-md: 16px;
-      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
       --radius-pill: 999px;
-      --shadow-lg: 0 24px 60px rgba(6, 19, 38, 0.24);
+      --shadow-lg: 0 24px 60px rgba(6, 19, 38, 0.26);
       --shadow-md: 0 12px 28px rgba(6, 19, 38, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
         radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.16), transparent 36%),
         radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.18), transparent 40%),
-        linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 60%, #0e2d57 100%);
+        linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 65%, #0e2d57 100%);
       color: var(--ink);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    h1, h2, h3, .deck-brand {
+    h1, h2, .brand-heading {
       font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
       letter-spacing: -0.02em;
     }
 
     .deck-shell {
       width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
+      max-width: 1000px;
       background: var(--mist);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
@@ -64,60 +57,51 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
-    /* Top Bar */
     .deck-topbar {
       background: var(--navy-950);
       color: var(--white);
-      padding: 16px 28px;
+      padding: 16px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
 
-    .rbc-badge {
+    .rbc-logo {
       width: 42px;
       height: 42px;
       border-radius: 50%;
       background: linear-gradient(135deg, #0b2242, #123566);
-      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      border: 1.5px solid rgba(56, 189, 248, 0.7);
       color: var(--white);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .deck-brand {
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
+    .brand-heading { font-size: 1.05rem; font-weight: 800; }
+    .brand-sub { font-size: 0.76rem; color: #93c5fd; }
 
-    .deck-sub {
-      font-size: 0.76rem;
-      color: #93c5fd;
-    }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .hub-link {
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
     }
 
     .lang-switch {
       display: inline-flex;
-      align-items: center;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-pill);
@@ -134,7 +118,6 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
       font-family: "Inter", "Noto Sans Devanagari", sans-serif;
     }
 
@@ -145,835 +128,289 @@
 
     .slide-counter {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #e2e8f0;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
-    .progress-track {
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      width: 100%;
-    }
+    .progress-track { height: 4px; background: rgba(255, 255, 255, 0.08); }
+    .progress-fill { height: 100%; width: 25%; background: linear-gradient(90deg, var(--emerald), var(--sky)); transition: width 0.25s ease; }
 
-    .progress-fill {
-      height: 100%;
-      width: 12.5%;
-      background: linear-gradient(90deg, var(--emerald), var(--sky));
-      transition: width 0.3s ease;
-    }
+    .slide-stage { padding: 38px 34px; min-height: 430px; display: flex; align-items: center; }
 
-    /* Slide Stage */
-    .slide-stage {
-      padding: 40px 36px;
-      min-height: 500px;
-      display: flex;
-      align-items: stretch;
-    }
+    .slide { display: none; width: 100%; }
+    .slide.active { display: block; }
 
-    .slide {
-      display: none;
-      width: 100%;
-      animation: fadeSlide 0.25s ease;
-    }
-
-    .slide.active {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .slide-kicker {
+    .kicker {
       display: inline-block;
       background: rgba(16, 185, 129, 0.14);
       color: var(--emerald-dark);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       padding: 5px 12px;
       border-radius: var(--radius-pill);
       margin-bottom: 12px;
     }
 
-    .slide h1 {
-      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+    .slide h1, .slide h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
       color: var(--navy-950);
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-
-    .slide h2 {
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
-      color: var(--navy-950);
+      margin-bottom: 16px;
       line-height: 1.2;
-      margin-bottom: 12px;
     }
 
-    .slide-lead {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 780px;
-      margin-bottom: 24px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, var(--emerald-dark), #0284c7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .card {
+    .talk-box {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 24px;
       box-shadow: var(--shadow-md);
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.75;
     }
 
-    .card h3 {
-      font-size: 1.02rem;
-      color: var(--navy-950);
-      margin-bottom: 8px;
-    }
-
-    .card p, .card li {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .card ul {
-      list-style: none;
+    .talk-list {
+      margin-top: 14px;
+      padding-left: 20px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .card ul li::before {
-      content: "✓ ";
-      color: var(--emerald-dark);
-      font-weight: 800;
-    }
-
-    .time-pill {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 10px;
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
-      color: var(--white);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .hero-banner p {
-      color: #cbd5e1;
-      font-size: 0.94rem;
-      margin-top: 8px;
-    }
-
-    .banner-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 0.86rem;
-      color: #e2e8f0;
-    }
-
-    .banner-box strong {
-      color: #7dd3fc;
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .footnote {
-      margin-top: 18px;
-      font-size: 0.82rem;
+      gap: 9px;
       color: var(--muted);
-      background: var(--soft);
-      border-left: 4px solid var(--emerald-dark);
-      padding: 10px 14px;
-      border-radius: 0 10px 10px 0;
+      font-size: 0.96rem;
+      line-height: 1.6;
     }
 
-    /* Bottom Controls */
     .deck-footer {
       background: var(--white);
       border-top: 1px solid var(--border);
-      padding: 14px 28px;
+      padding: 14px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
     .nav-btn {
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       padding: 10px 20px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--mist);
       color: var(--navy-950);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .nav-btn:hover:not(:disabled) {
-      background: #e0f2fe;
-    }
+    .nav-btn.primary { background: linear-gradient(135deg, var(--emerald), #0284c7); color: var(--white); border: none; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .nav-btn.primary {
-      background: linear-gradient(135deg, var(--emerald), #0284c7);
-      color: var(--white);
-      border: none;
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .slide-dots {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #cbd5e1;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .dot.active {
-      width: 22px;
-      border-radius: var(--radius-pill);
-      background: var(--navy-900);
-    }
-
-    @media (max-width: 860px) {
-      .grid-2, .grid-3, .grid-4, .hero-banner {
-        grid-template-columns: 1fr;
-      }
-      .slide-stage {
-        padding: 26px 20px;
-      }
-      body {
-        padding: 12px;
-      }
+    @media (max-width: 760px) {
+      .slide-stage { padding: 24px 18px; }
+      body { padding: 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="deck-shell" role="region" aria-label="RB Consultancy Health Claim Recovery Presentation">
+  <div class="deck-shell">
     <div class="deck-topbar">
-      <div class="brand-group">
-        <div class="rbc-badge">RBC</div>
+      <div class="brand-left">
+        <div class="rbc-logo">RBC</div>
         <div>
-          <div class="deck-brand">RB Consultancy</div>
-          <div class="deck-sub" data-i18n="deckSub">Deck 1 of 3 • Health Claim Recovery &amp; Escalation</div>
+          <div class="brand-heading">RB Consultancy</div>
+          <div class="brand-sub" data-i18n="subTitle">Health Insurance Claim</div>
         </div>
       </div>
-      <div class="topbar-right">
-        <div class="lang-switch" role="group" aria-label="Language selector">
+      <div class="top-actions">
+        <a class="hub-link" href="./presentations.html" data-i18n="hubBtn">← Hub</a>
+        <div class="lang-switch">
           <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" id="btnHi" onclick="setLang('hi')">हिंदी</button>
           <button type="button" class="lang-btn" id="btnMr" onclick="setLang('mr')">मराठी</button>
         </div>
-        <div class="slide-counter" id="slideCounter">Slide 1 of 8</div>
+        <div class="slide-counter" id="counter">1 / 4</div>
       </div>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
 
     <main class="slide-stage">
       <!-- Slide 1 -->
-      <section class="slide active" data-slide="1">
-        <span class="slide-kicker" data-i18n="s1Kicker">Health Claim Recovery • Advisors, Agents &amp; Policyholders</span>
-        <h1 data-i18n="s1Title">Turning <span class="gradient-text">Rejected &amp; Short-Settled</span> Health Claims Into Structured Recoveries</h1>
-        <p class="slide-lead" data-i18n="s1Lead">
-          Dedicated claim audit, representation, and escalation support—delivered <strong>Onsite</strong> and <strong>Digitally / Remotely (Pan-India)</strong> as a Facilitator Only.
-        </p>
-        <div class="hero-banner">
-          <div>
-            <h3 data-i18n="s1BannerHead">Who This Deck Is For</h3>
-            <p data-i18n="s1BannerBody">
-              Insurance agents and advisors protecting client trust on tough claims, plus policyholders and families facing outright rejections, heavy bill deductions, or payment delays.
-            </p>
-          </div>
-          <div class="banner-box">
-            <strong data-i18n="s1ReachLabel">Service Reach</strong>
-            <span data-i18n="s1ReachVal">Onsite &amp; Digital / Remote (Pan-India)</span>
-            <strong style="margin-top: 10px;" data-i18n="s1RuleLabel">Regulatory Alignment</strong>
-            <span data-i18n="s1RuleVal">IRDAI (PPHI) Regulations, 2024</span>
-          </div>
+      <section class="slide active">
+        <span class="kicker" data-i18n="s1Kicker">What We Do</span>
+        <h1 data-i18n="s1Head">Helping Recover Rejected &amp; Stuck Health Claims</h1>
+        <div class="talk-box">
+          <p data-i18n="s1Talk">
+            Simply put, when a client's health insurance claim gets rejected, short-settled, or held up, we help recover it and facilitate the case properly.
+          </p>
         </div>
       </section>
 
       <!-- Slide 2 -->
-      <section class="slide" data-slide="2">
-        <span class="slide-kicker" data-i18n="s2Kicker">Why Claims Get Stuck</span>
-        <h2 data-i18n="s2Title">Common Triggers Behind Rejections &amp; Deductions</h2>
-        <p class="slide-lead" data-i18n="s2Lead">
-          Many genuine hospitalizations face denials or steep cuts due to documentation gaps, clinical-billing mismatches, or policy disputes.
-        </p>
-        <div class="grid-2">
-          <div class="card">
-            <h3 data-i18n="s2Card1Head">Full Claim Rejections &amp; Objections</h3>
-            <ul>
-              <li data-i18n="s2C1P1">Misrepresentation of facts or pre-existing disease (PED) / waiting-period objections</li>
-              <li data-i18n="s2C1P2">Fraud allegation or admission-necessity doubts</li>
-              <li data-i18n="s2C1P3">Vague or generic wording that does not disclose the actual facts</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s2Card2Head">Short-Settled, OPD &amp; Deduction Cuts</h3>
-            <ul>
-              <li data-i18n="s2C2P1">Objection that hospitalization "can be treated on OPD basis"</li>
-              <li data-i18n="s2C2P2">Proportionate room-rent, co-pay, sub-limit, or consumables deductions</li>
-              <li data-i18n="s2C2P3">Unexplained tariff cuts or cash-payment objections</li>
-            </ul>
-          </div>
+      <section class="slide">
+        <span class="kicker" data-i18n="s2Kicker">Rejections &amp; Process</span>
+        <h2 data-i18n="s2Head">Why Claims Get Rejected &amp; How Our Process Works</h2>
+        <div class="talk-box">
+          <p data-i18n="s2Talk">
+            Claims often get rejected over misrepresentation of facts, saying treatment can be treated on OPD basis, fraud allegations, or vague wording that does not disclose actual facts. Here is how we take the case forward:
+          </p>
+          <ul class="talk-list">
+            <li data-i18n="s2P1">Free preliminary check of the file and rejection/deduction details.</li>
+            <li data-i18n="s2P2">Clinical and billing record audit against policy terms.</li>
+            <li data-i18n="s2P3">Structured representation and step-by-step escalation.</li>
+            <li data-i18n="s2P4">Follow-up through resolution (ideal time depends on case and response cycles).</li>
+          </ul>
         </div>
       </section>
 
       <!-- Slide 3 -->
-      <section class="slide" data-slide="3">
-        <span class="slide-kicker" data-i18n="s3Kicker">Audit &amp; Case-Building</span>
-        <h2 data-i18n="s3Title">How We Audit Every File Before Escalating</h2>
-        <p class="slide-lead" data-i18n="s3Lead">
-          We build a factual, chronological audit tying clinical care and billing records directly to policy terms.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 data-i18n="s3C1Head">1. Clinical Record Check</h3>
-            <p data-i18n="s3C1Body">Cross-checking admission notes, indoor case papers (ICP), vitals/charts, discharge summary, and diagnostic reports.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s3C2Head">2. Itemized Bill Audit</h3>
-            <p data-i18n="s3C2Body">Mapping room category, surgical/procedure charges, pharmacy/consumables, and payment proofs against TPA deduction sheets.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s3C3Head">3. Policy &amp; Rule Mapping</h3>
-            <p data-i18n="s3C3Body">Aligning factual arguments with policy wordings and IRDAI (Protection of Policyholders' Interests) Regulations, 2024.</p>
-          </div>
+      <section class="slide">
+        <span class="kicker" data-i18n="s3Kicker">Fees, Payment &amp; Agent Referral</span>
+        <h2 data-i18n="s3Head">Fees, Payment &amp; Agent Referral Split</h2>
+        <div class="talk-box">
+          <p data-i18n="s3Talk">
+            Let's keep the money part completely clear—the ₹3,000 fee is a completely non-refundable advance, out of which ₹1,000 is your immediate referral commission; on the 12% recovery success fee, 2% is your success commission (we collect a security cheque in our name for that), and we handle the rest of the work.
+          </p>
         </div>
       </section>
 
       <!-- Slide 4 -->
-      <section class="slide" data-slide="4">
-        <span class="slide-kicker" data-i18n="s4Kicker">Escalation Path</span>
-        <h2 data-i18n="s4Title">Structured Escalation From Reconsideration to Ombudsman</h2>
-        <p class="slide-lead" data-i18n="s4Lead">
-          Each escalation step is sequenced cleanly with documented evidence and mandatory CC tracking.
-        </p>
-        <div class="grid-2">
-          <div class="card">
-            <h3 data-i18n="s4C1Head">Insurer Reconsideration &amp; GRO</h3>
-            <p data-i18n="s4C1Body">Detailed reconsideration representation with supporting clinical/billing clarification, followed by escalation to the Grievance Redressal Officer (GRO) when unresolved.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s4C2Head">Insurance Ombudsman &amp; Tracking</h3>
-            <p data-i18n="s4C2Body">Structured complaint preparation and follow-up for eligible disputes, keeping rbconsultancyjalgaon@gmail.com in CC on official correspondence.</p>
-          </div>
-        </div>
-        <div class="footnote" data-i18n="s4Note">
-          Under IRDAI (PPHI) Regulations, 2024, insurers follow defined timelines (such as raising queries once within 15 days and deciding claims within 30 days of receiving all documents).
-        </div>
-      </section>
-
-      <!-- Slide 5 -->
-      <section class="slide" data-slide="5">
-        <span class="slide-kicker" data-i18n="s5Kicker">Ideal Time Required</span>
-        <h2 data-i18n="s5Title">Ideal Target Timelines Across Process Stages</h2>
-        <p class="slide-lead" data-i18n="s5Lead">
-          Target turnaround windows for our work—actual closure duration also depends on insurer/TPA/forum response cycles.
-        </p>
-        <div class="grid-4">
-          <div class="card">
-            <span class="time-pill" data-i18n="s5T1">1–2 Days</span>
-            <h3 data-i18n="s5H1">Preliminary Check</h3>
-            <p data-i18n="s5B1">Initial review of rejection/deduction and key records once shared.</p>
-          </div>
-          <div class="card">
-            <span class="time-pill" data-i18n="s5T2">1–3 Days</span>
-            <h3 data-i18n="s5H2">Onboarding &amp; NOA</h3>
-            <p data-i18n="s5B2">Authorization-cum-NOA completion and CC/case file setup.</p>
-          </div>
-          <div class="card">
-            <span class="time-pill" data-i18n="s5T3">2–5 Days</span>
-            <h3 data-i18n="s5H3">Audit &amp; Draft</h3>
-            <p data-i18n="s5B3">Clinical/billing review and structured representation drafting.</p>
-          </div>
-          <div class="card">
-            <span class="time-pill" data-i18n="s5T4">Forum-Dependent</span>
-            <h3 data-i18n="s5H4">Escalation &amp; Closure</h3>
-            <p data-i18n="s5B4">Insurer/GRO/Ombudsman follow-ups until decision or settlement.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 6 -->
-      <section class="slide" data-slide="6">
-        <span class="slide-kicker" data-i18n="s6Kicker">Fee &amp; Referral Structure</span>
-        <h2 data-i18n="s6Title">Clear Case Fee &amp; Agent Referral / Commission Terms</h2>
-        <p class="slide-lead" data-i18n="s6Lead">
-          Simple, transparent split on case fee and success fee—with the ₹3,000 fee as a completely non-refundable advance and clear steps for what you do.
-        </p>
-        <div class="grid-2">
-          <div class="card">
-            <h3 data-i18n="s6C1Head">Case Fee &amp; Success Commission Split</h3>
-            <ul>
-              <li data-i18n="s6C1P1"><strong>Complimentary Preliminary Check:</strong> Initial feasibility check before onboarding</li>
-              <li data-i18n="s6C1P2"><strong>₹3,000 Case Fee (Completely Non-Refundable Advance):</strong> ₹1,000 goes to you as Referral Commission (₹2,000 with RB Consultancy); advance is completely non-refundable</li>
-              <li data-i18n="s6C1P3"><strong>12% Recovery Success Fee:</strong> 2% is your Success Commission on recovered amount (10% with RB Consultancy; no fee details inside authorization letters)</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s6C2Head">What You Have To Do (Agent / Advisor)</h3>
-            <ul>
-              <li data-i18n="s6C2P1">Refer the client once free audit is done and client is ready to go with us and pays our ₹3,000 completely non-refundable advance fee—you get your ₹1,000 immediately</li>
-              <li data-i18n="s6C2P2">Same on success fee: collect the security cheque from client in our name (2% is your commission)</li>
-              <li data-i18n="s6C2P3">Rest of the audit, drafting, follow-up &amp; escalation work is done by us (Facilitator Only; document/legal liabilities rest on client &amp; issuing authorities)</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 7 -->
-      <section class="slide" data-slide="7">
-        <span class="slide-kicker" data-i18n="s7Kicker">Value for Agents &amp; Advisors</span>
-        <h2 data-i18n="s7Title">Why Insurance Advisors Partner With RB Consultancy</h2>
-        <p class="slide-lead" data-i18n="s7Lead">
-          Keep your client relationship strong while offloading complex medical/billing audits and escalation follow-ups.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 data-i18n="s7C1Head">Instant ₹1,000 + 2% Share</h3>
-            <p data-i18n="s7C1Body">Earn ₹1,000 immediately when the client pays the ₹3,000 completely non-refundable advance fee, plus 2% out of the 12% success fee when recovered.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s7C2Head">Technical Depth</h3>
-            <p data-i18n="s7C2Body">15+ years of hospital, pharmacy, billing, and claim experience translating medical charts into clear arguments.</p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s7C3Head">Zero Role Conflict</h3>
-            <p data-i18n="s7C3Body">We act strictly as a Facilitator Only—supporting case resolution without competing with your advisory role.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 8 -->
-      <section class="slide" data-slide="8">
-        <span class="slide-kicker" data-i18n="s8Kicker">Next Steps</span>
-        <h2 data-i18n="s8Title">Start With a Preliminary File Review</h2>
-        <p class="slide-lead" data-i18n="s8Lead">
-          Share the rejection/deduction letter, policy details, and key medical/billing records to begin.
-        </p>
-        <div class="hero-banner">
-          <div>
-            <h3>RB Consultancy</h3>
-            <p data-i18n="s8ContactBody">
-              <strong>Phone / WhatsApp:</strong> +91 93255 64770<br />
-              <strong>Official Email (Keep in CC):</strong> rbconsultancyjalgaon@gmail.com<br />
-              <strong>Service Mode:</strong> Onsite &amp; Digital / Remote (Pan-India)
-            </p>
-          </div>
-          <div class="banner-box">
-            <strong data-i18n="s8NoteHead">Facilitator Note</strong>
-            <span data-i18n="s8NoteBody">Facilitator Only. All document, legal, and financial liabilities rest solely on the client and document-issuing authorities.</span>
-          </div>
+      <section class="slide">
+        <span class="kicker" data-i18n="s4Kicker">Closing Note</span>
+        <h2 data-i18n="s4Head">One Practical Tip Before We Start</h2>
+        <div class="talk-box">
+          <p data-i18n="s4Talk">
+            Incomplete or unclear facts weaken a claim—so let's move ahead with accurate records and clear facts, and share the claim papers for a free preliminary check.
+          </p>
         </div>
       </section>
     </main>
 
     <div class="deck-footer">
-      <button type="button" class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
-      <div class="slide-dots" id="slideDots" aria-label="Slide navigation dots"></div>
-      <button type="button" class="nav-btn primary" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+      <button type="button" class="nav-btn" id="prevBtn" onclick="move(-1)" disabled>← Prev</button>
+      <button type="button" class="nav-btn primary" id="nextBtn" onclick="move(1)">Next →</button>
     </div>
   </div>
 
   <script>
-    let currentLang = "en";
-    let currentIndex = 0;
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+    let lang = "en";
 
-    const TRANSLATIONS = {
+    const I18N = {
       en: {
-        deckSub: "Deck 1 of 3 • Health Claim Recovery & Escalation",
-        prevLabel: "← Previous",
-        nextLabel: "Next →",
-        doneLabel: "Done ✓",
-        counterFmt: (cur, tot) => `Slide ${cur} of ${tot}`,
-        s1Kicker: "Health Claim Recovery • Advisors, Agents & Policyholders",
-        s1Title: 'Turning <span class="gradient-text">Rejected &amp; Short-Settled</span> Health Claims Into Structured Recoveries',
-        s1Lead: "Dedicated claim audit, representation, and escalation support—delivered <strong>Onsite</strong> and <strong>Digitally / Remotely (Pan-India)</strong> as a Facilitator Only.",
-        s1BannerHead: "Who This Deck Is For",
-        s1BannerBody: "Insurance agents and advisors protecting client trust on tough claims, plus policyholders and families facing outright rejections, heavy bill deductions, or payment delays.",
-        s1ReachLabel: "Service Reach",
-        s1ReachVal: "Onsite & Digital / Remote (Pan-India)",
-        s1RuleLabel: "Regulatory Alignment",
-        s1RuleVal: "IRDAI (PPHI) Regulations, 2024",
-        s2Kicker: "Why Claims Get Stuck",
-        s2Title: "Common Triggers Behind Rejections & Deductions",
-        s2Lead: "Many genuine hospitalizations face denials or steep cuts due to documentation gaps, clinical-billing mismatches, or policy disputes.",
-        s2Card1Head: "Full Claim Rejections & Objections",
-        s2C1P1: "Misrepresentation of facts or pre-existing disease (PED) / waiting-period objections",
-        s2C1P2: "Fraud allegation or admission-necessity doubts",
-        s2C1P3: "Vague or generic wording that does not disclose the actual facts",
-        s2Card2Head: "Short-Settled, OPD & Deduction Cuts",
-        s2C2P1: 'Objection that hospitalization "can be treated on OPD basis"',
-        s2C2P2: "Proportionate room-rent, co-pay, sub-limit, or consumables deductions",
-        s2C2P3: "Unexplained tariff cuts or cash-payment objections",
-        s3Kicker: "Audit & Case-Building",
-        s3Title: "How We Audit Every File Before Escalating",
-        s3Lead: "We build a factual, chronological audit tying clinical care and billing records directly to policy terms.",
-        s3C1Head: "1. Clinical Record Check",
-        s3C1Body: "Cross-checking admission notes, indoor case papers (ICP), vitals/charts, discharge summary, and diagnostic reports.",
-        s3C2Head: "2. Itemized Bill Audit",
-        s3C2Body: "Mapping room category, surgical/procedure charges, pharmacy/consumables, and payment proofs against TPA deduction sheets.",
-        s3C3Head: "3. Policy & Rule Mapping",
-        s3C3Body: "Aligning factual arguments with policy wordings and IRDAI (Protection of Policyholders' Interests) Regulations, 2024.",
-        s4Kicker: "Escalation Path",
-        s4Title: "Structured Escalation From Reconsideration to Ombudsman",
-        s4Lead: "Each escalation step is sequenced cleanly with documented evidence and mandatory CC tracking.",
-        s4C1Head: "Insurer Reconsideration & GRO",
-        s4C1Body: "Detailed reconsideration representation with supporting clinical/billing clarification, followed by escalation to the Grievance Redressal Officer (GRO) when unresolved.",
-        s4C2Head: "Insurance Ombudsman & Tracking",
-        s4C2Body: "Structured complaint preparation and follow-up for eligible disputes, keeping rbconsultancyjalgaon@gmail.com in CC on official correspondence.",
-        s4Note: "Under IRDAI (PPHI) Regulations, 2024, insurers follow defined timelines (such as raising queries once within 15 days and deciding claims within 30 days of receiving all documents).",
-        s5Kicker: "Ideal Time Required",
-        s5Title: "Ideal Target Timelines Across Process Stages",
-        s5Lead: "Target turnaround windows for our work—actual closure duration also depends on insurer/TPA/forum response cycles.",
-        s5T1: "1–2 Days",
-        s5H1: "Preliminary Check",
-        s5B1: "Initial review of rejection/deduction and key records once shared.",
-        s5T2: "1–3 Days",
-        s5H2: "Onboarding & NOA",
-        s5B2: "Authorization-cum-NOA completion and CC/case file setup.",
-        s5T3: "2–5 Days",
-        s5H3: "Audit & Draft",
-        s5B3: "Clinical/billing review and structured representation drafting.",
-        s5T4: "Forum-Dependent",
-        s5H4: "Escalation & Closure",
-        s5B4: "Insurer/GRO/Ombudsman follow-ups until decision or settlement.",
-        s6Kicker: "Fee & Referral Structure",
-        s6Title: "Clear Case Fee & Agent Referral / Commission Terms",
-        s6Lead: "Simple, transparent split on case fee and success fee—with the ₹3,000 fee as a completely non-refundable advance and clear steps for what you do.",
-        s6C1Head: "Case Fee & Success Commission Split",
-        s6C1P1: "<strong>Complimentary Preliminary Check:</strong> Initial feasibility check before onboarding",
-        s6C1P2: "<strong>₹3,000 Case Fee (Completely Non-Refundable Advance):</strong> ₹1,000 goes to you as Referral Commission (₹2,000 with RB Consultancy); advance is completely non-refundable",
-        s6C1P3: "<strong>12% Recovery Success Fee:</strong> 2% is your Success Commission on recovered amount (10% with RB Consultancy; no fee details inside authorization letters)",
-        s6C2Head: "What You Have To Do (Agent / Advisor)",
-        s6C2P1: "Refer the client once free audit is done and client is ready to go with us and pays our ₹3,000 completely non-refundable advance fee—you get your ₹1,000 immediately",
-        s6C2P2: "Same on success fee: collect the security cheque from client in our name (2% is your commission)",
-        s6C2P3: "Rest of the audit, drafting, follow-up & escalation work is done by us (Facilitator Only; document/legal liabilities rest on client & issuing authorities)",
-        s7Kicker: "Value for Agents & Advisors",
-        s7Title: "Why Insurance Advisors Partner With RB Consultancy",
-        s7Lead: "Keep your client relationship strong while offloading complex medical/billing audits and escalation follow-ups.",
-        s7C1Head: "Instant ₹1,000 + 2% Share",
-        s7C1Body: "Earn ₹1,000 immediately when the client pays the ₹3,000 completely non-refundable advance fee, plus 2% out of the 12% success fee when recovered.",
-        s7C2Head: "Technical Depth",
-        s7C2Body: "15+ years of hospital, pharmacy, billing, and claim experience translating medical charts into clear arguments.",
-        s7C3Head: "Zero Role Conflict",
-        s7C3Body: "We act strictly as a Facilitator Only—supporting case resolution without competing with your advisory role.",
-        s8Kicker: "Next Steps",
-        s8Title: "Start With a Preliminary File Review",
-        s8Lead: "Share the rejection/deduction letter, policy details, and key medical/billing records to begin.",
-        s8ContactBody: "<strong>Phone / WhatsApp:</strong> +91 93255 64770<br /><strong>Official Email (Keep in CC):</strong> rbconsultancyjalgaon@gmail.com<br /><strong>Service Mode:</strong> Onsite &amp; Digital / Remote (Pan-India)",
-        s8NoteHead: "Facilitator Note",
-        s8NoteBody: "Facilitator Only. All document, legal, and financial liabilities rest solely on the client and document-issuing authorities."
+        subTitle: "Health Insurance Claim",
+        hubBtn: "← Hub",
+        prev: "← Prev",
+        next: "Next →",
+        done: "Done ✓",
+        s1Kicker: "What We Do",
+        s1Head: "Helping Recover Rejected & Stuck Health Claims",
+        s1Talk: "Simply put, when a client's health insurance claim gets rejected, short-settled, or held up, we help recover it and facilitate the case properly.",
+        s2Kicker: "Rejections & Process",
+        s2Head: "Why Claims Get Rejected & How Our Process Works",
+        s2Talk: "Claims often get rejected over misrepresentation of facts, saying treatment can be treated on OPD basis, fraud allegations, or vague wording that does not disclose actual facts. Here is how we take the case forward:",
+        s2P1: "Free preliminary check of the file and rejection/deduction details.",
+        s2P2: "Clinical and billing record audit against policy terms.",
+        s2P3: "Structured representation and step-by-step escalation.",
+        s2P4: "Follow-up through resolution (ideal time depends on case and response cycles).",
+        s3Kicker: "Fees, Payment & Agent Referral",
+        s3Head: "Fees, Payment & Agent Referral Split",
+        s3Talk: "Let's keep the money part completely clear—the ₹3,000 fee is a completely non-refundable advance, out of which ₹1,000 is your immediate referral commission; on the 12% recovery success fee, 2% is your success commission (we collect a security cheque in our name for that), and we handle the rest of the work.",
+        s4Kicker: "Closing Note",
+        s4Head: "One Practical Tip Before We Start",
+        s4Talk: "Incomplete or unclear facts weaken a claim—so let's move ahead with accurate records and clear facts, and share the claim papers for a free preliminary check."
       },
       hi: {
-        deckSub: "डेक 1 / 3 • हेल्थ क्लेम रिकवरी व एस्केलेशन",
-        prevLabel: "← पिछला",
-        nextLabel: "अगला →",
-        doneLabel: "पूर्ण ✓",
-        counterFmt: (cur, tot) => `स्लाइड ${cur} / ${tot}`,
-        s1Kicker: "हेल्थ क्लेम रिकवरी • एडवाइजर्स, एजेंट्स व पॉलिसीधारक",
-        s1Title: '<span class="gradient-text">रिजेक्ट व कम सेटल</span> हेल्थ क्लेम्स को व्यवस्थित रिकवरी में बदलना',
-        s1Lead: "क्लेम ऑडिट, रिप्रेजेंटेशन व एस्केलेशन सहायता—<strong>ऑनसाइट</strong> और <strong>डिजिटल / रिमोट (पैन-इंडिया)</strong> माध्यम से, केवल फैसिलिटेटर के रूप में।",
-        s1BannerHead: "यह प्रेजेंटेशन किसके लिए है",
-        s1BannerBody: "कठिन क्लेम्स में क्लाइंट का भरोसा बनाए रखने वाले बीमा एजेंट व एडवाइजर्स, और रिजेक्शन, भारी बिल कटौती या भुगतान देरी से जूझ रहे पॉलिसीधारक व परिवार।",
-        s1ReachLabel: "सेवा क्षेत्र",
-        s1ReachVal: "ऑनसाइट व डिजिटल / रिमोट (पैन-इंडिया)",
-        s1RuleLabel: "नियम संरेखण",
-        s1RuleVal: "IRDAI (PPHI) Regulations, 2024",
-        s2Kicker: "क्लेम क्यों अटकते हैं",
-        s2Title: "रिजेक्शन व कटौती के प्रमुख कारण",
-        s2Lead: "कागजात की कमी, मेडिकल व बिलिंग में फर्क या पॉलिसी की वजह से कई सही क्लेम भी रिजेक्ट या कम सेटल हो जाते हैं।",
-        s2Card1Head: "पूरा क्लेम रिजेक्ट होने के कारण",
-        s2C1P1: "तथ्यों की गलत जानकारी (Misrepresentation of facts) या PED / वेटिंग पीरियड का मुद्दा",
-        s2C1P2: "फ्रॉड का आरोप (Fraud allegation) या भर्ती जरूरी नहीं होने का मुद्दा",
-        s2C1P3: "ऐसे शब्द जिससे असली तथ्य साफ नहीं होते (does not disclose actual facts)",
-        s2Card2Head: "कम सेटलमेंट, OPD व बिल कटौती",
-        s2C2P1: 'यह कहना कि इलाज "OPD आधार पर हो सकता था" (can be treated on OPD basis)',
-        s2C2P2: "रूम रेंट, को-पे, सब-लिमिट या कंज्यूमेबल्स की कटौती",
-        s2C2P3: "बिना साफ वजह के बिल कटौती या कैश पेमेंट का मुद्दा",
-        s3Kicker: "ऑडिट व केस तैयारी",
-        s3Title: "आगे बढ़ाने से पहले हम फाइल कैसे चेक करते हैं",
-        s3Lead: "हम मेडिकल कागजात और बिल को पॉलिसी नियमों के हिसाब से क्रम में रखकर मजबूत केस बनाते हैं।",
-        s3C1Head: "1. मेडिकल रिकॉर्ड चेक",
-        s3C1Body: "एडमिशन नोट, इनडोर केस पेपर (ICP), चार्ट, डिस्चार्ज समरी और रिपोर्ट्स की जांच।",
-        s3C2Head: "2. बिल व कटौती चेक",
-        s3C2Body: "रूम, प्रोसीजर, दवा/कंज्यूमेबल्स और पेमेंट रसीद का TPA कटौती शीट से मिलान।",
-        s3C3Head: "3. पॉलिसी व IRDAI नियम",
-        s3C3Body: "पॉलिसी शर्तों और IRDAI (Protection of Policyholders' Interests) Regulations, 2024 के अनुसार बाजू रखना।",
-        s4Kicker: "आगे की प्रक्रिया",
-        s4Title: "रिकंसीडरेशन से ओंबड्समन तक व्यवस्थित काम",
-        s4Lead: "हर कदम सबूत और रिकॉर्ड के साथ उठाया जाता है और CC में ईमेल रखी जाती है।",
-        s4C1Head: "कंपनी में पुनर्विचार व GRO",
-        s4C1Body: "मेडिकल व बिल स्पष्टीकरण के साथ रिकंसीडरेशन अर्जी और बात न बने तो GRO (Grievance Redressal Officer) को भेजना।",
-        s4C2Head: "बीमा ओंबड्समन व फॉलो-अप",
-        s4C2Body: "पात्र केस में ओंबड्समन शिकायत की तैयारी व फॉलो-अप, और rbconsultancyjalgaon@gmail.com को CC में रखना।",
-        s4Note: "IRDAI (PPHI) Regulations, 2024 के अनुसार बीमा कंपनियों के लिए समयसीमा तय है (सभी कागज मिलने के बाद 15 दिन में क्वेरी व 30 दिन में फैसला)।",
-        s5Kicker: "अपेक्षित आदर्श समय",
-        s5Title: "हर काम के लिए आदर्श समय",
-        s5Lead: "हमारे काम का संभावित समय—अंतिम फैसला बीमा कंपनी, TPA या ओंबड्समन के जवाब पर निर्भर करता है।",
-        s5T1: "1–2 दिन",
-        s5H1: "फ्री प्राथमिक जांच",
-        s5B1: "रिजेक्शन/कटौती पत्र व मुख्य कागजात मिलने पर शुरुआती जांच।",
-        s5T2: "1–3 दिन",
-        s5H2: "ऑनबोर्डिंग व NOA",
-        s5B2: "Authorization-cum-NOA व केस/CC सेटअप।",
-        s5T3: "2–5 दिन",
-        s5H3: "ऑडिट व ड्राफ्ट",
-        s5B3: "मेडिकल/बिल ऑडिट और रिप्रेजेंटेशन तैयार करना।",
-        s5T4: "फोरम अनुसार",
-        s5H4: "फॉलो-अप व निपटारा",
-        s5B4: "कंपनी / GRO / ओंबड्समन फॉलो-अप से सेटलमेंट तक।",
-        s6Kicker: "फीस व कमीशन हिस्सा",
-        s6Title: "₹3,000 नॉन-रिफंडेबल एडवांस, 12% सक्सेस फी व आपका कमीशन",
-        s6Lead: "बिल्कुल सीधा हिसाब—₹3,000 फीस पूरी तरह नॉन-रिफंडेबल एडवांस है, उसमें आपका हिस्सा और आपको क्या करना है।",
-        s6C1Head: "फीस व सक्सेस कमीशन का हिसाब",
-        s6C1P1: "<strong>फ्री प्राथमिक जांच:</strong> केस लेने से पहले शुरुआती जांच फ्री",
-        s6C1P2: "<strong>₹3,000 केस फीस (पूरी तरह नॉन-रिफंडेबल एडवांस):</strong> ₹1,000 आपका रेफरल कमीशन (₹2,000 RB Consultancy का); एडवांस फीस पूरी तरह नॉन-रिफंडेबल है",
-        s6C1P3: "<strong>12% सक्सेस फी में से:</strong> 2% आपका सक्सेस कमीशन रिकवर रकम पर (10% RB Consultancy का; ऑथराइजेशन पत्र में फीस नहीं लिखी जाती)",
-        s6C2Head: "आपको क्या करना है (एजेंट / एडवाइजर)",
-        s6C2P1: "फ्री ऑडिट के बाद क्लाइंट तैयार हो और ₹3,000 (पूरी तरह नॉन-रिफंडेबल एडवांस) फीस दे दे, तो क्लाइंट हमें रेफर करें—आपको ₹1,000 तुरंत मिलेगा",
-        s6C2P2: "सक्सेस फी के लिए क्लाइंट से हमारे नाम का सिक्योरिटी चेक लें (उसमें 2% आपका कमीशन रहेगा)",
-        s6C2P3: "बाकी पूरा ऑडिट, ड्राफ्टिंग, फॉलो-अप व एस्केलेशन का काम हम करेंगे (केवल फैसिलिटेटर; कागजात व कानूनी जिम्मेदारी क्लाइंट व जारी करने वाली संस्था की)",
-        s7Kicker: "एजेंट्स व एडवाइजर्स को फायदा",
-        s7Title: "हमारे साथ जुड़ने का आपको क्या फायदा है",
-        s7Lead: "क्लाइंट से आपका रिश्ता मजबूत बना रहता है और सिरदर्दी वाला काम हम संभालते हैं।",
-        s7C1Head: "तुरंत ₹1,000 + 2% कमीशन",
-        s7C1Body: "₹3,000 नॉन-रिफंडेबल एडवांस फीस आते ही ₹1,000 तुरंत और क्लेम रिकवर होने पर 12% में से 2% आपका कमीशन।",
-        s7C2Head: "15+ साल का अनुभव",
-        s7C2Body: "हॉस्पिटल, फार्मसी, बिलिंग व क्लेम के 15+ साल के अनुभव से मजबूत केस बनता है।",
-        s7C3Head: "काम में कोई टकराव नहीं",
-        s7C3Body: "हम केवल फैसिलिटेटर हैं, आपकी पॉलिसी व एडवाइजरी से कोई दखल नहीं।",
-        s8Kicker: "अगला कदम",
-        s8Title: "फ्री प्राथमिक जांच से शुरुआत करें",
-        s8Lead: "शुरुआत के लिए रिजेक्शन/कटौती पत्र, पॉलिसी कॉपी और मुख्य मेडिकल/बिल कागजात भेजें।",
-        s8ContactBody: "<strong>फोन / WhatsApp:</strong> +91 93255 64770<br /><strong>आधिकारिक ईमेल (CC में रखें):</strong> rbconsultancyjalgaon@gmail.com<br /><strong>सेवा माध्यम:</strong> ऑनसाइट व डिजिटल / रिमोट (पैन-इंडिया)",
-        s8NoteHead: "फैसिलिटेटर नोट",
-        s8NoteBody: "केवल फैसिलिटेटर। सभी दस्तावेजी, कानूनी और वित्तीय दायित्व केवल क्लाइंट और दस्तावेज जारी करने वाले प्राधिकारियों पर रहेंगे।"
+        subTitle: "हेल्थ इंश्योरेंस क्लेम",
+        hubBtn: "← हब",
+        prev: "← पिछला",
+        next: "अगला →",
+        done: "पूर्ण ✓",
+        s1Kicker: "हम क्या करते हैं",
+        s1Head: "रिजेक्ट व अटके हेल्थ क्लेम रिकवर कराने में मदद",
+        s1Talk: "सीधी बात यह है कि जब किसी क्लाइंट का हेल्थ क्लेम रिजेक्ट हो जाए, कम पैसा मिले या कहीं अटक जाए, तो उसे रिकवर कराने में हम क्लाइंट की मदद करते हैं और केस फैसिलिटेट करते हैं।",
+        s2Kicker: "रिजेक्शन के कारण व प्रोसेस",
+        s2Head: "क्लेम क्यों रिजेक्ट होते हैं और हमारी प्रोसेस कैसी होती है",
+        s2Talk: "अक्सर क्लेम इसलिए रिजेक्ट होते हैं क्योंकि तथ्यों की गलत प्रस्तुति (misrepresentation of facts), इलाज OPD आधार पर हो सकने की बात, फ्रॉड के आरोप, या ऐसे शब्द लिखे जाते हैं जिनसे असली तथ्य साफ नहीं होते। आगे हम इस तरह काम करते हैं:",
+        s2P1: "फाइल व रिजेक्शन/कटौती की फ्री प्राथमिक जांच।",
+        s2P2: "पॉलिसी के हिसाब से मेडिकल व बिल कागजात का ऑडिट।",
+        s2P3: "ठोस रिप्रेजेंटेशन और क्रमवार एस्केलेशन।",
+        s2P4: "निपटारे तक फॉलो-अप (आदर्श समय केस और जवाब मिलने की रफ्तार पर निर्भर करता है)।",
+        s3Kicker: "फीस, पेमेंट व एजेंट रेफरल",
+        s3Head: "फीस, पेमेंट और एजेंट रेफरल का हिसाब",
+        s3Talk: "पैसे का हिसाब बिल्कुल सीधा रखिए—₹3,000 पूरी तरह नॉन-रिफंडेबल एडवांस है, जिसमें से ₹1,000 आपका तुरंत रेफरल कमीशन है; और 12% रिकवरी सक्सेस फी में से 2% आपका सक्सेस कमीशन है (जिसके लिए हमारे नाम का सिक्योरिटी चेक लिया जाता है), बाकी पूरा काम हम करते हैं।",
+        s4Kicker: "अंतिम सुझाव",
+        s4Head: "शुरुआत से पहले मेरी एक सलाह",
+        s4Talk: "अधूरी या उलझी हुई बात से केस कमज़ोर होता है—इसलिए सही कागजात और साफ़ तथ्यों के साथ आगे बढ़ें, और पहली जांच के लिए फाइल साझा करें।"
       },
       mr: {
-        deckSub: "डेक १ / ३ • हेल्थ क्लेम रिकव्हरी व एस्केलेशन",
-        prevLabel: "← मागील",
-        nextLabel: "पुढील →",
-        doneLabel: "पूर्ण ✓",
-        counterFmt: (cur, tot) => `स्लाइड ${cur} / ${tot}`,
-        s1Kicker: "हेल्थ क्लेम रिकव्हरी • ॲडव्हायझर्स, एजंट्स व पॉलिसीधारक",
-        s1Title: '<span class="gradient-text">नाकारलेले व कमी सेटल</span> हेल्थ क्लेम्स नियोजनबद्ध रिकव्हरीत रूपांतरित करणे',
-        s1Lead: "क्लेम ऑडिट, बाजू मांडणी व एस्केलेशन सहाय्य—<strong>ऑनसाईट</strong> व <strong>डिजिटल / रिमोट (पॅन-इंडिया)</strong>, केवळ फॅसिलिटेटर म्हणून.",
-        s1BannerHead: "हे प्रेझेंटेशन कोणासाठी आहे",
-        s1BannerBody: "अवघड क्लेम्समध्ये क्लायंटचा विश्वास टिकवणारे विमा एजंट व ॲडव्हायझर्स, तसेच रिजेक्शन, मोठी बिल कपात किंवा पेमेंट विलंबाचा सामना करणारे पॉलिसीधारक व कुटुंबे.",
-        s1ReachLabel: "सेवा व्याप्ती",
-        s1ReachVal: "ऑनसाईट व डिजिटल / रिमोट (पॅन-इंडिया)",
-        s1RuleLabel: "नियम सुसंगतता",
-        s1RuleVal: "IRDAI (PPHI) Regulations, 2024",
-        s2Kicker: "क्लेम का अडकतात",
-        s2Title: "रिजेक्शन व कपातीची प्रमुख कारणे",
-        s2Lead: "कागदपत्रांची कमतरता, वैद्यकीय व बिलातील फरक किंवा पॉलिसी शंकांमुळे अनेक पात्र क्लेम नाकारले जातात किंवा कापले जातात.",
-        s2Card1Head: "पूर्ण क्लेम नाकारण्याची कारणे",
-        s2C1P1: "तथ्यांची चुकीची मांडणी (Misrepresentation of facts) किंवा PED / वेटिंग पिरियड आक्षेप",
-        s2C1P2: "फ्रॉडचा आरोप (Fraud allegation) किंवा ॲडमिशन गरजेबद्दल शंका",
-        s2C1P3: "अस्पष्ट शब्द ज्यातून खरी वस्तुस्थिती स्पष्ट होत नाही (does not disclose actual facts)",
-        s2Card2Head: "कमी सेटलमेंट, OPD व बिल कपात",
-        s2C2P1: '"उपचार OPD वर होऊ शकला असता" असा आक्षेप (can be treated on OPD basis)',
-        s2C2P2: "रूम रेंट, को-पे, सब-लिमिट किंवा कन्झ्युमेबल्सची कपात",
-        s2C2P3: "अस्पष्ट टॅरिफ कपात किंवा रोख पेमेंटवरील आक्षेप",
-        s3Kicker: "ऑडिट व केस उभारणी",
-        s3Title: "पुढे जाण्यापूर्वी आम्ही प्रत्येक फाईल कशी तपासतो",
-        s3Lead: "वैद्यकीय कागदपत्रे व बिल पॉलिसी अटींशी जोडून आम्ही स्पष्ट व क्रमबद्ध केस तयार करतो.",
-        s3C1Head: "१. मेडिकल रेकॉर्ड तपासणी",
-        s3C1Body: "ॲडमिशन नोट्स, इनडोअर केस पेपर्स (ICP), चार्ट्स, डिस्चार्ज समरी आणि रिपोर्ट्सची तपासणी.",
-        s3C2Head: "२. बिल व कपात तपासणी",
-        s3C2Body: "रूम, प्रोसीजर, औषधे/कन्झ्युमेबल्स व पेमेंट पावत्यांचा TPA कपात पत्रकाशी ताळमेळ.",
-        s3C3Head: "३. पॉलिसी व IRDAI नियम",
-        s3C3Body: "पॉलिसी अटी आणि IRDAI (Protection of Policyholders' Interests) Regulations, 2024 नुसार बाजू मांडणे.",
-        s4Kicker: "पुढील कार्यवाही",
-        s4Title: "पुनर्विचारापासून ओंबड्समनपर्यंत सुव्यवस्थित काम",
-        s4Lead: "प्रत्येक टप्प्यावर पुराव्यानिशी पाऊल उचलले जाते आणि CC मध्ये ईमेल नोंद ठेवली जाते.",
-        s4C1Head: "कंपनीत पुनर्विचार व GRO",
-        s4C1Body: "वैद्यकीय व बिल स्पष्टीकरणासह पुनर्विचार अर्ज आणि मार्ग न निघाल्यास GRO (Grievance Redressal Officer) कडे पाठपुरावा.",
-        s4C2Head: "विमा ओंबड्समन व पाठपुरावा",
-        s4C2Body: "पात्र प्रकरणांत ओंबड्समन तक्रार तयारी व पाठपुरावा, आणि rbconsultancyjalgaon@gmail.com ला CC मध्ये ठेवणे.",
-        s4Note: "IRDAI (PPHI) Regulations, 2024 नुसार विमा कंपन्यांसाठी वेळमर्यादा लागू असते (सर्व कागदपत्रे मिळाल्यावर १५ दिवसांत क्वेरी व ३० दिवसांत निर्णय).",
-        s5Kicker: "अपेक्षित आदर्श वेळ",
-        s5Title: "प्रत्येक टप्प्यासाठी आदर्श वेळ",
-        s5Lead: "आमच्या कामाचा संभाव्य कालावधी—अंतिम निकाल विमा कंपनी, TPA किंवा ओंबड्समनच्या उत्तरावर अवलंबून असतो.",
-        s5T1: "१–२ दिवस",
-        s5H1: "फ्री प्राथमिक तपासणी",
-        s5B1: "रिजेक्शन/कपात पत्र व मुख्य कागदपत्रे मिळाल्यावर प्राथमिक पाहणी.",
-        s5T2: "१–३ दिवस",
-        s5H2: "ऑनबोर्डिंग व NOA",
-        s5B2: "Authorization-cum-NOA पूर्तता व केस/CC सेटअप.",
-        s5T3: "२–५ दिवस",
-        s5H3: "ऑडिट व मसुदा",
-        s5B3: "मेडिकल/बिल ऑडिट व रिप्रेजेंटेशन तयार करणे.",
-        s5T4: "मंचानुसार",
-        s5H4: "पाठपुरावा व निकाल",
-        s5B4: "कंपनी / GRO / ओंबड्समन पाठपुरावा ते अंतिम निकाल.",
-        s6Kicker: "फी व कमिशन हिस्सा",
-        s6Title: "₹3,000 नॉन-रिफंडेबल ॲडव्हान्स, १२% सक्सेस फी व तुमचा कमिशन",
-        s6Lead: "अगदी सोपा व स्पष्ट हिशेब—₹3,000 फी पूर्णपणे नॉन-रिफंडेबल ॲडव्हान्स आहे, त्यातला तुमचा वाटा आणि तुम्हाला नेमके काय करायचे आहे.",
-        s6C1Head: "केस फी व सक्सेस कमिशनचा वाटा",
-        s6C1P1: "<strong>मोफत प्राथमिक तपासणी:</strong> केस घेण्यापूर्वी सुरुवातीची पाहणी मोफत",
-        s6C1P2: "<strong>₹3,000 केस फी (पूर्णपणे नॉन-रिफंडेबल ॲडव्हान्स):</strong> ₹1,000 तुमचे रेफरल कमिशन (₹2,000 RB Consultancy चे); ॲडव्हान्स फी पूर्णपणे नॉन-रिफंडेबल आहे",
-        s6C1P3: "<strong>१२% सक्सेस फीमधून:</strong> २% तुमचे सक्सेस कमिशन रिकव्हर रकमेवर (१०% RB Consultancy चे; ऑथराइजेशन पत्रात फी तपशील लिहिला जात नाही)",
-        s6C2Head: "तुम्हाला काय करायचे आहे (एजंट / ॲडव्हायझर)",
-        s6C2P1: "फ्री ऑडिट झाल्यावर क्लायंट तयार असेल आणि ₹3,000 (पूर्णपणे नॉन-रिफंडेबल ॲडव्हान्स) फी देईल तेव्हा क्लायंट आमच्याकडे रेफर करा—तुम्हाला ₹1,000 लगेच मिळतील",
-        s6C2P2: "सक्सेस फीसाठी क्लायंटकडून आमच्या नावाचा सिक्योरिटी चेक घ्या (त्यात २% तुमचे कमिशन राहील)",
-        s6C2P3: "बाकी सर्व ऑडिट, ड्राफ्टिंग, फॉलो-अप व एस्केलेशनचे काम आम्ही करू (केवळ फॅसिलिटेटर; कागदपत्रे व कायदेशीर जबाबदारी क्लायंट व जारी करणाऱ्या संस्थेची)",
-        s7Kicker: "एजंट्स व ॲडव्हायझर्सना फायदा",
-        s7Title: "आमच्यासोबत काम करण्याचा फायदा",
-        s7Lead: "क्लायंटशी तुमचे नाते घट्ट राहते आणि कागदपत्रे व पाठपुराव्याचे काम आम्ही सांभाळतो.",
-        s7C1Head: "लगेच ₹1,000 + २% कमिशन",
-        s7C1Body: "₹3,000 नॉन-रिफंडेबल ॲडव्हान्स फी आल्यावर ₹1,000 लगेच आणि क्लेम रिकव्हर झाल्यावर १२% मधून २% तुमचा वाटा.",
-        s7C2Head: "१५+ वर्षांचा अनुभव",
-        s7C2Body: "हॉस्पिटल, फार्मसी, बिलिंग व क्लेमच्या १५+ वर्षांच्या अनुभवातून मजबूत बाजू मांडली जाते.",
-        s7C3Head: "कामात कोणताही हस्तक्षेप नाही",
-        s7C3Body: "आम्ही केवळ फॅसिलिटेटर आहोत, तुमच्या सल्लागार कामात कोणताही अडथळा नाही.",
-        s8Kicker: "पुढील पाऊल",
-        s8Title: "फ्री प्राथमिक तपासणीपासून सुरुवात करा",
-        s8Lead: "सुरुवातीसाठी रिजेक्शन/कपात पत्र, पॉलिसी प्रत आणि मुख्य मेडिकल/बिल कागदपत्रे पाठवा.",
-        s8ContactBody: "<strong>फोन / WhatsApp:</strong> +91 93255 64770<br /><strong>अधिकृत ईमेल (CC मध्ये ठेवा):</strong> rbconsultancyjalgaon@gmail.com<br /><strong>सेवा माध्यम:</strong> ऑनसाईट व डिजिटल / रिमोट (पॅन-इंडिया)",
-        s8NoteHead: "फॅसिलिटेटर सूचना",
-        s8NoteBody: "केवळ फॅसिलिटेटर. सर्व कागदपत्री, कायदेशीर आणि आर्थिक जबाबदाऱ्या केवळ क्लायंट आणि कागदपत्रे जारी करणाऱ्या प्राधिकारियोंवर राहतील."
+        subTitle: "हेल्थ इन्शुरन्स क्लेम",
+        hubBtn: "← हब",
+        prev: "← मागील",
+        next: "पुढील →",
+        done: "पूर्ण ✓",
+        s1Kicker: "आम्ही काय करतो",
+        s1Head: "नाकारलेले व अडकलेले हेल्थ क्लेम रिकव्हर करण्यात मदत",
+        s1Talk: "सरळ सांगायचे तर, क्लायंटचा हेल्थ क्लेम रिजेक्ट झाला, कमी आला किंवा अडकला, तर तो रिकव्हर करण्यात आम्ही क्लायंटला मदत करतो आणि काम फॅसिलिटेट करतो.",
+        s2Kicker: "रिजेक्शनची कारणे व प्रोसेस",
+        s2Head: "क्लेम का रिजेक्ट होतात आणि आमची प्रोसेस कशी असते",
+        s2Talk: "तथ्यांची चुकीची मांडणी (misrepresentation of facts), उपचार OPD वर होऊ शकला असता असे म्हणणे, फ्रॉडचे आरोप, किंवा खरे तथ्य स्पष्ट न करणारे शब्द यामुळे क्लेम नाकारले जातात. पुढे आम्ही अशी प्रोसेस करतो:",
+        s2P1: "फाईल व रिजेक्शन/कपातीची फ्री प्राथमिक तपासणी.",
+        s2P2: "पॉलिसी अटींनुसार मेडिकल व बिल कागदपत्रांचे ऑडिट.",
+        s2P3: "ठोस बाजू मांडणी आणि टप्प्याटप्प्याने एस्केलेशन.",
+        s2P4: "निकालापर्यंत पाठपुरावा (आदर्श वेळ केस व उत्तरांच्या गतीवर अवलंबून असतो).",
+        s3Kicker: "फी, पेमेंट व एजंट रेफरल",
+        s3Head: "फी, पेमेंट आणि एजंट रेफरलचा हिशेब",
+        s3Talk: "हिशेब अगदी स्पष्ट आहे—₹3,000 पूर्णपणे नॉन-रिफंडेबल ॲडव्हान्स आहे, त्यातून ₹1,000 तुमचे लगेच रेफरल कमिशन; आणि १२% रिकव्हरी सक्सेस फीमधून २% तुमचे सक्सेस कमिशन (त्यासाठी आमच्या नावाचा सिक्योरिटी चेक घेतला जातो), बाकी सर्व काम आम्ही करतो.",
+        s4Kicker: "शेवटचा सल्ला",
+        s4Head: "सुरुवात करण्यापूर्वी एक व्यावहारिक गोष्ट",
+        s4Talk: "अपूर्ण किंवा अस्पष्ट माहितीने केस कमकुवत होतो—म्हणून अचूक कागदपत्रे आणि स्पष्ट तथ्यांसह पुढे चला, आणि पहिल्या तपासणीसाठी फाईल शेअर करा."
       }
     };
 
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const counterEl = document.getElementById("slideCounter");
-    const progressEl = document.getElementById("progressFill");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const dotsEl = document.getElementById("slideDots");
-
-    function renderDots() {
-      dotsEl.innerHTML = "";
-      slides.forEach((_, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "dot" + (idx === currentIndex ? " active" : "");
-        btn.setAttribute("aria-label", "Go to slide " + (idx + 1));
-        btn.onclick = () => showSlide(idx);
-        dotsEl.appendChild(btn);
-      });
-    }
-
-    function updateControls() {
-      const dict = TRANSLATIONS[currentLang];
-      counterEl.textContent = dict.counterFmt(currentIndex + 1, slides.length);
-      progressEl.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
-      prevBtn.textContent = dict.prevLabel;
-      prevBtn.disabled = currentIndex === 0;
-      nextBtn.textContent = currentIndex === slides.length - 1 ? dict.doneLabel : dict.nextLabel;
-      nextBtn.disabled = currentIndex === slides.length - 1;
-    }
-
-    function showSlide(index) {
-      if (index < 0 || index >= slides.length) return;
-      slides[currentIndex].classList.remove("active");
-      currentIndex = index;
-      slides[currentIndex].classList.add("active");
-      updateControls();
-      renderDots();
-    }
-
-    function changeSlide(step) {
-      showSlide(currentIndex + step);
-    }
-
-    function setLang(lang) {
-      currentLang = ["en", "hi", "mr"].includes(lang) ? lang : "en";
-      const dict = TRANSLATIONS[currentLang];
-      document.documentElement.lang = currentLang;
-      document.getElementById("btnEn").classList.toggle("active", currentLang === "en");
-      document.getElementById("btnHi").classList.toggle("active", currentLang === "hi");
-      document.getElementById("btnMr").classList.toggle("active", currentLang === "mr");
-
+    function render() {
+      const d = I18N[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnHi").classList.toggle("active", lang === "hi");
+      document.getElementById("btnMr").classList.toggle("active", lang === "mr");
       document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) {
-          el.innerHTML = dict[key];
-        }
+        const k = el.getAttribute("data-i18n");
+        if (d[k] !== undefined) el.textContent = d[k];
       });
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      document.getElementById("counter").textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById("progress").style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById("prevBtn").textContent = d.prev;
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("nextBtn").textContent = idx === slides.length - 1 ? d.done : d.next;
+      document.getElementById("nextBtn").disabled = idx === slides.length - 1;
+    }
 
-      updateControls();
+    function move(step) {
+      const nextIdx = idx + step;
+      if (nextIdx >= 0 && nextIdx < slides.length) {
+        idx = nextIdx;
+        render();
+      }
+    }
+
+    function setLang(newLang) {
+      lang = I18N[newLang] ? newLang : "en";
+      render();
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") changeSlide(1);
-      if (e.key === "ArrowLeft") changeSlide(-1);
+      if (e.key === "ArrowRight") move(1);
+      if (e.key === "ArrowLeft") move(-1);
     });
 
-    renderDots();
-    updateControls();
+    render();
   </script>
 </body>
 </html>
