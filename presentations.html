@@ -1,14 +1,459 @@
-with open("rb_consultancy_presentation_rbc_circle.html", "r", encoding="utf-8") as f:
-    html = f.read()
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RB Consultancy — Executive Presentation Deck</title>
+<style>
+  :root {
+    --navy: #0a1f36;
+    --navy-2: #133457;
+    --cyan: #3898ec;
+    --sky: #6eb2f7;
+    --gold: #c9a043;
+    --gold-light: #f6ecd4;
+    --teal: #0b6e6e;
+    --teal-soft: #e6f4f4;
+    --bg: #e7edf4;
+    --card: #ffffff;
+    --text: #182230;
+    --muted: #526071;
+    --border: #d7e0ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
 
-# Replace header brand block to match the exact dark-navy circle with cyan/light-blue border + white "RBC" + tagline "Clear Claim | Secure Cash Flow"
-old_brand_start = '<div class="brand" onclick="openTrack(\'intro\', 0)">'
-old_brand_end = '    <div class="controls">'
-b_start = html.find(old_brand_start)
-b_end = html.find(old_brand_end)
+  /* Top Control Bar */
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-text h1 {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+    color: #ffffff;
+  }
+  .brand-text span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--sky);
+    display: block;
+    letter-spacing: 0.2px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lang-switch {
+    display: flex;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .btn-top {
+    border: 1px solid rgba(255,255,255,0.32);
+    background: transparent;
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn-top:hover { background: rgba(255,255,255,0.12); }
 
-new_brand = '''<div class="brand" onclick="openTrack('intro', 0)">
-    <div style="width:44px; height:44px; flex-shrink:0;">
+  /* Progress Strip */
+  .track-progress { height: 4px; background: #cbd5e1; width: 100%; }
+  .track-progress-fill { height: 100%; background: var(--cyan); width: 0%; transition: width 0.25s ease; }
+
+  /* Fixed 16:9 Stage for Projector & Tablet Consistency */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 20px 18px 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide {
+    width: 100%;
+    min-height: 540px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 40px;
+    box-shadow: 0 12px 36px rgba(10,31,54,0.10);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: fadeUp 0.22s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-header { margin-bottom: 18px; }
+  .eyebrow {
+    display: inline-block;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .slide-title {
+    font-size: 31px;
+    color: var(--navy);
+    font-weight: 800;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+  .slide-sub {
+    font-size: 15.5px;
+    color: var(--muted);
+    max-width: 820px;
+  }
+
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  /* High-Definition Vector Art Panels */
+  .visual-panel {
+    background: linear-gradient(145deg, #0a1f36 0%, #15395e 60%, #0d2b49 100%);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(10,31,54,0.2), inset 0 0 0 1px rgba(110,178,247,0.34);
+  }
+  .visual-panel.light {
+    background: linear-gradient(145deg, #f8fafc 0%, #edf3f9 100%);
+    color: var(--navy);
+    box-shadow: inset 0 0 0 1.5px var(--border);
+  }
+  .visual-panel svg {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .visual-cap {
+    font-size: 12px;
+    margin-top: 10px;
+    opacity: 0.9;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  /* Bullet Cards */
+  .clean-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .clean-list li {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 15px;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .bullet-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* About Cards */
+  .cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .info-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .info-card h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+  .info-card p { font-size: 13.5px; color: var(--muted); }
+
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .cred-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 13px 16px;
+  }
+  .cred-item strong { display: block; font-size: 13px; color: var(--navy); }
+  .cred-item span { font-size: 13px; color: var(--muted); }
+
+  /* Hub Grid */
+  .cards-5 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+  }
+  .hub-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 16px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 200px;
+  }
+  .hub-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 24px rgba(10,31,54,0.12);
+  }
+  .hub-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+  .hub-card h3 { font-size: 15.5px; color: var(--navy); line-height: 1.3; }
+  .hub-card p { font-size: 13px; color: var(--muted); flex: 1; }
+  .hub-cta { font-size: 12px; font-weight: 700; color: var(--teal); }
+
+  /* Fee Highlight */
+  .fee-hero {
+    background: linear-gradient(145deg, #fffdf7, #f9f0d8);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .fee-big {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .fee-sub { font-size: 15px; color: #6e5010; font-weight: 700; }
+  .fee-meta { margin-top: 14px; font-size: 14px; color: var(--text); line-height: 1.55; }
+
+  /* Punchy Closing Slide (Matches exact 16:9 slide height) */
+  .punchy-stage {
+    background: linear-gradient(135deg, #0a1f36 0%, #14365a 100%);
+    border-radius: 16px;
+    padding: 40px 32px;
+    color: #fff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 310px;
+    box-shadow: inset 0 0 0 1px rgba(110,178,247,0.35);
+  }
+  .punchy-quote {
+    font-size: 32px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.24;
+    max-width: 780px;
+    margin-bottom: 12px;
+  }
+  .punchy-sub {
+    font-size: 15.5px;
+    color: #d6e2ee;
+    max-width: 640px;
+    margin-bottom: 24px;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--navy-2); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 11px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Subtle Footer */
+  .slide-footer {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #e6ecf2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .slide-footer strong { color: var(--navy); }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 60;
+  }
+  .nav-btn {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .dots { display: flex; gap: 7px; align-items: center; }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    border: none;
+    cursor: pointer;
+  }
+  .dot.active { background: var(--cyan); transform: scale(1.3); }
+  .counter { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 8px; }
+
+  @media (max-width: 820px) {
+    .grid-2, .cards-3, .cred-grid { grid-template-columns: 1fr; }
+    .slide { padding: 22px; min-height: auto; }
+    .slide-title { font-size: 23px; }
+    .punchy-quote { font-size: 24px; }
+    .fee-big { font-size: 28px; }
+  }
+  @media print {
+    .topbar, .track-progress, .bottom-nav { display: none !important; }
+    main { padding: 0; max-width: 100%; }
+    .slide { box-shadow: none; border: none; min-height: 92vh; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" onclick="openTrack('intro', 0)" role="button" tabindex="0" aria-label="Go to Welcome Slide">
+    <div class="brand-logo">
       <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg" aria-label="RBC Logo">
         <defs>
           <radialGradient id="rbcDarkGrad" cx="45%" cy="35%" r="65%">
@@ -21,28 +466,38 @@ new_brand = '''<div class="brand" onclick="openTrack('intro', 0)">
       </svg>
     </div>
     <div class="brand-text">
-      <h1 style="font-size:17px; font-weight:800; color:#ffffff; letter-spacing:0.2px;">RB Consultancy</h1>
-      <span style="font-size:11.5px; font-weight:600; color:#6eb2f7; letter-spacing:0.2px;">Clear Claim | Secure Cash Flow</span>
+      <h1>RB Consultancy</h1>
+      <span>Clear Claim | Secure Cash Flow</span>
     </div>
   </div>
-  '''
+  <div class="controls">
+    <button class="btn-top" onclick="openTrack('intro', 2)" id="btn-hub">All Services</button>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('hi')" id="btn-hi">हिंदी</button>
+      <button class="lang-btn" onclick="setLang('mr')" id="btn-mr">मराठी</button>
+    </div>
+    <button class="btn-top" onclick="toggleFullscreen()" id="btn-fs">Full Screen</button>
+    <button class="btn-top" onclick="window.print()" id="btn-pdf">Save PDF</button>
+  </div>
+</header>
 
-if b_start != -1 and b_end != -1:
-    html = html[:b_start] + new_brand + html[b_end:]
-    print("Updated header brand to match image_92eb29.png style.")
-else:
-    print("Could not find brand block:", b_start, b_end)
+<div class="track-progress"><div class="track-progress-fill" id="progress-fill"></div></div>
 
-# Update the Welcome slide hero visual to also use the exact dark-navy RBC circle with light-blue ring
-old_g_start = 'greeting: `<svg viewBox="0 0 320 240"'
-old_g_end = '</svg>`,\n  who:'
-gs = html.find(old_g_start)
-ge = html.find(old_g_end)
+<main id="slide-root"></main>
 
-new_greeting_svg = '''greeting: `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+<nav class="bottom-nav">
+  <button class="nav-btn" id="prev-btn" onclick="prevSlide()">← Prev</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="next-btn" onclick="nextSlide()">Next →</button>
+</nav>
+
+<script>
+const SVGS = {
+  greeting: `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id="rbcHeroGrad" cx="45%" cy="35%" r="65%">
-        <stop offset="0%" stop-color="#1a488c"/>
+        <stop offset="0%" stop-color="#173f7a"/>
         <stop offset="100%" stop-color="#0b1f44"/>
       </radialGradient>
       <radialGradient id="ringGlow" cx="50%" cy="45%" r="55%">
@@ -54,18 +509,960 @@ new_greeting_svg = '''greeting: `<svg viewBox="0 0 320 240" xmlns="http://www.w3
     <circle cx="160" cy="104" r="82" fill="url(#ringGlow)"/>
     <circle cx="160" cy="104" r="56" fill="url(#rbcHeroGrad)" stroke="#3898ec" stroke-width="3.5"/>
     <text x="160" y="116" text-anchor="middle" fill="#ffffff" font-size="31" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1.2">RBC</text>
-    <text x="160" y="182" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="Arial, sans-serif" letter-spacing="1.2">RB Consultancy</text>
+    <text x="160" y="182" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Arial, sans-serif" letter-spacing="1">RB Consultancy</text>
     <text x="160" y="201" text-anchor="middle" fill="#6eb2f7" font-size="11.5" font-weight="600" font-family="Arial, sans-serif">Clear Claim | Secure Cash Flow</text>
-  </svg>`,\n  who:'''
+  </svg>`,
+  who: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+    <rect x="24" y="20" width="272" height="180" rx="18" fill="#ffffff" stroke="#d7e0ea" stroke-width="2"/>
+    <circle cx="116" cy="86" r="28" fill="#0a1f36"/>
+    <path d="M68 168 C68 134 164 134 164 168 Z" fill="#133457"/>
+    <circle cx="204" cy="92" r="22" fill="#3898ec"/>
+    <path d="M168 168 C168 140 240 140 240 168 Z" fill="#0b6e6e"/>
+    <rect x="52" y="168" width="216" height="8" rx="4" fill="#d7e0ea"/>
+    <circle cx="116" cy="86" r="10" fill="rgba(255,255,255,0.18)"/>
+  </svg>`,
+  work: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+    <rect x="24" y="18" width="272" height="184" rx="18" fill="#ffffff" stroke="#d7e0ea" stroke-width="2"/>
+    <rect x="48" y="42" width="224" height="36" rx="10" fill="#0a1f36"/>
+    <circle cx="70" cy="60" r="10" fill="#3898ec"/>
+    <text x="70" y="64" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">1</text>
+    <text x="92" y="65" fill="#fff" font-size="12" font-weight="700">DOCUMENT AUDIT</text>
+    <rect x="48" y="92" width="224" height="36" rx="10" fill="#133457"/>
+    <circle cx="70" cy="110" r="10" fill="#3898ec"/>
+    <text x="70" y="114" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">2</text>
+    <text x="92" y="115" fill="#fff" font-size="12" font-weight="700">STRUCTURED FILING</text>
+    <rect x="48" y="142" width="224" height="36" rx="10" fill="#0b6e6e"/>
+    <circle cx="70" cy="160" r="10" fill="#f6ecd4"/>
+    <text x="70" y="164" text-anchor="middle" fill="#0b6e6e" font-size="11" font-weight="900">3</text>
+    <text x="92" y="165" fill="#fff" font-size="12" font-weight="700">TRACKING &amp; CLOSURE</text>
+  </svg>`,
+  fee: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+    <rect x="28" y="20" width="264" height="180" rx="18" fill="#ffffff" stroke="#c9a043" stroke-width="2.5"/>
+    <circle cx="160" cy="96" r="46" fill="#f6ecd4" stroke="#c9a043" stroke-width="3.5"/>
+    <text x="160" y="112" text-anchor="middle" fill="#0a1f36" font-size="46" font-weight="900">₹</text>
+    <rect x="84" y="156" width="152" height="10" rx="5" fill="#0a1f36"/>
+    <rect x="114" y="174" width="92" height="8" rx="4" fill="#0b6e6e"/>
+  </svg>`
+};
 
-if gs != -1 and ge != -1:
-    html = html[:gs] + new_greeting_svg + html[ge + len(old_g_end):]
-    print("Updated welcome hero visual to match image_92eb29.png style.")
-else:
-    print("Could not find greeting block:", gs, ge)
+const DECK = {
+  en: {
+    ui: { all: "All Services", prev: "← Prev", next: "Next →", open: "Explore Service →", backHub: "← Back to All Services", fs: "Full Screen", pdf: "Save PDF" },
+    footerLeft: "Facilitator Only • Not an insurer, TPA, court advocate, or policy agent",
+    footerRight: "rbconsultancy.co.in • +91 93255 64770 • rbconsultancyjalgaon@gmail.com",
+    intro: [
+      {
+        eyebrow: "Welcome",
+        title: "Welcome to RB Consultancy",
+        sub: "A structured facilitation desk dedicated to health insurance claims, live cashless coordination, and MSME commercial recovery across North Maharashtra.",
+        svg: SVGS.greeting,
+        cap: "15+ Years • Healthcare RCM & Insurance Claim Audit",
+        bullets: [
+          "Free preliminary case assessment before engagement",
+          "End-to-end documentation discipline & audit accuracy",
+          "Responsive support across Jalgaon, Dhule & North Maharashtra"
+        ],
+        cta: "Next: About Us →"
+      },
+      {
+        eyebrow: "Institutional Profile",
+        title: "Legal Status, Mission, Vision & Credentials",
+        sub: "Grounded in healthcare revenue-cycle management, structured claim auditing, and regulatory escalation experience.",
+        type: "about",
+        cards: [
+          { t: "Mission", d: "Transform complex claim denials, cashless bottlenecks, and delayed MSME dues into structured, evidence-backed resolutions." },
+          { t: "Vision", d: "Be North Maharashtra's most reliable and transparent claim-audit and commercial recovery facilitation desk." },
+          { t: "Role & Governance", d: "Independent Facilitator Only (not an insurer, TPA, court advocate, or policy agent). Document genuineness rests with issuing authorities and clients." }
+        ],
+        creds: [
+          { k: "Udyam Registration", v: "UDYAM-MH-14-0183662 (MSME Registered)" },
+          { k: "Domain Expertise", v: "15+ Years in Healthcare RCM & Claim Auditing" },
+          { k: "Core Specialization", v: "Health Claims, Cashless Desk & MSME Recovery" },
+          { k: "Regulatory Frameworks", v: "IRDAI PPHI 2024 & MSMED Act 2006" }
+        ]
+      },
+      {
+        eyebrow: "Service Portfolio",
+        title: "Select a Service to Begin",
+        sub: "Choose any track below to open its dedicated executive slides.",
+        type: "hub",
+        items: [
+          { id: "fresh", n: "01", t: "Fresh Resubmission & Reimbursement", d: "Pre-submission audit of billing, clinical, policy, and related records." },
+          { id: "recovery", n: "02", t: "Rejected, Short-Settled & Delayed Claims", d: "Technical rebuttals, GRO / Bima Bharosa & Ombudsman escalation." },
+          { id: "cashless", n: "03", t: "End-to-End Cashless Management", d: "Pre-auth, enhancements, clinical/billing queries & discharge clearance." },
+          { id: "msme", n: "04", t: "MSME & Commercial Recovery", d: "Ledger reconciliation, formal notices & MSME Samadhaan track." },
+          { id: "csr", n: "05", t: "CSR & Institutional Partnerships", d: "Health-access camps, beneficiary documentation & help-desk programs." }
+        ]
+      }
+    ],
+    tracks: {
+      fresh: {
+        slides: [
+          {
+            eyebrow: "Audience",
+            title: "Who This Is For",
+            sub: "Policyholders and families who want their health claim submitted accurately the first time.",
+            svg: SVGS.who, cap: "Policyholders • Families • Resubmissions",
+            bullets: [
+              "First-time hospitalization reimbursement claimants",
+              "Clean resubmissions after incomplete-document returns",
+              "Families seeking zero avoidable insurer queries or delays"
+            ]
+          },
+          {
+            eyebrow: "Methodology",
+            title: "How We Work",
+            sub: "Every file passes a complete pre-submission check before reaching the insurer or TPA.",
+            svg: SVGS.work, cap: "Pre-Submission Quality Gate",
+            bullets: [
+              "We analyze billing and financial documents, medical and clinical records, policy and coverage, and all related documents.",
+              "Align documentation with IRDAI PPHI 2024 timelines (consolidated queries within 15 days; decision within 30 days of complete documents).",
+              "Submit cleanly with indexed formatting and active follow-up tracking."
+            ]
+          },
+          {
+            eyebrow: "Commercials",
+            title: "Client Fee Structure",
+            sub: "Simple, transparent upfront pricing with zero hidden charges.",
+            type: "fee", feeBig: "₹3,000 + ₹2 / page",
+            feeSub: "Base facilitation fee + stationery charges",
+            feeMeta: "Covers complete review of billing and financial documents, medical and clinical records, policy and coverage, and all related documents.",
+            svg: SVGS.fee, cap: "Single Case Fee"
+          },
+          {
+            eyebrow: "Key Takeaway",
+            title: "File It Right Once. Wait Less. Recover More.",
+            sub: "A disciplined submission prevents weeks of stressful back-and-forth with the TPA desk.",
+            type: "punchy"
+          }
+        ]
+      },
+      recovery: {
+        slides: [
+          {
+            eyebrow: "Audience",
+            title: "Who This Is For",
+            sub: "Genuine policyholders facing unfair denials, heavy deductions, or stalled settlements.",
+            svg: SVGS.who, cap: "Denied • Deducted • Delayed",
+            bullets: [
+              "Claims rejected on technical, non-disclosure, or exclusion grounds",
+              "Short-settled claims with unexplained tariff or consumable deductions",
+              "Claims delayed beyond statutory settlement timelines"
+            ]
+          },
+          {
+            eyebrow: "Methodology",
+            title: "How We Work",
+            sub: "Replacing vague rejections with clause-backed, documented rebuttals.",
+            svg: SVGS.work, cap: "GRO → Bima Bharosa → Ombudsman",
+            bullets: [
+              "Audit billing, medical & clinical records, policy & coverage clauses, and insurer correspondence.",
+              "Draft technical rebuttals and escalate via Insurer GRO & IRDAI Bima Bharosa.",
+              "Prepare structured Insurance Ombudsman dossiers (up to ₹30 lakh award limit)."
+            ]
+          },
+          {
+            eyebrow: "Commercials",
+            title: "Client Fee Structure",
+            sub: "Our incentive is aligned directly with your recovery outcome.",
+            type: "fee", feeBig: "₹3,000 + 12% Success Fee",
+            feeSub: "Payable on recovered amount (overall case basis)",
+            feeMeta: "One unified fee covers Billing, Medical & Clinical, Policy & Coverage, and Regulatory escalation—never billed separately per category.",
+            svg: SVGS.fee, cap: "Health Recovery • 12% Success Fee"
+          },
+          {
+            eyebrow: "Key Takeaway",
+            title: "A Rejection Letter Is a Starting Point, Not the Final Word.",
+            sub: "When facts, clinical records, and IRDAI rules align, silence is not an option.",
+            type: "punchy"
+          }
+        ]
+      },
+      cashless: {
+        slides: [
+          {
+            eyebrow: "Audience",
+            title: "Who This Is For",
+            sub: "Hospitals, RCM desks, and families managing live cashless admissions.",
+            svg: SVGS.who, cap: "Hospitals • RCM Teams • Families",
+            bullets: [
+              "Hospitals losing revenue or staff hours on repeated TPA queries",
+              "RCM desks needing fast pre-auth & enhancement turnaround",
+              "Families facing discharge-day approval deadlocks"
+            ]
+          },
+          {
+            eyebrow: "Methodology",
+            title: "How We Work",
+            sub: "Onsite or digital coordination from admission to final discharge clearance.",
+            svg: SVGS.work, cap: "Pre-Auth → Enhancement → Discharge",
+            bullets: [
+              "Prepare clean pre-authorization clinical & billing packets.",
+              "Manage enhancement requests and technical TPA query replies.",
+              "Coordinate final discharge clearance and settlement tracking."
+            ]
+          },
+          {
+            eyebrow: "Commercials",
+            title: "Client Fee Structure",
+            sub: "Tailored to hospital volume or individual live-admission scope.",
+            type: "fee", feeBig: "Quoted Per Case / Desk",
+            feeSub: "Custom arrangement agreed upfront before start",
+            feeMeta: "Structured transparently based on admission complexity or monthly hospital desk volume.",
+            svg: SVGS.fee, cap: "Flexible Desk Terms"
+          },
+          {
+            eyebrow: "Key Takeaway",
+            title: "Faster Discharges. Happier Patients. Stronger Cashflow.",
+            sub: "Let clinicians focus on care while our desk keeps approvals moving.",
+            type: "punchy"
+          }
+        ]
+      },
+      msme: {
+        slides: [
+          {
+            eyebrow: "Audience",
+            title: "Who This Is For",
+            sub: "Businesses seeking formal recovery for overdue commercial or institutional invoices.",
+            svg: SVGS.who, cap: "Vendors • Contractors • MSMEs",
+            bullets: [
+              "MSME suppliers and service providers with overdue commercial bills",
+              "Contractors facing stalled payments from hospitals or corporates",
+              "Enterprises seeking formal MSMED Act principal & interest recovery"
+            ]
+          },
+          {
+            eyebrow: "Methodology",
+            title: "How We Work",
+            sub: "Moving stuck receivables into a documented statutory track under MSMED Act 2006.",
+            svg: SVGS.work, cap: "Ledger → Notice → Samadhaan",
+            bullets: [
+              "Reconcile invoice aging, commercial ledgers, contracts, and delivery proofs.",
+              "Issue structured inquiry & formal escalation notices via official email.",
+              "Prepare complete documentation for MSME Samadhaan (Sections 15 & 16)."
+            ]
+          },
+          {
+            eyebrow: "Commercials",
+            title: "Client Fee Structure",
+            sub: "Clear commitment backed by a received-funds success fee.",
+            type: "fee", feeBig: "₹3,000 + 15% Success Fee",
+            feeSub: "On total received funds (principal + applicable interest)",
+            feeMeta: "Covers ledger reconciliation, structured escalation notices, and MSME Samadhaan filing readiness.",
+            svg: SVGS.fee, cap: "MSME Recovery • 15% Success Fee"
+          },
+          {
+            eyebrow: "Key Takeaway",
+            title: "Your Work Is Already Done. It’s Time Your Payment Arrives.",
+            sub: "Turn overdue invoices from stress into structured statutory recovery.",
+            type: "punchy"
+          }
+        ]
+      },
+      csr: {
+        slides: [
+          {
+            eyebrow: "Audience",
+            title: "Who This Is For",
+            sub: "Organizations committed to transparent healthcare access and claim literacy.",
+            svg: SVGS.who, cap: "Foundations • CSR Teams • Institutions",
+            bullets: [
+              "Corporate CSR teams running community health-access programs",
+              "Charitable foundations & hospital help-desks",
+              "Institutional networks seeking structured beneficiary documentation"
+            ]
+          },
+          {
+            eyebrow: "Methodology",
+            title: "How We Work",
+            sub: "Clean documentation, camp coordination, and measurable governance reporting.",
+            svg: SVGS.work, cap: "Awareness → Help Desk → Reporting",
+            bullets: [
+              "Design claim-literacy camps and beneficiary documentation workflows.",
+              "Coordinate dedicated hospital help-desks with transparent checklists.",
+              "Deliver periodic impact summaries with clear institutional boundaries."
+            ]
+          },
+          {
+            eyebrow: "Partnership Model",
+            title: "Program Scope",
+            sub: "Tailored directly to your institutional mandate and program scale.",
+            type: "fee", feeBig: "Custom Scope",
+            feeSub: "Discussed directly based on program goals",
+            feeMeta: "Partner or commercial arrangements are agreed privately and transparently.",
+            svg: SVGS.fee, cap: "Institutional Partnership Terms"
+          },
+          {
+            eyebrow: "Key Takeaway",
+            title: "Impact Counts Most When Every Genuine Family Gets Clarity.",
+            sub: "Building transparent, process-driven health-claim support together.",
+            type: "punchy"
+          }
+        ]
+      }
+    }
+  },
 
-out_file = "rb_consultancy_presentation_complete.html"
-with open(out_file, "w", encoding="utf-8") as f:
-    f.write(html)
+  hi: {
+    ui: { all: "सभी सेवाएँ", prev: "← पिछला", next: "अगला →", open: "सेवा देखें →", backHub: "← सभी सेवाएँ", fs: "फुल स्क्रीन", pdf: "PDF सेव करें" },
+    footerLeft: "केवल सुविधाप्रदाता • बीमा कंपनी, TPA, कोर्ट एडवोकेट या पॉलिसी एजेंट नहीं",
+    footerRight: "rbconsultancy.co.in • +91 93255 64770 • rbconsultancyjalgaon@gmail.com",
+    intro: [
+      {
+        eyebrow: "स्वागत",
+        title: "आरबी कंसल्टेंसी में आपका स्वागत है",
+        sub: "उत्तर महाराष्ट्र में हेल्थ इंश्योरेंस क्लेम, लाइव कैशलेस समन्वय और MSME व्यावसायिक रिकवरी के लिए एक संरचित सुविधा डेस्क।",
+        svg: SVGS.greeting, cap: "15+ वर्ष • हेल्थकेयर RCM और बीमा क्लेम ऑडिट",
+        bullets: [
+          "किसी भी केस को लेने से पहले निःशुल्क प्रारंभिक जाँच",
+          "सटीक दस्तावेज़ीकरण अनुशासन और ऑडिट गुणवत्ता",
+          "जलगांव, धुळे और उत्तर महाराष्ट्र में त्वरित सहयोग"
+        ],
+        cta: "अगला: हमारे बारे में →"
+      },
+      {
+        eyebrow: "संस्थागत परिचय",
+        title: "कानूनी स्थिति, मिशन, विज़न और क्रेडेंशियल",
+        sub: "हेल्थकेयर RCM, संरचित क्लेम ऑडिटिंग और नियामक एस्केलेशन अनुभव पर आधारित।",
+        type: "about",
+        cards: [
+          { t: "मिशन (Mission)", d: "जटिल क्लेम अस्वीकृति, कैशलेस अड़चनें और अटके MSME भुगतानों को संरचित व प्रमाण-आधारित समाधान में बदलना।" },
+          { t: "विज़न (Vision)", d: "उत्तर महाराष्ट्र का सबसे भरोसेमंद और पारदर्शी क्लेम-ऑडिट व रिकवरी डेस्क बनना।" },
+          { t: "भूमिका की सीमा", d: "केवल स्वतंत्र सुविधाप्रदाता (बीमा कंपनी, TPA, कोर्ट एडवोकेट या पॉलिसी एजेंट नहीं)। दस्तावेज़ों की प्रामाणिकता क्लाइंट व जारीकर्ता की होगी।" }
+        ],
+        creds: [
+          { k: "उद्यम रजिस्ट्रेशन", v: "UDYAM-MH-14-0183662 (MSME पंजीकृत)" },
+          { k: "डोमेन विशेषज्ञता", v: "हेल्थकेयर RCM और क्लेम ऑडिटिंग में 15+ वर्ष" },
+          { k: "मुख्य विशेषज्ञता", v: "हेल्थ क्लेम, कैशलेस डेस्क और MSME रिकवरी" },
+          { k: "नियामक ढाँचा", v: "IRDAI PPHI 2024 व MSMED एक्ट 2006" }
+        ]
+      },
+      {
+        eyebrow: "सेवा पोर्टफोलियो",
+        title: "शुरू करने के लिए एक सेवा चुनें",
+        sub: "नीचे किसी भी सेवा पर क्लिक करके उसकी पूरी स्लाइड्स देखें।",
+        type: "hub",
+        items: [
+          { id: "fresh", n: "01", t: "नए रीसबमिशन और रीइंबर्समेंट", d: "बिलिंग, क्लिनिकल, पॉलिसी और सभी संबंधित दस्तावेज़ों की पूर्व-जाँच।" },
+          { id: "recovery", n: "02", t: "रिजेक्टेड, शॉर्ट-सेटल्ड और विलंबित क्लेम", d: "तकनीकी जवाब, GRO / बीमा भरोसा और लोकपाल एस्केलेशन।" },
+          { id: "cashless", n: "03", t: "एंड-टू-एंड कैशलेस मैनेजमेंट", d: "प्री-ऑथ, एन्हांसमेंट, क्वेरी उत्तर और डिस्चार्ज समन्वय।" },
+          { id: "msme", n: "04", t: "MSME और व्यावसायिक रिकवरी", d: "लेज़र मिलान, औपचारिक नोटिस और MSME समाधान ट्रैक।" },
+          { id: "csr", n: "05", t: "CSR और संस्थागत साझेदारी", d: "क्लेम जागरूकता शिविर, लाभार्थी दस्तावेज़ और हेल्प-डेस्क।" }
+        ]
+      }
+    ],
+    tracks: {
+      fresh: {
+        slides: [
+          {
+            eyebrow: "दर्शक वर्ग",
+            title: "यह किसके लिए है",
+            sub: "उन पॉलिसीधारकों और परिवारों के लिए जो पहली बार में ही सटीक क्लेम जमा करना चाहते हैं।",
+            svg: SVGS.who, cap: "पॉलिसीधारक • परिवार • रीसबमिशन",
+            bullets: [
+              "पहली बार अस्पताल में भर्ती होने का क्लेम करने वाले परिवार",
+              "अधूरे दस्तावेज़ों के कारण लौटी फ़ाइल का साफ रीसबमिशन",
+              "वे लोग जो अनावश्यक क्वेरी और देरी से बचना चाहते हैं"
+            ]
+          },
+          {
+            eyebrow: "कार्य-पद्धति",
+            title: "हम कैसे काम करते हैं",
+            sub: "बीमा कंपनी या TPA तक पहुँचने से पहले हर फ़ाइल की पूरी जाँच।",
+            svg: SVGS.work, cap: "सबमिशन से पहले क्वालिटी चेक",
+            bullets: [
+              "हम बिलिंग और वित्तीय दस्तावेज़, मेडिकल और क्लिनिकल रिकॉर्ड, पॉलिसी और कवरेज, तथा सभी संबंधित दस्तावेज़ों का विश्लेषण करते हैं।",
+              "IRDAI PPHI 2024 की समय-सीमा (15 दिनों में एक साथ क्वेरी; पूर्ण दस्तावेज़ मिलने पर 30 दिनों में निर्णय) के अनुरूप तैयारी।",
+              "व्यवस्थित इंडेक्सिंग के साथ सबमिशन और सक्रिय फॉलो-अप।"
+            ]
+          },
+          {
+            eyebrow: "शुल्क विवरण",
+            title: "क्लाइंट फ़ीस संरचना",
+            sub: "सीधा और पारदर्शी शुल्क, कोई छुपा चार्ज नहीं।",
+            type: "fee", feeBig: "₹3,000 + ₹2 / पेज",
+            feeSub: "बेस सुविधा शुल्क + स्टेशनरी चार्ज",
+            feeMeta: "इसमें बिलिंग और वित्तीय दस्तावेज़, मेडिकल और क्लिनिकल रिकॉर्ड, पॉलिसी और कवरेज, तथा सभी संबंधित दस्तावेज़ों की पूरी समीक्षा शामिल है।",
+            svg: SVGS.fee, cap: "एक केस का शुल्क"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "एक बार सही फाइल करें। कम इंतज़ार करें। पूरा हक़ पाएँ।",
+            sub: "सही तैयारी हफ़्तों की भागदौड़ और तनाव से बचाती है।",
+            type: "punchy"
+          }
+        ]
+      },
+      recovery: {
+        slides: [
+          {
+            eyebrow: "दर्शक वर्ग",
+            title: "यह किसके लिए है",
+            sub: "अनुचित नकार, भारी कटौती या अटके हुए भुगतान से जूझ रहे क्लाइंट्स के लिए।",
+            svg: SVGS.who, cap: "रिजेक्ट • कटौती • देरी",
+            bullets: [
+              "तकनीकी या एक्सक्लूज़न कारणों से रिजेक्ट किए गए क्लेम",
+              "अस्पष्ट टैरिफ़ या कंज्यूमेबल कटौती वाले शॉर्ट-सेटल्ड क्लेम",
+              "समय-सीमा के बाद भी अटके हुए भुगतान"
+            ]
+          },
+          {
+            eyebrow: "कार्य-पद्धति",
+            title: "हम कैसे काम करते हैं",
+            sub: "अस्पष्ट कटौतियों के बजाय क्लॉज़-आधारित ठोस जवाब।",
+            svg: SVGS.work, cap: "GRO → बीमा भरोसा → लोकपाल",
+            bullets: [
+              "बिलिंग, मेडिकल व क्लिनिकल रिकॉर्ड, पॉलिसी नियम और कंपनी पत्रों का गहरा ऑडिट।",
+              "तकनीकी जवाब तैयार कर GRO और IRDAI बीमा भरोसा पर एस्केलेशन।",
+              "बीमा लोकपाल (₹30 लाख तक सीमा) के लिए पूरा डोज़ियर तैयार करना।"
+            ]
+          },
+          {
+            eyebrow: "शुल्क विवरण",
+            title: "क्लाइंट फ़ीस संरचना",
+            sub: "हमारा लाभ सीधे आपकी रिकवरी से जुड़ा है।",
+            type: "fee", feeBig: "₹3,000 + 12% सक्सेस फ़ीस",
+            feeSub: "रिकवर की गई राशि पर (पूरे केस के लिए एक साथ)",
+            feeMeta: "एक ही फ़ीस में बिलिंग, मेडिकल व क्लिनिकल, पॉलिसी व कवरेज और नियामक एस्केलेशन सभी शामिल हैं।",
+            svg: SVGS.fee, cap: "हेल्थ रिकवरी • 12% सक्सेस फ़ीस"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "रिजेक्शन लेटर अंत नहीं, लड़ाई की शुरुआत है।",
+            sub: "जब तथ्य, मेडिकल रिकॉर्ड और IRDAI नियम साथ हों, तो चुप बैठना ज़रूरी नहीं।",
+            type: "punchy"
+          }
+        ]
+      },
+      cashless: {
+        slides: [
+          {
+            eyebrow: "दर्शक वर्ग",
+            title: "यह किसके लिए है",
+            sub: "लाइव एडमिशन संभालने वाले अस्पतालों, RCM टीमों और परिवारों के लिए।",
+            svg: SVGS.who, cap: "अस्पताल • RCM टीम • परिवार",
+            bullets: [
+              "बार-बार आने वाली TPA क्वेरी से परेशान अस्पताल",
+              "तेज़ प्री-ऑथ और एन्हांसमेंट चाहने वाले RCM डेस्क",
+              "डिस्चार्ज के दिन अटके हुए परिवार"
+            ]
+          },
+          {
+            eyebrow: "कार्य-पद्धति",
+            title: "हम कैसे काम करते हैं",
+            sub: "एडमिशन से अंतिम डिस्चार्ज तक ऑनसाइट या डिजिटल समन्वय।",
+            svg: SVGS.work, cap: "प्री-ऑथ → एन्हांसमेंट → डिस्चार्ज",
+            bullets: [
+              "साफ प्री-ऑथराइज़ेशन क्लिनिकल व बिलिंग पैकेट तैयार करना।",
+              "एन्हांसमेंट और TPA क्वेरी का त्वरित तकनीकी जवाब।",
+              "अंतिम डिस्चार्ज मंज़ूरी और सेटलमेंट ट्रैकिंग।"
+            ]
+          },
+          {
+            eyebrow: "शुल्क विवरण",
+            title: "क्लाइंट फ़ीस संरचना",
+            sub: "अस्पताल के वॉल्यूम या व्यक्तिगत केस की ज़रूरत के अनुसार।",
+            type: "fee", feeBig: "केस / डेस्क के अनुसार",
+            feeSub: "काम शुरू करने से पहले स्पष्ट कोटेशन",
+            feeMeta: "कोई छुपा शुल्क नहीं—आपकी आवश्यकता के अनुसार तय।",
+            svg: SVGS.fee, cap: "लचीली डेस्क शर्तें"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "तेज़ डिस्चार्ज। संतुष्ट मरीज़। मज़बूत कैशफ़्लो।",
+            sub: "डॉक्टर इलाज पर ध्यान दें—TPA डेस्क हम संभालेंगे।",
+            type: "punchy"
+          }
+        ]
+      },
+      msme: {
+        slides: [
+          {
+            eyebrow: "दर्शक वर्ग",
+            title: "यह किसके लिए है",
+            sub: "बकाया व्यावसायिक या संस्थागत इनवॉइस की औपचारिक रिकवरी चाहने वाले उद्यमों के लिए।",
+            svg: SVGS.who, cap: "वेंडर • कॉन्ट्रैक्टर • MSME",
+            bullets: [
+              "बकाया बिलों से जूझ रहे MSME सप्लायर और सेवा प्रदाता",
+              "अस्पतालों या कंपनियों के पास अटके कॉन्ट्रैक्टर भुगतान",
+              "MSMED एक्ट के तहत मूलधन और ब्याज रिकवरी चाहने वाले उद्यम"
+            ]
+          },
+          {
+            eyebrow: "कार्य-पद्धति",
+            title: "हम कैसे काम करते हैं",
+            sub: "MSMED एक्ट 2006 के तहत अटके भुगतानों को औपचारिक प्रक्रिया में लाना।",
+            svg: SVGS.work, cap: "लेज़र → नोटिस → समाधान",
+            bullets: [
+              "इनवॉइस एजिंग, लेज़र, अनुबंध और डिलीवरी प्रमाणों का मिलान।",
+              "आधिकारिक ईमेल से संरचित पूछताछ और एस्केलेशन नोटिस।",
+              "MSME समाधान (धारा 15 व 16) के लिए पूरे दस्तावेज़ तैयार करना।"
+            ]
+          },
+          {
+            eyebrow: "शुल्क विवरण",
+            title: "क्लाइंट फ़ीस संरचना",
+            sub: "प्राप्त कुल राशि पर आधारित स्पष्ट सक्सेस फ़ीस।",
+            type: "fee", feeBig: "₹3,000 + 15% सक्सेस फ़ीस",
+            feeSub: "प्राप्त कुल राशि (मूलधन + ब्याज) पर",
+            feeMeta: "इसमें लेज़र मिलान, औपचारिक नोटिस और MSME समाधान की तैयारी शामिल है।",
+            svg: SVGS.fee, cap: "MSME रिकवरी • 15% सक्सेस फ़ीस"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "आपने काम पूरा कर दिया है। अब भुगतान मिलने की बारी है।",
+            sub: "बकाया बिलों की चिंता छोड़ें—औपचारिक रिकवरी शुरू करें।",
+            type: "punchy"
+          }
+        ]
+      },
+      csr: {
+        slides: [
+          {
+            eyebrow: "दर्शक वर्ग",
+            title: "यह किसके लिए है",
+            sub: "पारदर्शी स्वास्थ्य-पहुँच और क्लेम जागरूकता को बढ़ावा देने वाली संस्थाओं के लिए।",
+            svg: SVGS.who, cap: "फ़ाउंडेशन • CSR टीम • संस्थाएँ",
+            bullets: [
+              "कम्युनिटी हेल्थ प्रोग्राम चलाने वाली कॉर्पोरेट CSR टीमें",
+              "चैरिटेबल फ़ाउंडेशन और अस्पताल हेल्प-डेस्क",
+              "लाभार्थी दस्तावेज़ीकरण को व्यवस्थित करने वाले नेटवर्क"
+            ]
+          },
+          {
+            eyebrow: "कार्य-पद्धति",
+            title: "हम कैसे काम करते हैं",
+            sub: "साफ प्रक्रिया, शिविर समन्वय और स्पष्ट रिपोर्टिंग।",
+            svg: SVGS.work, cap: "जागरूकता → हेल्प-डेस्क → रिपोर्टिंग",
+            bullets: [
+              "क्लेम जागरूकता शिविर और लाभार्थी दस्तावेज़ीकरण प्रक्रिया बनाना।",
+              "चेकलिस्ट के साथ समर्पित अस्पताल हेल्प-डेस्क समन्वय।",
+              "नियमित प्रभाव रिपोर्ट और स्पष्ट संस्थागत सीमाएँ।"
+            ]
+          },
+          {
+            eyebrow: "साझेदारी मॉडल",
+            title: "कार्यक्रम का दायरा",
+            sub: "आपकी संस्था के लक्ष्यों और स्तर के अनुसार तैयार।",
+            type: "fee", feeBig: "कस्टम स्कोप",
+            feeSub: "सीधी चर्चा द्वारा तय",
+            feeMeta: "साझेदारी शर्तें निजी तौर पर और पारदर्शी रूप से तय की जाती हैं।",
+            svg: SVGS.fee, cap: "संस्थागत साझेदारी शर्तें"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "असली प्रभाव तब है जब हर ज़रूरतमंद परिवार को सही रास्ता मिले।",
+            sub: "आइए मिलकर पारदर्शी क्लेम सहयोग खड़ा करें।",
+            type: "punchy"
+          }
+        ]
+      }
+    }
+  },
 
-print("Saved", out_file, "Size:", len(html), "bytes")
+  mr: {
+    ui: { all: "सर्व सेवा", prev: "← मागे", next: "पुढे →", open: "सेवा पहा →", backHub: "← सर्व सेवा", fs: "फुल स्क्रीन", pdf: "PDF सेव्ह करा" },
+    footerLeft: "केवळ समन्वयक • विमा कंपनी, TPA, न्यायालयीन वकील किंवा पॉलिसी एजंट नाही",
+    footerRight: "rbconsultancy.co.in • +91 93255 64770 • rbconsultancyjalgaon@gmail.com",
+    intro: [
+      {
+        eyebrow: "स्वागत",
+        title: "आरबी कन्सल्टन्सीमध्ये आपले स्वागत आहे",
+        sub: "उत्तर महाराष्ट्रात हेल्थ इन्शुरन्स क्लेम, लाईव्ह कॅशलेस समन्वय आणि MSME व्यावसायिक रिकव्हरीसाठी एक संरचित समन्वय डेस्क.",
+        svg: SVGS.greeting, cap: "15+ वर्षे • हेल्थकेअर RCM आणि विमा क्लेम ऑडिट",
+        bullets: [
+          "कोणतेही काम सुरू करण्यापूर्वी मोफत प्राथमिक तपासणी",
+          "अचूक कागदपत्रे आणि सखोल ऑडिट गुणवत्ता",
+          "जळगाव, धुळे आणि उत्तर महाराष्ट्रात तत्पर सहाय्य"
+        ],
+        cta: "पुढे: आमच्याबद्दल →"
+      },
+      {
+        eyebrow: "संस्थागत ओळख",
+        title: "कायदेशीर स्थिती, मिशन, व्हिजन आणि क्रेडेन्शियल्स",
+        sub: "हेल्थकेअर RCM, संरचित क्लेम ऑडिटिंग आणि नियामक पाठपुराव्याच्या अनुभवावर आधारित.",
+        type: "about",
+        cards: [
+          { t: "मिशन (Mission)", d: "गुंतागुंतीचे क्लेम नकार, कॅशलेस अडथळे आणि थकीत MSME देयकांचे पुराव्यावर आधारित निराकरण करणे." },
+          { t: "व्हिजन (Vision)", d: "उत्तर महाराष्ट्रातील सर्वात विश्वासार्ह व पारदर्शक क्लेम-ऑडिट आणि रिकव्हरी डेस्क बनणे." },
+          { t: "भूमिका व नियम", d: "केवळ स्वतंत्र समन्वयक (विमा कंपनी, TPA, न्यायालयीन वकील किंवा पॉलिसी एजंट नाही). कागदपत्रांची सत्यता क्लायंट व जारीकर्त्याची असेल." }
+        ],
+        creds: [
+          { k: "उद्यम नोंदणी", v: "UDYAM-MH-14-0183662 (MSME नोंदणीकृत)" },
+          { k: "डोमेन तज्ज्ञता", v: "हेल्थकेअर RCM आणि क्लेम ऑडिटिंगमध्ये 15+ वर्षे" },
+          { k: "मुख्य विशेषज्ञता", v: "हेल्थ क्लेम, कॅशलेस डेस्क आणि MSME रिकव्हरी" },
+          { k: "नियामक चौकट", v: "IRDAI PPHI 2024 व MSMED कायदा 2006" }
+        ]
+      },
+      {
+        eyebrow: "सेवा पोर्टफोलिओ",
+        title: "सुरू करण्यासाठी सेवा निवडा",
+        sub: "खालीलपैकी कोणत्याही सेवेवर क्लिक करून तिच्या संपूर्ण स्लाईड्स पहा.",
+        type: "hub",
+        items: [
+          { id: "fresh", n: "01", t: "नवीन रीसबमिशन आणि रिइम्बर्समेंट", d: "बिलिंग, क्लिनिकल, पॉलिसी आणि संबंधित कागदपत्रांची पूर्व-तपासणी." },
+          { id: "recovery", n: "02", t: "नाकारलेले, कमी रक्कम मिळालेले आणि प्रलंबित क्लेम", d: "तांत्रिक उत्तरे, GRO / विमा भरोसा व लोकपाल पाठपुरावा." },
+          { id: "cashless", n: "03", t: "एंड-टू-एंड कॅशलेस मॅनेजमेंट", d: "प्री-ऑथ, एन्हान्समेंट, क्वेरी उत्तरे आणि डिस्चार्ज समन्वय." },
+          { id: "msme", n: "04", t: "MSME आणि व्यावसायिक रिकव्हरी", d: "लेजर पडताळणी, अधिकृत नोटिसा आणि MSME समाधान ट्रॅक." },
+          { id: "csr", n: "05", t: "CSR आणि संस्थात्मक भागीदारी", d: "क्लेम जनजागृती शिबिरे, लाभार्थी कागदपत्रे आणि हेल्प-डेस्क." }
+        ]
+      }
+    ],
+    tracks: {
+      fresh: {
+        slides: [
+          {
+            eyebrow: "लक्ष्य गट",
+            title: "हे कोणासाठी आहे",
+            sub: "ज्या पॉलिसीधारकांना पहिल्याच प्रयत्नात बिनचूक क्लेम सादर करायचा आहे त्यांच्यासाठी.",
+            svg: SVGS.who, cap: "पॉलिसीधारक • कुटुंबीय • रीसबमिशन",
+            bullets: [
+              "पहिल्यांदा हॉस्पिटलायझेशनचा क्लेम सादर करणारे कुटुंब",
+              "अपूर्ण कागदपत्रांमुळे परत आलेल्या फाईलचे स्वच्छ रीसबमिशन",
+              "अनावश्यक क्वेरी आणि विलंब टाळू इच्छिणारे क्लायंट्स"
+            ]
+          },
+          {
+            eyebrow: "कार्यपद्धती",
+            title: "आम्ही कसे काम करतो",
+            sub: "विमा कंपनीकडे फाईल जाण्यापूर्वी प्रत्येक कागदपत्राची सखोल तपासणी.",
+            svg: SVGS.work, cap: "सबमिशनपूर्वीची तपासणी",
+            bullets: [
+              "आम्ही बिलिंग आणि आर्थिक कागदपत्रे, मेडिकल आणि क्लिनिकल नोंदी, पॉलिसी आणि कव्हरेज, तसेच सर्व संबंधित कागदपत्रांचे विश्लेषण करतो.",
+              "IRDAI PPHI 2024 च्या कालमर्यादेनुसार (15 दिवसांत एकत्र क्वेरी; पूर्ण कागदपत्रांनंतर 30 दिवसांत निर्णय) तयारी.",
+              "व्यवस्थित इंडेक्सिंगसह सादरीकरण आणि सक्रिय फॉलो-अप."
+            ]
+          },
+          {
+            eyebrow: "शुल्क तपशील",
+            title: "क्लायंट फी रचना",
+            sub: "सरळ आणि स्पष्ट दर, कोणताही लपलेला खर्च नाही.",
+            type: "fee", feeBig: "₹3,000 + ₹2 / पेज",
+            feeSub: "बेस समन्वय शुल्क + स्टेशनरी खर्च",
+            feeMeta: "यामध्ये बिलिंग आणि आर्थिक कागदपत्रे, मेडिकल आणि क्लिनिकल नोंदी, पॉलिसी आणि कव्हरेज, तसेच सर्व संबंधित कागदपत्रांचे पूर्ण विश्लेषण समाविष्ट आहे.",
+            svg: SVGS.fee, cap: "एका केसचे शुल्क"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "एकदाच बरोबर फाईल करा. कमी वाट पहा. पूर्ण हक्क मिळवा.",
+            sub: "योग्य तयारी अनेक आठवड्यांचा त्रास आणि पाठपुरावा वाचवते.",
+            type: "punchy"
+          }
+        ]
+      },
+      recovery: {
+        slides: [
+          {
+            eyebrow: "लक्ष्य गट",
+            title: "हे कोणासाठी आहे",
+            sub: "अन्याय्य नकार, मोठी कपात किंवा अडकलेल्या पैशांसाठी लढणाऱ्या क्लायंट्ससाठी.",
+            svg: SVGS.who, cap: "नाकारलेले • कपात • प्रलंबित",
+            bullets: [
+              "तांत्रिक किंवा एक्सक्लूजन कारणांनी नाकारलेले क्लेम",
+              "अस्पष्ट टॅरिफ किंवा कन्झ्युमेबल कपातीचे शॉर्ट-सेटल्ड क्लेम",
+              "कालमर्यादेनंतरही अडकलेले क्लेम"
+            ]
+          },
+          {
+            eyebrow: "कार्यपद्धती",
+            title: "आम्ही कसे काम करतो",
+            sub: "अस्पष्ट कपातींना नियमांवर आधारित ठोस उत्तर.",
+            svg: SVGS.work, cap: "GRO → विमा भरोसा → लोकपाल",
+            bullets: [
+              "बिलिंग, मेडिकल व क्लिनिकल नोंदी, पॉलिसी नियम आणि विमा पत्रव्यवहाराचे ऑडिट.",
+              "तांत्रिक उत्तरे तयार करून GRO आणि IRDAI विमा भरोसा तक्रार.",
+              "विमा लोकपाल (₹30 लाखांपर्यंत मर्यादा) साठी पूर्ण डोजियर तयारी."
+            ]
+          },
+          {
+            eyebrow: "शुल्क तपशील",
+            title: "क्लायंट फी रचना",
+            sub: "आमचा मोबदला थेट तुमच्या रिकव्हरीशी जोडलेला आहे.",
+            type: "fee", feeBig: "₹3,000 + 12% सक्सेस फी",
+            feeSub: "रिकव्हर झालेल्या रकमेवर (संपूर्ण केससाठी एकत्रित)",
+            feeMeta: "एकाच फीमध्ये बिलिंग, मेडिकल व क्लिनिकल, पॉलिसी व कव्हरेज आणि नियामक पाठपुरावा समाविष्ट आहे.",
+            svg: SVGS.fee, cap: "हेल्थ रिकव्हरी • 12% सक्सेस फी"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "रिजेक्शन लेटर हा शेवट नाही, संघर्षाची सुरुवात आहे.",
+            sub: "जेव्हा पुरावे, वैद्यकीय नोंदी आणि IRDAI नियम तुमच्या बाजूने असतात, तेव्हा शांत बसणे योग्य नाही.",
+            type: "punchy"
+          }
+        ]
+      },
+      cashless: {
+        slides: [
+          {
+            eyebrow: "लक्ष्य गट",
+            title: "हे कोणासाठी आहे",
+            sub: "सुरू असलेल्या अ‍ॅडमिशनचे व्यवस्थापन करणारी हॉस्पिटल्स, RCM टीम्स आणि कुटुंबांसाठी.",
+            svg: SVGS.who, cap: "हॉस्पिटल्स • RCM टीम • कुटुंबे",
+            bullets: [
+              "वारंवार येणाऱ्या TPA क्वेरीमुळे वेळ वाया जाणारी हॉस्पिटल्स",
+              "जलद प्री-ऑथ आणि एन्हान्समेंट हवे असलेले RCM डेस्क",
+              "डिस्चार्जच्या दिवशी अडकलेली कुटुंबे"
+            ]
+          },
+          {
+            eyebrow: "कार्यपद्धती",
+            title: "आम्ही कसे काम करतो",
+            sub: "अ‍ॅडमिशनपासून डिस्चार्जपर्यंत प्रत्यक्ष किंवा डिजिटल समन्वय.",
+            svg: SVGS.work, cap: "प्री-ऑथ → एन्हान्समेंट → डिस्चार्ज",
+            bullets: [
+              "प्री-ऑथरायझेशनसाठी क्लिनिकल आणि बिलिंग पॅकेट तयार करणे.",
+              "एन्हान्समेंट आणि TPA क्वेरींना तात्काळ तांत्रिक उत्तरे.",
+              "अंतिम डिस्चार्ज मंजुरी आणि सेटलमेंट ट्रॅकिंग."
+            ]
+          },
+          {
+            eyebrow: "शुल्क तपशील",
+            title: "क्लायंट फी रचना",
+            sub: "हॉस्पिटलच्या कामाच्या व्याप्तीनुसार किंवा एका केसनुसार.",
+            type: "fee", feeBig: "केस / डेस्कनुसार",
+            feeSub: "काम सुरू करण्यापूर्वी स्पष्ट दर ठरवले जातात",
+            feeMeta: "कोणताही लपलेला खर्च नाही—तुमच्या गरजेनुसार अटी.",
+            svg: SVGS.fee, cap: "लवचिक डेस्क अटी"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "जलद डिस्चार्ज. समाधानी रुग्ण. भक्कम कॅशफ्लो.",
+            sub: "डॉक्टरांनी उपचारावर लक्ष द्यावे—TPA डेस्क आम्ही सांभाळू.",
+            type: "punchy"
+          }
+        ]
+      },
+      msme: {
+        slides: [
+          {
+            eyebrow: "लक्ष्य गट",
+            title: "हे कोणासाठी आहे",
+            sub: "थकीत व्यावसायिक किंवा संस्थागत बिलांची अधिकृत रिकव्हरी करू इच्छिणाऱ्या उद्योगांसाठी.",
+            svg: SVGS.who, cap: "व्हेंडर्स • कंत्राटदार • MSME",
+            bullets: [
+              "थकीत व्यावसायिक बिलांचा सामना करणारे MSME पुरवठादार",
+              "हॉस्पिटल किंवा कंपन्यांकडे अडकलेली कंत्राटदारांची देयके",
+              "MSMED कायद्यानुसार मुद्दल व व्याज वसुली करू इच्छिणारे उद्योग"
+            ]
+          },
+          {
+            eyebrow: "कार्यपद्धती",
+            title: "आम्ही कसे काम करतो",
+            sub: "MSMED कायदा 2006 अंतर्गत अडकलेली देयके अधिकृत प्रक्रियेत आणणे.",
+            svg: SVGS.work, cap: "लेजर → नोटीस → समाधान",
+            bullets: [
+              "इनव्हॉइस एजिंग, लेजर, करार आणि डिलिव्हरी पुराव्यांची पडताळणी.",
+              "अधिकृत ईमेलद्वारे संरचित चौकशी आणि पाठपुरावा नोटिसा.",
+              "MSME समाधान (कलम 15 व 16) साठी पूर्ण कागदपत्र तयारी."
+            ]
+          },
+          {
+            eyebrow: "शुल्क तपशील",
+            title: "क्लायंट फी रचना",
+            sub: "प्राप्त एकूण रकमेवर आधारित स्पष्ट सक्सेस फी.",
+            type: "fee", feeBig: "₹3,000 + 15% सक्सेस फी",
+            feeSub: "प्राप्त एकूण रकमेवर (मुद्दल + व्याज)",
+            feeMeta: "यामध्ये लेजर पडताळणी, अधिकृत नोटिसा आणि MSME समाधान तयारी समाविष्ट आहे.",
+            svg: SVGS.fee, cap: "MSME रिकव्हरी • 15% सक्सेस फी"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "तुमचे काम पूर्ण झाले आहे. आता तुमचे पैसे मिळण्याची वेळ आहे.",
+            sub: "थकीत बिलांची चिंता सोडा—अधिकृत रिकव्हरी सुरू करा.",
+            type: "punchy"
+          }
+        ]
+      },
+      csr: {
+        slides: [
+          {
+            eyebrow: "लक्ष्य गट",
+            title: "हे कोणासाठी आहे",
+            sub: "पारदर्शक आरोग्य-सेवा आणि क्लेम जनजागृतीसाठी काम करणाऱ्या संस्थांसाठी.",
+            svg: SVGS.who, cap: "फाऊंडेशन्स • CSR टीम • संस्था",
+            bullets: [
+              "कम्युनिटी हेल्थ उपक्रम राबवणाऱ्या कॉर्पोरेट CSR टीम्स",
+              "धर्मादाय फाऊंडेशन्स आणि हॉस्पिटल हेल्प-डेस्क",
+              "लाभार्थी कागदपत्रे व्यवस्थित करणारी संस्थात्मक नेटवर्क"
+            ]
+          },
+          {
+            eyebrow: "कार्यपद्धती",
+            title: "आम्ही कसे काम करतो",
+            sub: "स्वच्छ प्रक्रिया, शिबिर समन्वय आणि मोजता येणारे अहवाल.",
+            svg: SVGS.work, cap: "जनजागृती → हेल्प-डेस्क → अहवाल",
+            bullets: [
+              "क्लेम जनजागृती शिबिरे आणि लाभार्थी कागदपत्र प्रक्रिया तयार करणे.",
+              "चेकलिस्टसह समर्पित हॉस्पिटल हेल्प-डेस्क समन्वय.",
+              "नियमित प्रभाव अहवाल आणि स्पष्ट संस्थात्मक मर्यादा."
+            ]
+          },
+          {
+            eyebrow: "भागीदारी मॉडेल",
+            title: "उपक्रमाची व्याप्ती",
+            sub: "तुमच्या संस्थेच्या उद्दिष्टांनुसार आणि व्याप्तीनुसार तयार.",
+            type: "fee", feeBig: "कस्टम स्कोप",
+            feeSub: "थेट चर्चेद्वारे ठरवले जाईल",
+            feeMeta: "भागीदारी अटी खाजगी आणि पारदर्शकपणे ठरवल्या जातात.",
+            svg: SVGS.fee, cap: "संस्थात्मक भागीदारी अटी"
+          },
+          {
+            eyebrow: "मुख्य संदेश",
+            title: "खरा प्रभाव तेव्हाच असतो जेव्हा प्रत्येक गरजू कुटुंबाला योग्य दिशा मिळते.",
+            sub: "चला एकत्र येऊन पारदर्शक क्लेम सहाय्य उभारूया.",
+            type: "punchy"
+          }
+        ]
+      }
+    }
+  }
+};
+
+let lang = 'en';
+let track = 'intro';
+let slideIdx = 0;
+
+function getList() {
+  return track === 'intro' ? DECK[lang].intro : DECK[lang].tracks[track].slides;
+}
+
+function openTrack(t, i = 0) {
+  track = t;
+  slideIdx = i;
+  render();
+}
+
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + l).classList.add('active');
+  document.getElementById('btn-hub').textContent = DECK[lang].ui.all;
+  document.getElementById('btn-fs').textContent = DECK[lang].ui.fs;
+  document.getElementById('btn-pdf').textContent = DECK[lang].ui.pdf;
+  render();
+}
+
+function nextSlide() {
+  const list = getList();
+  if (slideIdx < list.length - 1) {
+    slideIdx++;
+    render();
+  }
+}
+
+function prevSlide() {
+  if (slideIdx > 0) {
+    slideIdx--;
+    render();
+  } else if (track !== 'intro') {
+    openTrack('intro', 2);
+  }
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+function render() {
+  const ui = DECK[lang].ui;
+  const list = getList();
+  const s = list[slideIdx];
+  const root = document.getElementById('slide-root');
+
+  document.getElementById('progress-fill').style.width = `${((slideIdx + 1) / list.length) * 100}%`;
+
+  let bodyHtml = '';
+  if (s.type === 'about') {
+    bodyHtml += `<div class="cards-3">` +
+      s.cards.map(c => `<div class="info-card"><h3>${c.t}</h3><p>${c.d}</p></div>`).join('') +
+      `</div><div class="cred-grid">` +
+      s.creds.map(cr => `<div class="cred-item"><strong>${cr.k}</strong><span>${cr.v}</span></div>`).join('') +
+      `</div>`;
+  } else if (s.type === 'hub') {
+    bodyHtml += `<div class="cards-5">` +
+      s.items.map(it => `<button class="hub-card" onclick="openTrack('${it.id}', 0)">
+        <div class="hub-num">${it.n}</div>
+        <h3>${it.t}</h3>
+        <p>${it.d}</p>
+        <span class="hub-cta">${ui.open}</span>
+      </button>`).join('') + `</div>`;
+  } else if (s.type === 'fee') {
+    bodyHtml += `<div class="grid-2">
+      <div class="fee-hero">
+        <div class="fee-big">${s.feeBig}</div>
+        <div class="fee-sub">${s.feeSub}</div>
+        <div class="fee-meta">${s.feeMeta}</div>
+      </div>
+      <div class="visual-panel light">${s.svg}<div class="visual-cap">${s.cap || ''}</div></div>
+    </div>`;
+  } else if (s.type === 'punchy') {
+    bodyHtml += `<div class="punchy-stage">
+      <div class="punchy-quote">${s.title}</div>
+      <div class="punchy-sub">${s.sub}</div>
+      <button class="btn-gold" onclick="openTrack('intro', 2)">${ui.backHub}</button>
+    </div>`;
+  } else {
+    bodyHtml += `<div class="grid-2">
+      <div><ul class="clean-list">` +
+      s.bullets.map((b, i) => `<li><span class="bullet-badge">${i + 1}</span><span>${b}</span></li>`).join('') +
+      `</ul>` +
+      (s.cta ? `<div style="margin-top:20px;"><button class="btn-primary" onclick="nextSlide()">${s.cta}</button></div>` : '') +
+      `</div>
+      <div class="visual-panel ${track === 'intro' ? '' : 'light'}">${s.svg}<div class="visual-cap">${s.cap || ''}</div></div>
+    </div>`;
+  }
+
+  const headerHtml = s.type === 'punchy'
+    ? `<div class="slide-header"><span class="eyebrow">${s.eyebrow}</span></div>`
+    : `<div class="slide-header">
+        <span class="eyebrow">${s.eyebrow}</span>
+        <h2 class="slide-title">${s.title}</h2>
+        <p class="slide-sub">${s.sub}</p>
+      </div>`;
+
+  root.innerHTML = `<section class="slide">
+    <div>${headerHtml}</div>
+    <div class="slide-body">${bodyHtml}</div>
+    <div class="slide-footer">
+      <span><strong>${DECK[lang].footerLeft}</strong></span>
+      <span>${DECK[lang].footerRight}</span>
+    </div>
+  </section>`;
+
+  // Dots
+  const dots = document.getElementById('dots');
+  dots.innerHTML = '';
+  list.forEach((_, idx) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (idx === slideIdx ? ' active' : '');
+    d.setAttribute('aria-label', 'Slide ' + (idx + 1));
+    d.onclick = () => { slideIdx = idx; render(); };
+    dots.appendChild(d);
+  });
+  const counter = document.createElement('span');
+  counter.className = 'counter';
+  counter.textContent = `${slideIdx + 1} / ${list.length}`;
+  dots.appendChild(counter);
+
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  prevBtn.textContent = ui.prev;
+  nextBtn.textContent = ui.next;
+  prevBtn.disabled = (track === 'intro' && slideIdx === 0);
+  nextBtn.disabled = (slideIdx === list.length - 1);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+});
+
+setLang('en');
+</script>
+</body>
+</html>
