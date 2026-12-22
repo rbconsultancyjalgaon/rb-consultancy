@@ -30,7 +30,7 @@
       --transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -222,7 +222,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       list-style: none;
       flex-wrap: wrap;
     }
@@ -230,7 +230,7 @@
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       font-weight: 500;
       transition: var(--transition);
     }
@@ -778,6 +778,99 @@
       font-weight: 700;
     }
 
+    /* ================= SUCCESS STORIES SECTION ================= */
+    .stories-band {
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .story-card {
+      background: var(--surface-mist);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .story-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .story-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: #e0f2fe;
+      color: var(--navy-900);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .story-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-950);
+      line-height: 1.3;
+    }
+
+    .story-details {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .story-details li strong {
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    .story-outcome {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .story-outcome strong {
+      color: #064e3b;
+      font-weight: 800;
+    }
+
+    .stories-boundary {
+      margin-top: 28px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
     /* ================= CASHLESS DESK FEATURE BAND ================= */
     .cashless-band {
       background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 100%);
@@ -1201,6 +1294,7 @@
       .audience-strip,
       .about-grid,
       .services-grid,
+      .stories-grid,
       .cashless-grid,
       .docs-grid,
       .gov-grid,
@@ -1263,6 +1357,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#about" data-i18n="navAbout">About &amp; Vision</a></li>
         <li><a href="#services" data-i18n="navServices">Recovery Services</a></li>
+        <li><a href="#success-stories" data-i18n="navStories">Success Stories</a></li>
         <li><a href="#cashless" data-i18n="navCashless">Cashless TPA &amp; Desk</a></li>
         <li><a href="#inquiry-builder" data-i18n="navBuilder">Inquiry Builder</a></li>
         <li><a href="#governance" data-i18n="navGov">Rules &amp; FAQ</a></li>
@@ -1510,6 +1605,105 @@
           </div>
           <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('cashless_desk')" data-i18n="srv4Cta">Prepare Cashless Desk Note</button>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUCCESS STORIES & REAL OUTCOMES ================= -->
+  <section class="stories-band" id="success-stories">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="stTag">Anonymized Outcomes</span>
+        <h2 data-i18n="stTitle">Success Stories &amp; Real Outcomes</h2>
+        <p data-i18n="stDesc">
+          Anonymized case resolutions across health claim audits, cashless coordination, and hospital-desk escalations.
+        </p>
+      </div>
+
+      <div class="stories-grid">
+        <article class="story-card">
+          <span class="story-tag" data-i18n="st1Tag">Rejected Health Claim</span>
+          <h3 data-i18n="st1Title">Rejected Health Claim Overturned</h3>
+          <ul class="story-details">
+            <li data-i18n="st1Prob"><strong>Problem:</strong> A reimbursement claim (~₹2.40 lakh) for a 27-hour inpatient procedure under spinal anesthesia was repudiated as an unlisted day-care procedure.</li>
+            <li data-i18n="st1Act"><strong>Action:</strong> Audited clinical and billing records, highlighted continuous hospitalization and cardiac risks, and pursued Level-1 grievance and regulatory escalation.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st1Out"><strong>Outcome:</strong> ₹2,33,081 settled and approved for disbursement.</div>
+        </article>
+
+        <article class="story-card">
+          <span class="story-tag" data-i18n="st2Tag">Mis-Selling &amp; Free-Look Refund</span>
+          <h3 data-i18n="st2Title">Unauthorized Life Policy Refund</h3>
+          <ul class="story-details">
+            <li data-i18n="st2Prob"><strong>Problem:</strong> A life insurance policy was issued under a bank master policy without informed consent, with premiums debited from a credit card.</li>
+            <li data-i18n="st2Act"><strong>Action:</strong> Filed a Free-Look cancellation request, compiled mis-selling documentation, and escalated across insurer and bank channels.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st2Out"><strong>Outcome:</strong> ₹12,602 refunded and case closed.</div>
+        </article>
+
+        <article class="story-card">
+          <span class="story-tag" data-i18n="st3Tag">Delayed / Closed Claim Recovery</span>
+          <h3 data-i18n="st3Title">Arbitrary Claim Closure Reversed</h3>
+          <ul class="story-details">
+            <li data-i18n="st3Prob"><strong>Problem:</strong> A ₹3,09,917 nominee reimbursement claim was closed administratively following the policyholder's passing.</li>
+            <li data-i18n="st3Act"><strong>Action:</strong> Submitted treating-doctor certification, itemized bills, delay-condonation representation, and nominee NEFT records with grievance follow-up.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st3Out"><strong>Outcome:</strong> ₹2,65,912 approved and settled.</div>
+        </article>
+
+        <article class="story-card">
+          <span class="story-tag" data-i18n="st4Tag">Reimbursement Settlement</span>
+          <h3 data-i18n="st4Title">Inpatient Reimbursement Settled</h3>
+          <ul class="story-details">
+            <li data-i18n="st4Prob"><strong>Problem:</strong> An ₹85,192 inpatient hospitalization claim required documentation verification and deduction reconciliation.</li>
+            <li data-i18n="st4Act"><strong>Action:</strong> Completed compliance checks and verified non-payable deductions against policy terms.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st4Out"><strong>Outcome:</strong> ₹72,498 transferred (net of ₹12,694 non-payable items).</div>
+        </article>
+
+        <article class="story-card">
+          <span class="story-tag" data-i18n="st5Tag">Cashless Recovery</span>
+          <h3 data-i18n="st5Title">Cashless Claim Recovery After 13+ Months of TPA Delay</h3>
+          <ul class="story-details">
+            <li data-i18n="st5Prob"><strong>Problem:</strong> Approved cashless inpatient claim of ₹67,778 remained unpaid for over a year despite prior authorization and complete post-discharge submission.</li>
+            <li data-i18n="st5Act"><strong>Action:</strong> Built a documented escalation trail, routed the dispute to the acquiring claims desk, and recorded formal status admissions on a helpline call.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st5Out"><strong>Outcome:</strong> ₹67,778 settled and cleared for reconciliation.</div>
+        </article>
+
+        <article class="story-card">
+          <span class="story-tag" data-i18n="st6Tag">Provider Empanelment</span>
+          <h3 data-i18n="st6Title">Excluded Hospital Listing Reversal &amp; Direct Empanelment</h3>
+          <ul class="story-details">
+            <li data-i18n="st6Prob"><strong>Problem:</strong> A compliant pediatric facility was placed on an insurer's excluded-hospital list despite prior full settlement of a legitimate claim.</li>
+            <li data-i18n="st6Act"><strong>Action:</strong> Submitted prior settlement proof, escalated across senior grievance and network desks, and issued a formal legal ultimatum on reputation risk.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st6Out"><strong>Outcome:</strong> Exclusion contested to direct outreach; rate list finalized and direct empanelment MOU in progress.</div>
+        </article>
+
+        <article class="story-card">
+          <span class="story-tag" data-i18n="st7Tag">Verification &amp; Delay Recovery</span>
+          <h3 data-i18n="st7Title">Delayed Claim Settled Above Claimed Amount</h3>
+          <ul class="story-details">
+            <li data-i18n="st7Prob"><strong>Problem:</strong> A ₹79,000 inpatient claim for a 5-day hospitalization stalled past expected resolution timelines despite physical verification.</li>
+            <li data-i18n="st7Act"><strong>Action:</strong> Answered post-verification queries, submitted written confirmations and 24x7 lab authenticity certification, and followed up through escalation channels.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st7Out"><strong>Outcome:</strong> ₹81,000 disbursed and case closed.</div>
+        </article>
+
+        <article class="story-card">
+          <span class="story-tag" data-i18n="st8Tag">Cashless Recovery</span>
+          <h3 data-i18n="st8Title">Stalled Cashless Claim Recovered</h3>
+          <ul class="story-details">
+            <li data-i18n="st8Prob"><strong>Problem:</strong> A ₹2,00,000 specialty hospital cashless claim remained pending since February 2024.</li>
+            <li data-i18n="st8Act"><strong>Action:</strong> Coordinated structured follow-ups, rebuttal documentation, and escalations while declining unwarranted waiver pressure.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st8Out"><strong>Outcome:</strong> ₹2,00,000 recovered successfully.</div>
+        </article>
+      </div>
+
+      <div class="stories-boundary" data-i18n="stBoundary">
+        <strong>Note:</strong> RB Consultancy acts strictly as a facilitator (not an insurer, TPA, or legal advocate). Outcomes depend on individual policy terms, clinical records, and regulatory decisions.
       </div>
     </div>
   </section>
@@ -1780,7 +1974,7 @@
           <div class="form-row-2">
             <div class="form-group">
               <label for="counterparty" data-i18n="lblParty">Insurer / TPA / Buyer / Hospital</label>
-              <input type="text" id="counterparty" class="form-control" placeholder="e.g., Star Health / Medi Assist / Buyer Name" />
+              <input type="text" id="counterparty" class="form-control" placeholder="e.g., Insurer / TPA / Buyer Name" />
             </div>
             <div class="form-group">
               <label for="amountVal" data-i18n="lblAmount">Claim / Due / Bill Amount (₹)</label>
@@ -1888,6 +2082,7 @@
         brandSub: "Clear Claim | Secure Cash Flow",
         navAbout: "About & Vision",
         navServices: "Recovery Services",
+        navStories: "Success Stories",
         navCashless: "Cashless TPA & Desk",
         navBuilder: "Inquiry Builder",
         navGov: "Rules & FAQ",
@@ -1962,6 +2157,50 @@
         srv4P2: "TPA query responses & final discharge bill review",
         srv4P3: "Settlement & short-paid deduction tracking",
         srv4Cta: "Prepare Cashless Desk Note",
+        stTag: "Anonymized Outcomes",
+        stTitle: "Success Stories & Real Outcomes",
+        stDesc: "Anonymized case resolutions across health claim audits, cashless coordination, and hospital-desk escalations.",
+        st1Tag: "Rejected Health Claim",
+        st1Title: "Rejected Health Claim Overturned",
+        st1Prob: "<strong>Problem:</strong> A reimbursement claim (~₹2.40 lakh) for a 27-hour inpatient procedure under spinal anesthesia was repudiated as an unlisted day-care procedure.",
+        st1Act: "<strong>Action:</strong> Audited clinical and billing records, highlighted continuous hospitalization and cardiac risks, and pursued Level-1 grievance and regulatory escalation.",
+        st1Out: "<strong>Outcome:</strong> ₹2,33,081 settled and approved for disbursement.",
+        st2Tag: "Mis-Selling & Free-Look Refund",
+        st2Title: "Unauthorized Life Policy Refund",
+        st2Prob: "<strong>Problem:</strong> A life insurance policy was issued under a bank master policy without informed consent, with premiums debited from a credit card.",
+        st2Act: "<strong>Action:</strong> Filed a Free-Look cancellation request, compiled mis-selling documentation, and escalated across insurer and bank channels.",
+        st2Out: "<strong>Outcome:</strong> ₹12,602 refunded and case closed.",
+        st3Tag: "Delayed / Closed Claim Recovery",
+        st3Title: "Arbitrary Claim Closure Reversed",
+        st3Prob: "<strong>Problem:</strong> A ₹3,09,917 nominee reimbursement claim was closed administratively following the policyholder's passing.",
+        st3Act: "<strong>Action:</strong> Submitted treating-doctor certification, itemized bills, delay-condonation representation, and nominee NEFT records with grievance follow-up.",
+        st3Out: "<strong>Outcome:</strong> ₹2,65,912 approved and settled.",
+        st4Tag: "Reimbursement Settlement",
+        st4Title: "Inpatient Reimbursement Settled",
+        st4Prob: "<strong>Problem:</strong> An ₹85,192 inpatient hospitalization claim required documentation verification and deduction reconciliation.",
+        st4Act: "<strong>Action:</strong> Completed compliance checks and verified non-payable deductions against policy terms.",
+        st4Out: "<strong>Outcome:</strong> ₹72,498 transferred (net of ₹12,694 non-payable items).",
+        st5Tag: "Cashless Recovery",
+        st5Title: "Cashless Claim Recovery After 13+ Months of TPA Delay",
+        st5Prob: "<strong>Problem:</strong> Approved cashless inpatient claim of ₹67,778 remained unpaid for over a year despite prior authorization and complete post-discharge submission.",
+        st5Act: "<strong>Action:</strong> Built a documented escalation trail, routed the dispute to the acquiring claims desk, and recorded formal status admissions on a helpline call.",
+        st5Out: "<strong>Outcome:</strong> ₹67,778 settled and cleared for reconciliation.",
+        st6Tag: "Provider Empanelment",
+        st6Title: "Excluded Hospital Listing Reversal & Direct Empanelment",
+        st6Prob: "<strong>Problem:</strong> A compliant pediatric facility was placed on an insurer's excluded-hospital list despite prior full settlement of a legitimate claim.",
+        st6Act: "<strong>Action:</strong> Submitted prior settlement proof, escalated across senior grievance and network desks, and issued a formal legal ultimatum on reputation risk.",
+        st6Out: "<strong>Outcome:</strong> Exclusion contested to direct outreach; rate list finalized and direct empanelment MOU in progress.",
+        st7Tag: "Verification & Delay Recovery",
+        st7Title: "Delayed Claim Settled Above Claimed Amount",
+        st7Prob: "<strong>Problem:</strong> A ₹79,000 inpatient claim for a 5-day hospitalization stalled past expected resolution timelines despite physical verification.",
+        st7Act: "<strong>Action:</strong> Answered post-verification queries, submitted written confirmations and 24x7 lab authenticity certification, and followed up through escalation channels.",
+        st7Out: "<strong>Outcome:</strong> ₹81,000 disbursed and case closed.",
+        st8Tag: "Cashless Recovery",
+        st8Title: "Stalled Cashless Claim Recovered",
+        st8Prob: "<strong>Problem:</strong> A ₹2,00,000 specialty hospital cashless claim remained pending since February 2024.",
+        st8Act: "<strong>Action:</strong> Coordinated structured follow-ups, rebuttal documentation, and escalations while declining unwarranted waiver pressure.",
+        st8Out: "<strong>Outcome:</strong> ₹2,00,000 recovered successfully.",
+        stBoundary: "<strong>Note:</strong> RB Consultancy acts strictly as a facilitator (not an insurer, TPA, or legal advocate). Outcomes depend on individual policy terms, clinical records, and regulatory decisions.",
         clTag: "Cashless TPA & Desk (End-to-End Hospital)",
         clTitle: "Cashless TPA & Desk (End-to-End Hospital)",
         clDesc: "Helping hospitals and cashless desk teams reduce pre-auth delays, respond to TPA queries accurately, and track final cashless settlement cleanly—onsite or digitally across India.",
@@ -2076,6 +2315,7 @@
         brandSub: "Clear Claim | Secure Cash Flow",
         navAbout: "आमच्याबद्दल व व्हिजन",
         navServices: "रिकव्हरी सेवा",
+        navStories: "यशोगाथा",
         navCashless: "कॅशलेस TPA व डेस्क",
         navBuilder: "चौकशी नोट तयार करा",
         navGov: "नियम व प्रश्नोत्तरे",
@@ -2150,6 +2390,50 @@
         srv4P2: "TPA क्वेरी उत्तरे व अंतिम डिस्चार्ज बिलाची तपासणी",
         srv4P3: "सेटलमेंट व कमी मिळालेल्या रकमेचा पाठपुरावा",
         srv4Cta: "कॅशलेस डेस्क नोट तयार करा",
+        stTag: "निनावी निकाल",
+        stTitle: "यशोगाथा व खरे निकाल",
+        stDesc: "हेल्थ क्लेम ऑडिट, कॅशलेस समन्वय आणि हॉस्पिटल-डेस्क पाठपुराव्यातील निनावी यशस्वी प्रकरणे.",
+        st1Tag: "नाकारलेला हेल्थ क्लेम",
+        st1Title: "नाकारलेला हेल्थ क्लेम मंजूर",
+        st1Prob: "<strong>समस्या:</strong> स्पायनल अ‍ॅनेस्थेशियाखाली २७ तास अ‍ॅडमिट राहून केलेल्या उपचाराचा ~₹२.४० लाखांचा रिइम्बर्समेंट क्लेम 'अनलिस्टेड डे-केअर' म्हणून नाकारला गेला होता.",
+        st1Act: "<strong>कार्यवाही:</strong> वैद्यकीय व बिलिंग कागदपत्रांचे ऑडिट केले, २४+ तासांचे हॉस्पिटलायझेशन व हृदयविकाराचा धोका स्पष्ट करून लेव्हल-१ तक्रार आणि नियामक पाठपुरावा केला.",
+        st1Out: "<strong>निकाल:</strong> ₹२,३३,०८१ मंजूर होऊन पैसे जमा करण्याची प्रक्रिया पूर्ण.",
+        st2Tag: "चुकीची विक्री व फ्री-लूक परतावा",
+        st2Title: "परवानगीशिवाय काढलेल्या पॉलिसीचा परतावा",
+        st2Prob: "<strong>समस्या:</strong> बँक मास्टर पॉलिसीअंतर्गत संमतीशिवाय जीवन विमा पॉलिसी जारी होऊन क्रेडिट कार्डमधून हप्ता कापला गेला होता.",
+        st2Act: "<strong>कार्यवाही:</strong> फ्री-लूक कॅन्सलेशन अर्ज दाखल केला, चुकीच्या विक्रीचे पुरावे गोळा केले आणि विमा कंपनी व बँक स्तरावर पाठपुरावा केला.",
+        st2Out: "<strong>निकाल:</strong> ₹१२,६०२ परत मिळाले आणि केस बंद झाली.",
+        st3Tag: "विलंबित / बंद क्लेम रिकव्हरी",
+        st3Title: "बंद केलेला नॉमिनी क्लेम पुन्हा मंजूर",
+        st3Prob: "<strong>समस्या:</strong> पॉलिसीधारकाच्या निधनानंतर ₹३,०९,९१७ चा नॉमिनी रिइम्बर्समेंट क्लेम प्रशासकीय कारणाने बंद करण्यात आला होता.",
+        st3Act: "<strong>कार्यवाही:</strong> डॉक्टरांचे प्रमाणपत्र, तपशीलवार बिले, विलंब माफीचे निवेदन आणि नॉमिनीचे NEFT कागदपत्रे सादर करून तक्रार पाठपुरावा केला.",
+        st3Out: "<strong>निकाल:</strong> ₹२,६५,९१२ मंजूर होऊन सेटल झाले.",
+        st4Tag: "रिइम्बर्समेंट सेटलमेंट",
+        st4Title: "इनपेशंट रिइम्बर्समेंट क्लेम सेटल",
+        st4Prob: "<strong>समस्या:</strong> ₹८५,१९२ च्या इनपेशंट हॉस्पिटलायझेशन क्लेमसाठी कागदपत्रे पडताळणी आणि कपात जुळवणीची गरज होती.",
+        st4Act: "<strong>कार्यवाही:</strong> सर्व आवश्यक कागदपत्रांची पूर्तता करून पॉलिसी अटींनुसार नॉन-पेएबल कपातीची तपासणी केली.",
+        st4Out: "<strong>निकाल:</strong> ₹७२,४९८ जमा झाले (₹१२,६९४ नॉन-पेएबल वजा जाता).",
+        st5Tag: "कॅशलेस रिकव्हरी",
+        st5Title: "१३+ महिन्यांच्या TPA विलंबानंतर कॅशलेस क्लेम वसुली",
+        st5Prob: "<strong>समस्या:</strong> प्री-ऑथ मंजुरी आणि डिस्चार्जनंतर पूर्ण कागदपत्रे सादर करूनही ₹६७,७७८ चा कॅशलेस क्लेम वर्षभरापासून थकित होता.",
+        st5Act: "<strong>कार्यवाही:</strong> लेखी पाठपुराव्याची साखळी तयार केली, प्रकरण संबंधित क्लेम्स डेस्ककडे पाठवले आणि हेल्पलाइन कॉलवर अधिकृत स्थितीची नोंद घेतली.",
+        st5Out: "<strong>निकाल:</strong> ₹६७,७७८ मंजूर होऊन क्लिअर झाले.",
+        st6Tag: "हॉस्पिटल एम्पॅनेलमेंट",
+        st6Title: "वगळलेल्या हॉस्पिटल यादीतून पुनर्स्थापना व थेट एम्पॅनेलमेंट",
+        st6Prob: "<strong>समस्या:</strong> आधीचा योग्य क्लेम पूर्णपणे सेटल झालेला असतानाही एका बालरुग्णालयाला विमा कंपनीने वगळलेल्या यादीत (Excluded List) टाकले होते.",
+        st6Act: "<strong>कार्यवाही:</strong> आधीच्या सेटलमेंटचा पुरावा सादर केला, वरिष्ठ तक्रार व नेटवर्क डेस्ककडे पाठपुरावा केला आणि प्रतिष्ठेच्या नुकसानीबाबत कायदेशीर नोटीस दिली.",
+        st6Out: "<strong>निकाल:</strong> कंपनीकडून थेट संपर्क सुरू; दर यादी अंतिम झाली असून थेट एम्पॅनेलमेंट MOU ची प्रक्रिया सुरू आहे.",
+        st7Tag: "पडताळणी व विलंब रिकव्हरी",
+        st7Title: "विलंबित क्लेम मागितलेल्या रकमेपेक्षा जास्त मंजूर",
+        st7Prob: "<strong>समस्या:</strong> ५ दिवसांच्या उपचाराचा ₹७९,००० चा क्लेम प्रत्यक्ष पडताळणी (Physical Verification) होऊनही ठरलेल्या वेळेपेक्षा जास्त काळ अडकला होता.",
+        st7Act: "<strong>कार्यवाही:</strong> पडताळणीनंतरच्या क्वेरींना उत्तरे दिली, लेखी स्पष्टीकरण व २४x७ लॅब प्रमाणपत्र सादर करून वरिष्ठ स्तरावर पाठपुरावा केला.",
+        st7Out: "<strong>निकाल:</strong> ₹८१,००० जमा झाले आणि केस यशस्वीपणे बंद झाली.",
+        st8Tag: "कॅशलेस रिकव्हरी",
+        st8Title: "अडकलेला कॅशलेस क्लेम वसूल",
+        st8Prob: "<strong>समस्या:</strong> एका स्पेशॅलिटी हॉस्पिटलचा ₹२,००,००० चा कॅशलेस क्लेम फेब्रुवारी २०२४ पासून प्रलंबित होता.",
+        st8Act: "<strong>कार्यवाही:</strong> अयोग्य सवलतीचा दबाव नाकारून नियोजनबद्ध पाठपुरावा, तांत्रिक उत्तरे आणि वरिष्ठ स्तरावर समन्वय साधला.",
+        st8Out: "<strong>निकाल:</strong> ₹२,००,००० यशस्वीपणे वसूल झाले.",
+        stBoundary: "<strong>टीप:</strong> RB Consultancy केवळ फॅसिलिटेटर म्हणून काम करते (विमा कंपनी, TPA किंवा वकील नाही). निकाल हे पॉलिसी अटी, वैद्यकीय नोंदी आणि नियामक निर्णयांवर अवलंबून असतात.",
         clTag: "कॅशलेस TPA व डेस्क (संपूर्ण हॉस्पिटल व्यवस्थापन)",
         clTitle: "कॅशलेस TPA व डेस्क (संपूर्ण हॉस्पिटल व्यवस्थापन)",
         clDesc: "संपूर्ण भारतातील हॉस्पिटल आणि कॅशलेस डेस्क टीमसाठी ऑनसाईट किंवा डिजिटल पद्धतीने प्री-ऑथ विलंब कमी करणे, TPA क्वेरींना जलद उत्तर देणे आणि अंतिम कॅशलेस सेटलमेंटचा व्यवस्थित पाठपुरावा करणे.",
