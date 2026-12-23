@@ -481,7 +481,7 @@
     .metric-box strong { display: block; color: var(--navy-900); font-size: 1.03rem; }
     .metric-box span { font-size: 0.78rem; color: var(--text-secondary); }
 
-    .service-points, .story-details, .docs-col ul, .gov-list {
+    .service-points, .story-details, .docs-col ul, .gov-list, .terms-list {
       list-style: none;
       display: flex;
       flex-direction: column;
@@ -493,15 +493,16 @@
 
     .service-points li::before { content: "→ "; color: var(--accent-emerald-dark); font-weight: 700; }
     .docs-col ul li::before { content: "✓ "; color: var(--accent-emerald-dark); font-weight: 700; }
-    .gov-list li::before { content: "• "; color: var(--accent-emerald-dark); font-weight: 800; }
+    .gov-list li::before, .terms-list li::before { content: "• "; color: var(--accent-emerald-dark); font-weight: 800; }
 
-    /* ================= SUCCESS STORIES 3x3 GRID (NO DROPDOWN) ================= */
+    /* ================= SUCCESS STORIES 3x3 GRID ================= */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     .filter-btn {
@@ -519,6 +520,14 @@
       background: linear-gradient(135deg, #10b981, #0284c7);
       color: #ffffff;
       border-color: transparent;
+    }
+
+    .story-count-hint {
+      text-align: center;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
     }
 
     .stories-grid {
@@ -596,7 +605,7 @@
     .cashless-card h3 { color: #7dd3fc; margin-bottom: 8px; }
     .cashless-card p { color: #cbd5e1; font-size: 0.9rem; }
 
-    /* ================= GOVERNANCE BANNER (ALWAYS VISIBLE) ================= */
+    /* ================= GOVERNANCE & TERMS ================= */
     .liability-highlight {
       background: #fff7ed;
       border: 1px solid #fdba74;
@@ -607,6 +616,18 @@
       color: #7c2d12;
       font-size: 0.9rem;
     }
+
+    .terms-box {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .terms-box h3 { color: var(--navy-950); margin-bottom: 8px; }
+    .terms-box strong { color: var(--navy-900); }
 
     /* ================= INQUIRY BUILDER ================= */
     .builder-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 26px; align-items: start; }
@@ -739,7 +760,7 @@
         <li><a href="#services" data-i18n="navServices">Services</a></li>
         <li><a href="#success-stories" data-i18n="navStories">Success Stories</a></li>
         <li><a href="#cashless" data-i18n="navCashless">Cashless Desk</a></li>
-        <li><a href="#governance" data-i18n="navGov">Rules &amp; Liability</a></li>
+        <li><a href="#governance" data-i18n="navGov">Rules &amp; Terms</a></li>
         <li><a href="#inquiry-builder" data-i18n="navBuilder">Inquiry</a></li>
         <li><a href="#contact" data-i18n="navContact">Contact</a></li>
       </ul>
@@ -887,7 +908,7 @@
     </div>
   </section>
 
-  <!-- SUCCESS STORIES (3x3 GRID, NO DROPDOWN) -->
+  <!-- SUCCESS STORIES (3x3 GRID) -->
   <section class="band-white" id="success-stories">
     <div class="container">
       <div class="section-head">
@@ -902,6 +923,7 @@
         <button type="button" class="filter-btn" onclick="filterStories('cashless', this)" data-i18n="fltCashless">Cashless Desk</button>
         <button type="button" class="filter-btn" onclick="filterStories('empanelment', this)" data-i18n="fltEmpanel">Empanelment</button>
       </div>
+      <div class="story-count-hint" id="storyCountHint">Showing 9 of 9</div>
 
       <div class="stories-grid" id="storiesGrid">
         <article class="story-card" data-cat="health">
@@ -1084,17 +1106,28 @@
     </div>
   </section>
 
-  <!-- RULES, LIABILITY & FAQ (ALWAYS VISIBLE) -->
+  <!-- RULES, TERMS, LIABILITY & FAQ (ALWAYS VISIBLE) -->
   <section id="governance">
     <div class="container">
       <div class="section-head">
         <span class="section-tag" data-i18n="govTag">Compliance &amp; Clarity</span>
         <h2 data-i18n="govTitle">Terms, Liability &amp; Common Questions</h2>
-        <p data-i18n="govDesc">Facilitator scope, document responsibility, and answers to common questions.</p>
+        <p data-i18n="govDesc">Facilitator scope, website terms, document responsibility, and common questions.</p>
       </div>
 
       <div class="liability-highlight" data-i18n="liabilityBanner">
         <strong>Liability &amp; Facilitator Notice:</strong> RB Consultancy is a Facilitator Only. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely with the client and document-issuing authorities.
+      </div>
+
+      <div class="terms-box">
+        <h3 data-i18n="termsTitle">Terms &amp; Conditions (Website Summary)</h3>
+        <ul class="terms-list">
+          <li data-i18n="term1"><strong>Facilitator-Only Capacity:</strong> RB Consultancy (UDYAM-MH-14-0183662) is not an insurer, TPA, agent, broker, or court advocate.</li>
+          <li data-i18n="term2"><strong>No Guaranteed Outcome:</strong> Approvals, cashless sanctions, deduction reversals, empanelments, or recoveries depend on policy terms, clinical facts, and deciding authorities.</li>
+          <li data-i18n="term3"><strong>Communication &amp; CC Rule:</strong> Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official emails so audit trails and response deadlines remain intact.</li>
+          <li data-i18n="term4"><strong>Document Responsibility:</strong> Primary generation, genuineness, and legal/financial liability for all records rest solely with the client and issuing authorities.</li>
+          <li data-i18n="term5"><strong>Written Fee Terms &amp; Privacy:</strong> Fees/expenses follow written onboarding terms. Do not send sensitive IDs or raw medical photos in initial messages.</li>
+        </ul>
       </div>
 
       <div class="gov-grid" style="margin-bottom:20px;">
@@ -1223,12 +1256,13 @@
 
   <script>
     let currentLang = "en";
+    let activeStoryFilter = "all";
 
     const TRANSLATIONS = {
       en: {
         brandSub: "Clear Claim | Secure Cash Flow",
         navAbout: "About", navServices: "Services", navStories: "Success Stories",
-        navCashless: "Cashless Desk", navGov: "Rules & Liability", navBuilder: "Inquiry", navContact: "Contact", navCta: "Prepare Inquiry",
+        navCashless: "Cashless Desk", navGov: "Rules & Terms", navBuilder: "Inquiry", navContact: "Contact", navCta: "Prepare Inquiry",
         tickerText: '<span class="csr-ticker-badge">Career</span> Hiring: Consultancy Representatives | Full / Part-Time | Case-Based (No Fixed Salary) | Across All Maharashtra',
         heroPill: "<span>◆</span> Claim Recovery, MSME Dues &amp; Hospital Cashless Desk",
         heroTitle: 'Recover <span class="gradient-text">Rejected Health Claims</span>, Overdue Dues &amp; Streamline <span class="gradient-text">Cashless Desk</span>',
@@ -1260,6 +1294,7 @@
         stTag: "Anonymized Outcomes", stTitle: "Some of Our Success Stories",
         stDesc: "Anonymized case resolutions across health claim audits, cashless coordination, and hospital-desk escalations.",
         fltAll: "All", fltHealth: "Health Claims", fltCashless: "Cashless Desk", fltEmpanel: "Empanelment",
+        countFmt: "Showing {shown} of {total}",
         st1Tag: "Rejected Health Claim", st1Title: "Rejected Health Claim Overturned",
         st1Prob: "<strong>Problem:</strong> ~₹2.40 lakh reimbursement claim for a 27-hour inpatient procedure repudiated as unlisted day-care.",
         st1Act: "<strong>Action:</strong> Audited clinical/billing records, highlighted continuous stay &amp; cardiac risks, and escalated.",
@@ -1308,8 +1343,14 @@
         docsHealthHead: "Health Claims", docsH1: "Policy copy, health card & claim/CCN no.", docsH2: "Rejection/deduction letter, ICP & itemized bill",
         docsCashlessHead: "Cashless Desk", docsC1: "Pre-auth, enhancement & TPA query logs", docsC2: "Settlement advice & TDS tracker",
         docsMsmeHead: "MSME Cases", docsM1: "Udyam certificate, GST & invoices", docsM2: "Delivery proof, ledger & reminders",
-        govTag: "Compliance & Clarity", govTitle: "Terms, Liability & Common Questions", govDesc: "Facilitator scope, document responsibility, and answers to common questions.",
+        govTag: "Compliance & Clarity", govTitle: "Terms, Liability & Common Questions", govDesc: "Facilitator scope, website terms, document responsibility, and common questions.",
         liabilityBanner: "<strong>Liability &amp; Facilitator Notice:</strong> RB Consultancy is a Facilitator Only. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely with the client and document-issuing authorities.",
+        termsTitle: "Terms & Conditions (Website Summary)",
+        term1: "<strong>Facilitator-Only Capacity:</strong> RB Consultancy (UDYAM-MH-14-0183662) is not an insurer, TPA, agent, broker, or court advocate.",
+        term2: "<strong>No Guaranteed Outcome:</strong> Approvals, cashless sanctions, deduction reversals, empanelments, or recoveries depend on policy terms, clinical facts, and deciding authorities.",
+        term3: "<strong>Communication &amp; CC Rule:</strong> Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official emails so audit trails and response deadlines remain intact.",
+        term4: "<strong>Document Responsibility:</strong> Primary generation, genuineness, and legal/financial liability for all records rest solely with the client and issuing authorities.",
+        term5: "<strong>Written Fee Terms &amp; Privacy:</strong> Fees/expenses follow written onboarding terms. Do not send sensitive IDs or raw medical photos in initial messages.",
         govLeftTitle: "Facilitator Role", govLeft1: "Aligned with IRDAI (PPHI) Regulations, 2024 and MSMED Act, 2006.", govLeft2: "Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official emails.",
         govRightTitle: "Liability Disclaimer", govRight1: "Document genuineness and legal/financial liabilities rest solely with the client and issuing authorities.", govRight2: "Outcomes depend on policy terms, clinical facts, and adjudicating authorities.",
         faq1Q: "Short-settled claims?", faq1A: "Yes—we audit deductions against policy clauses and clinical notes for reconsideration or Ombudsman escalation.",
@@ -1319,7 +1360,7 @@
         optFresh: "Fresh Claim Submissions", optRejected: "Rejected & Short-Settled Claims", optCashless: "Hospital Cashless Desk", optMsme: "MSME Cases",
         lblRef: "Policy / Claim / Invoice No.", lblParty: "Desk / Buyer / Hospital", lblAmount: "Amount (₹)", lblSummary: "Brief Issue / Status",
         btnRefresh: "Refresh", btnClear: "Clear", lblPreview: "Ready Summary (CC: rbconsultancyjalgaon@gmail.com)",
-        btnSendWa: "WhatsApp", btnSendMail: "Email Draft", btnCopy: "Copy", copiedMsg: "Copied to clipboard.",
+        btnSendWa: "WhatsApp", btnSendMail: "Email Draft", btnCopy: "Copy", copiedMsg: "Copied to clipboard.", copyFallbackMsg: "Selected text—press Ctrl+C / Cmd+C to copy.",
         privacyNote: "Please do not send ID documents or raw medical photos in your first message before onboarding.",
         conTitle: "Direct Desk", conDesc: "Start with a free preliminary check via WhatsApp or email.",
         mailTip: "Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official emails.",
@@ -1330,7 +1371,7 @@
       mr: {
         brandSub: "Clear Claim | Secure Cash Flow",
         navAbout: "माहिती", navServices: "सेवा", navStories: "यशोगाथा",
-        navCashless: "कॅशलेस डेस्क", navGov: "नियम व जबाबदारी", navBuilder: "चौकशी", navContact: "संपर्क", navCta: "नोट तयार करा",
+        navCashless: "कॅशलेस डेस्क", navGov: "नियम व अटी", navBuilder: "चौकशी", navContact: "संपर्क", navCta: "नोट तयार करा",
         tickerText: '<span class="csr-ticker-badge">संधी</span> भरती: कन्सल्टन्सी प्रतिनिधी | पूर्णवेळ / अर्धवेळ | केसनुसार (फिक्स पगार नाही) | संपूर्ण महाराष्ट्रात',
         heroPill: "<span>◆</span> क्लेम रिकव्हरी, MSME थकबाकी व हॉस्पिटल कॅशलेस डेस्क",
         heroTitle: 'नाकारलेले <span class="gradient-text">हेल्थ क्लेम</span>, थकबाकी परत मिळवा व <span class="gradient-text">कॅशलेस डेस्क</span> सोपे करा',
@@ -1362,6 +1403,7 @@
         stTag: "निनावी निकाल", stTitle: "आमच्या काही यशोगाथा",
         stDesc: "हेल्थ क्लेम तपासणी, कॅशलेस समन्वय आणि हॉस्पिटल-डेस्क पाठपुराव्यातील निनावी यशस्वी प्रकरणे.",
         fltAll: "सर्व", fltHealth: "हेल्थ क्लेम", fltCashless: "कॅशलेस डेस्क", fltEmpanel: "एम्पॅनेलमेंट",
+        countFmt: "{total} पैकी {shown} प्रकरणे दिसत आहेत",
         st1Tag: "नाकारलेला क्लेम", st1Title: "नाकारलेला हेल्थ क्लेम मंजूर",
         st1Prob: "<strong>समस्या:</strong> २७ तास भरती राहून केलेल्या उपचाराचा ~₹२.४० लाखांचा क्लेम 'डे-केअर' सांगून नाकारला होता.",
         st1Act: "<strong>केलेली मदत:</strong> रिपोर्ट व बिलांची तपासणी करून सलग भरती व हृदयाचा धोका स्पष्ट केला.",
@@ -1410,8 +1452,14 @@
         docsHealthHead: "हेल्थ क्लेम", docsH1: "पॉलिसी, कार्ड व क्लेम नंबर", docsH2: "रिजेक्शन पत्र, केस पेपर्स व बिल",
         docsCashlessHead: "कॅशलेस डेस्क", docsC1: "प्री-ऑथ, वाढ व क्वेरी नोंदी", docsC2: "सेटलमेंट व TDS हिशोब",
         docsMsmeHead: "MSME प्रकरणे", docsM1: "उद्यम, GST व बिले", docsM2: "पावती, लेजर व तगादे",
-        govTag: "नियम व स्पष्टता", govTitle: "नियम, जबाबदारी व सामान्य प्रश्न", govDesc: "मदतीची मर्यादा, कागदपत्रांची जबाबदारी व सामान्य प्रश्न.",
+        govTag: "नियम व स्पष्टता", govTitle: "नियम, अटी व सामान्य प्रश्न", govDesc: "मदतीची मर्यादा, वेबसाइट अटी, कागदपत्रांची जबाबदारी व सामान्य प्रश्न.",
         liabilityBanner: "<strong>जबाबदारी सूचना:</strong> आम्ही केवळ मदत करतो (Facilitator Only). कागदांची मूळ निर्मिती, सत्यता व त्यावरील सर्व कायदेशीर आणि आर्थिक जबाबदारी केवळ क्लायंट आणि कागदपत्रे देणाऱ्या संस्थेची राहील.",
+        termsTitle: "नियम व अटी (संक्षिप्त माहिती)",
+        term1: "<strong>केवळ मदत भूमिका:</strong> आम्ही (UDYAM-MH-14-0183662) विमा कंपनी, TPA, एजंट किंवा वकील नाही.",
+        term2: "<strong>खात्री नाही:</strong> मंजुरी, कॅशलेस किंवा वसुली ही पॉलिसी अटी, कागदपत्रे व निर्णयावर अवलंबून असते.",
+        term3: "<strong>CC नियम:</strong> ईमेलमध्ये <code>rbconsultancyjalgaon@gmail.com</code> CC ठेवा म्हणजे नोंदी सुरक्षित राहतील.",
+        term4: "<strong>कागदपत्र जबाबदारी:</strong> कागदांची सत्यता व कायदेशीर जबाबदारी केवळ क्लायंट आणि देणाऱ्या संस्थेची राहील.",
+        term5: "<strong>फी व गोपनीयता:</strong> फी लेखी अटींनुसार असते. सुरुवातीच्या मेसेजमध्ये ओळखपत्रे किंवा कच्चे फोटो पाठवू नका.",
         govLeftTitle: "मदतीची भूमिका", govLeft1: "IRDAI २०२४ व MSMED कायद्यानुसार काम.", govLeft2: "ईमेलमध्ये <code>rbconsultancyjalgaon@gmail.com</code> CC ठेवा.",
         govRightTitle: "जबाबदारी सूचना", govRight1: "कागदांची सत्यता व कायदेशीर जबाबदारी क्लायंटची राहील.", govRight2: "निकाल अटी व निर्णयावर अवलंबून असतात.",
         faq1Q: "कमी पैसे मिळाल्यास मदत?", faq1A: "होय, पॉलिसी अटी तपासून पुन्हा विचारणा किंवा लोकपाल तक्रार करता येते.",
@@ -1421,13 +1469,13 @@
         optFresh: "नवीन क्लेम", optRejected: "नाकारलेले व कमी मिळालेले क्लेम", optCashless: "कॅशलेस डेस्क", optMsme: "MSME प्रकरणे",
         lblRef: "पॉलिसी / क्लेम / बिल नंबर", lblParty: "संस्था / रुग्णालय", lblAmount: "रक्कम (₹)", lblSummary: "थोडक्यात माहिती",
         btnRefresh: "अपडेट", btnClear: "पुसा", lblPreview: "तयार नोट (CC: rbconsultancyjalgaon@gmail.com)",
-        btnSendWa: "WhatsApp", btnSendMail: "ईमेल", btnCopy: "कॉपी", copiedMsg: "कॉपी झाले.",
+        btnSendWa: "WhatsApp", btnSendMail: "ईमेल", btnCopy: "कॉपी", copiedMsg: "कॉपी झाले.", copyFallbackMsg: "मजकूर निवडला आहे; Ctrl+C / Cmd+C दाबा.",
         privacyNote: "सुरुवातीच्या मेसेजमध्ये ओळखपत्रे किंवा कच्चे फोटो पाठवू नका.",
         conTitle: "थेट संपर्क", conDesc: "मोफत पाहणीसाठी WhatsApp किंवा ईमेल करा.",
         mailTip: "ईमेलमध्ये <code>rbconsultancyjalgaon@gmail.com</code> CC ठेवा.",
         conBtnWa: "WhatsApp +91 93255 64770", conBtnMail: "ईमेल करा",
         metaFirm: "उद्यम", metaAddr: "पत्ता", metaPhone: "फोन", metaEmail: "ईमेल",
-        footBrand: "RB Consultancy • Clear Claim | Secure Cash Flow", footDisclaimer: "केवळ मदत — नियम व जबाबदारी"
+        footBrand: "RB Consultancy • Clear Claim | Secure Cash Flow", footDisclaimer: "केवळ मदत — नियम व अटी"
       }
     };
 
@@ -1510,24 +1558,47 @@
     }
 
     function copySummary() {
-      const text = document.getElementById("previewText").value;
-      const msg = TRANSLATIONS[currentLang].copiedMsg;
+      const el = document.getElementById("previewText");
+      const text = el.value;
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => { document.getElementById("copyStatus").textContent = msg; });
+        navigator.clipboard.writeText(text).then(() => {
+          document.getElementById("copyStatus").textContent = dict.copiedMsg;
+        }).catch(() => {
+          el.select();
+          document.getElementById("copyStatus").textContent = dict.copyFallbackMsg;
+        });
       } else {
-        const el = document.getElementById("previewText");
         el.select();
-        document.execCommand("copy");
-        document.getElementById("copyStatus").textContent = msg;
+        try {
+          document.execCommand("copy");
+          document.getElementById("copyStatus").textContent = dict.copiedMsg;
+        } catch (e) {
+          document.getElementById("copyStatus").textContent = dict.copyFallbackMsg;
+        }
+      }
+    }
+
+    function updateStoryCount() {
+      const cards = Array.from(document.querySelectorAll("#storiesGrid .story-card"));
+      const shown = cards.filter(c => c.style.display !== "none").length;
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      const hint = document.getElementById("storyCountHint");
+      if (hint) {
+        hint.textContent = dict.countFmt
+          .replace("{shown}", String(shown))
+          .replace("{total}", String(cards.length));
       }
     }
 
     function filterStories(cat, btn) {
+      activeStoryFilter = cat;
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      if (btn) btn.classList.add("active");
       document.querySelectorAll("#storiesGrid .story-card").forEach(card => {
         card.style.display = (cat === "all" || card.dataset.cat === cat) ? "" : "none";
       });
+      updateStoryCount();
     }
 
     function setLang(lang) {
@@ -1540,11 +1611,13 @@
         const key = el.getAttribute("data-i18n");
         if (dict[key] !== undefined) el.innerHTML = dict[key];
       });
+      updateStoryCount();
       updatePreview();
     }
 
     function toggleMenu() { document.getElementById("navLinks").classList.toggle("open"); }
     document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open")));
+    updateStoryCount();
     updatePreview();
   </script>
 </body>
