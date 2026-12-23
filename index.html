@@ -42,7 +42,7 @@
       font-family: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--surface-mist);
       color: var(--text-primary);
-      line-height: 1.65;
+      line-height: 1.66;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -54,9 +54,9 @@
 
     .container {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 24px;
     }
 
     /* ================= BUTTONS ================= */
@@ -142,7 +142,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
+      min-height: 74px;
       gap: 12px;
     }
 
@@ -155,8 +155,8 @@
     }
 
     .brand-logo-wrap {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: linear-gradient(135deg, #0b2242 0%, #123566 100%);
       border: 2px solid rgba(56, 189, 248, 0.65);
@@ -169,12 +169,12 @@
     .brand-logo-text {
       font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #ffffff;
     }
 
     .brand-meta { display: flex; flex-direction: column; }
-    .brand-name { font-size: 1.1rem; font-weight: 800; color: #ffffff; line-height: 1.15; }
+    .brand-name { font-size: 1.12rem; font-weight: 800; color: #ffffff; line-height: 1.15; }
     .brand-sub { font-size: 0.72rem; color: #93c5fd; }
 
     .nav-links {
@@ -214,7 +214,7 @@
       overflow: hidden;
       white-space: nowrap;
       padding: 8px 0;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 600;
     }
 
@@ -223,7 +223,7 @@
       color: #f8fafc;
       text-decoration: none;
       padding-left: 100%;
-      animation: rbcTickerScroll 22s linear infinite;
+      animation: rbcTickerScroll 28s linear infinite;
     }
 
     .csr-ticker-bar:hover .csr-ticker-link { animation-play-state: paused; }
@@ -253,13 +253,13 @@
         radial-gradient(circle at 15% 84%, rgba(56, 189, 248, 0.18), transparent 45%),
         linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 58%, #0e2d57 100%);
       color: #ffffff;
-      padding: 58px 0 54px 0;
+      padding: 68px 0 64px 0;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.85fr;
-      gap: 32px;
+      gap: 38px;
       align-items: center;
     }
 
@@ -270,18 +270,18 @@
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.3);
       color: #7dd3fc;
-      padding: 5px 13px;
+      padding: 6px 14px;
       border-radius: var(--radius-pill);
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(1.95rem, 3.8vw, 2.9rem);
+      font-size: clamp(2rem, 3.9vw, 3rem);
       font-weight: 800;
-      line-height: 1.16;
-      margin-bottom: 14px;
+      line-height: 1.15;
+      margin-bottom: 16px;
     }
 
     .hero h1 span.gradient-text {
@@ -291,19 +291,19 @@
     }
 
     .hero p.lead {
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: #cbd5e1;
       max-width: 600px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .hero-trust-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
-      padding-top: 16px;
+      padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: #94a3b8;
     }
 
@@ -313,7 +313,7 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 26px;
       box-shadow: var(--shadow-lg);
     }
 
@@ -322,12 +322,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .hero-card-top h2 { font-size: 1.02rem; color: #ffffff; }
+    .hero-card-top h2 { font-size: 1.03rem; color: #ffffff; }
 
     .badge-live {
       background: rgba(16, 185, 129, 0.18);
@@ -343,15 +343,15 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .checklist-hd li {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      font-size: 0.87rem;
+      gap: 10px;
+      font-size: 0.88rem;
       color: #e2e8f0;
     }
 
@@ -371,36 +371,36 @@
     }
 
     .hero-card-note {
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: #94a3b8;
       background: rgba(6, 19, 38, 0.45);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .quick-jump-bar {
-      margin-top: 26px;
+      margin-top: 30px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      padding: 18px 20px;
     }
 
     .quick-jump-label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #7dd3fc;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .quick-jump-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
 
     .quick-jump-btn {
@@ -408,9 +408,9 @@
       color: var(--navy-950);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 12px 14px;
       font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: var(--transition);
@@ -421,126 +421,87 @@
       color: #ffffff;
     }
 
-    /* ================= COMPACT DROPDOWN SECTIONS ================= */
-    section.compact-sec { padding: 26px 0; }
+    /* ================= SECTIONS ================= */
+    section { padding: 68px 0; }
+    .band-white { background: var(--surface-white); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
 
-    details.rb-dropdown {
-      background: var(--surface-white);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    details.rb-dropdown summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 18px 24px;
-      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
-      font-size: 1.05rem;
+    .section-head { max-width: 740px; margin: 0 auto 42px; text-align: center; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--navy-950);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      user-select: none;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-emerald-dark);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
     }
 
-    details.rb-dropdown summary::-webkit-details-marker { display: none; }
-    details.rb-dropdown summary:hover { background: var(--surface-soft); }
+    .section-head h2 { font-size: clamp(1.55rem, 2.9vw, 2.2rem); color: var(--navy-950); margin-bottom: 10px; }
+    .section-head p { color: var(--text-secondary); font-size: 0.96rem; }
 
-    details.rb-dropdown summary::after {
-      content: "+";
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #e0f2fe;
-      color: var(--navy-900);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    details.rb-dropdown[open] summary::after {
-      content: "−";
-      background: var(--navy-900);
-      color: #ffffff;
-    }
-
-    details.rb-dropdown[open] summary { border-bottom: 1px solid var(--border-subtle); }
-
-    .rb-dropdown-body { padding: 24px; }
-
-    .summary-sub {
-      display: block;
-      font-family: "Inter", "Noto Sans Devanagari", sans-serif;
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* ================= INNER GRIDS ================= */
+    /* ================= GRIDS & CARDS ================= */
     .about-grid, .services-grid, .stories-grid, .cashless-grid, .steps-grid, .docs-grid, .gov-grid, .faq-list {
       display: grid;
-      gap: 18px;
+      gap: 20px;
     }
 
     .about-grid { grid-template-columns: 1.15fr 0.85fr; }
     .services-grid, .stories-grid, .gov-grid, .faq-list { grid-template-columns: repeat(2, 1fr); }
     .cashless-grid, .docs-grid { grid-template-columns: repeat(3, 1fr); }
-    .steps-grid { grid-template-columns: repeat(4, 1fr); }
+    .steps-grid { grid-template-columns: repeat(4, 1fr); margin-bottom: 24px; }
 
-    .info-box, .service-card, .story-card, .cashless-card, .step-card, .gov-panel, .faq-item {
+    .info-box, .service-card, .story-card, .step-card, .docs-col, .gov-panel, .faq-item {
       background: var(--surface-mist);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 20px;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .vision-stack { display: flex; flex-direction: column; gap: 16px; }
+    .vision-stack { display: flex; flex-direction: column; gap: 18px; }
 
     .pill-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .metric-box {
       background: #ffffff;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       text-align: center;
     }
 
-    .metric-box strong { display: block; color: var(--navy-900); font-size: 1rem; }
+    .metric-box strong { display: block; color: var(--navy-900); font-size: 1.03rem; }
     .metric-box span { font-size: 0.78rem; color: var(--text-secondary); }
 
     .service-points, .story-details, .docs-col ul, .gov-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 0.87rem;
+      gap: 8px;
+      font-size: 0.88rem;
       color: var(--text-secondary);
-      margin: 10px 0 14px;
+      margin: 12px 0 16px;
     }
 
     .service-points li::before { content: "→ "; color: var(--accent-emerald-dark); font-weight: 700; }
     .docs-col ul li::before { content: "✓ "; color: var(--accent-emerald-dark); font-weight: 700; }
+    .gov-list li::before { content: "• "; color: var(--accent-emerald-dark); font-weight: 800; }
 
     /* ================= SUCCESS STORIES FILTERS ================= */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
     .filter-btn {
@@ -548,8 +509,8 @@
       color: var(--navy-900);
       border: 1px solid rgba(15, 34, 66, 0.16);
       border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      font-size: 0.82rem;
+      padding: 8px 16px;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -565,41 +526,71 @@
       background: #e0f2fe;
       color: var(--navy-900);
       border-radius: var(--radius-pill);
-      padding: 3px 11px;
-      font-size: 0.73rem;
+      padding: 4px 12px;
+      font-size: 0.74rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .story-outcome {
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.87rem;
       color: #065f46;
       font-weight: 600;
     }
 
     .stories-boundary {
-      margin-top: 16px;
-      font-size: 0.82rem;
+      margin-top: 22px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.84rem;
       color: var(--text-secondary);
       text-align: center;
     }
 
-    /* ================= INQUIRY BUILDER ================= */
-    section.builder-sec { padding: 48px 0 28px; }
-    .section-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
-    .section-head h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); color: var(--navy-950); margin-bottom: 8px; }
-    .section-head p { color: var(--text-secondary); font-size: 0.95rem; }
+    /* ================= CASHLESS BAND ================= */
+    .cashless-band {
+      background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #ffffff;
+    }
 
-    .builder-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: start; }
-    .builder-form, .builder-preview {
-      background: var(--surface-white);
-      border: 1px solid var(--border-subtle);
+    .cashless-band .section-head h2 { color: #ffffff; }
+    .cashless-band .section-head p { color: #cbd5e1; }
+
+    .cashless-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-lg);
       padding: 24px;
+    }
+
+    .cashless-card h3 { color: #7dd3fc; margin-bottom: 8px; }
+    .cashless-card p { color: #cbd5e1; font-size: 0.9rem; }
+
+    /* ================= GOVERNANCE BANNER (ALWAYS VISIBLE) ================= */
+    .liability-highlight {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-left: 5px solid #c2410c;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      color: #7c2d12;
+      font-size: 0.9rem;
+    }
+
+    /* ================= INQUIRY BUILDER ================= */
+    .builder-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 26px; align-items: start; }
+    .builder-form, .builder-preview {
+      background: var(--surface-mist);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -612,59 +603,61 @@
       padding: 10px 13px;
       border-radius: 11px;
       border: 1px solid rgba(15, 34, 66, 0.16);
+      background: #ffffff;
       font-family: "Inter", "Noto Sans Devanagari", sans-serif;
       font-size: 0.89rem;
     }
 
-    textarea.form-control { min-height: 82px; resize: vertical; }
+    textarea.form-control { min-height: 84px; resize: vertical; }
 
     .preview-box {
       width: 100%;
-      min-height: 210px;
-      padding: 13px;
+      min-height: 215px;
+      padding: 14px;
       border-radius: 11px;
       border: 1px dashed rgba(15, 34, 66, 0.24);
+      background: #ffffff;
       font-family: "Inter", "Noto Sans Devanagari", sans-serif;
       font-size: 0.85rem;
       margin-bottom: 14px;
     }
 
     .preview-actions { display: flex; flex-wrap: wrap; gap: 9px; }
-    .privacy-note { margin-top: 10px; font-size: 0.79rem; color: var(--text-secondary); }
+    .privacy-note { margin-top: 10px; font-size: 0.8rem; color: var(--text-secondary); }
     .status-note { margin-top: 6px; font-size: 0.82rem; font-weight: 600; color: var(--accent-emerald-dark); }
 
     /* ================= CONTACT & FOOTER ================= */
-    section.contact-sec { padding: 28px 0 56px; }
     .contact-box {
       background: linear-gradient(145deg, var(--navy-950), var(--navy-800));
       color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 36px;
+      padding: 40px 36px;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
+      gap: 30px;
       align-items: center;
+      box-shadow: var(--shadow-lg);
     }
 
     .contact-box p { color: #cbd5e1; margin: 10px 0 16px; }
     .mail-tip {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: #bae6fd;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(125, 211, 252, 0.25);
       border-radius: 12px;
       padding: 11px 14px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .contact-meta {
       display: grid;
-      gap: 11px;
+      gap: 12px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-md);
-      padding: 20px;
-      font-size: 0.87rem;
+      padding: 22px;
+      font-size: 0.88rem;
     }
 
     .contact-meta span { display: block; font-size: 0.72rem; text-transform: uppercase; color: #7dd3fc; font-weight: 700; }
@@ -673,7 +666,7 @@
     footer.site-footer {
       background: var(--navy-950);
       color: #94a3b8;
-      padding: 28px 0;
+      padding: 32px 0;
       font-size: 0.83rem;
     }
 
@@ -691,11 +684,11 @@
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 72px;
+        top: 74px;
         left: 0;
         right: 0;
         background: var(--navy-950);
-        padding: 18px 22px;
+        padding: 18px 24px;
         gap: 12px;
       }
     }
@@ -718,10 +711,11 @@
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about-sec" data-i18n="navAbout">About</a></li>
-        <li><a href="#services-sec" data-i18n="navServices">Services</a></li>
-        <li><a href="#stories-sec" data-i18n="navStories">Success Stories</a></li>
-        <li><a href="#cashless-sec" data-i18n="navCashless">Cashless Desk</a></li>
+        <li><a href="#about" data-i18n="navAbout">About</a></li>
+        <li><a href="#services" data-i18n="navServices">Services</a></li>
+        <li><a href="#success-stories" data-i18n="navStories">Success Stories</a></li>
+        <li><a href="#cashless" data-i18n="navCashless">Cashless Desk</a></li>
+        <li><a href="#governance" data-i18n="navGov">Rules &amp; Liability</a></li>
         <li><a href="#inquiry-builder" data-i18n="navBuilder">Inquiry</a></li>
         <li><a href="#contact" data-i18n="navContact">Contact</a></li>
       </ul>
@@ -739,11 +733,12 @@
 
     <div class="csr-ticker-bar">
       <a href="#contact" class="csr-ticker-link" data-i18n="tickerText">
-        <span class="csr-ticker-badge">Career</span> Hiring Representatives | Case-Based | Maharashtra
+        <span class="csr-ticker-badge">Career</span> Hiring: Consultancy Representatives | Full / Part-Time | Case-Based (No Fixed Salary) | Across All Maharashtra
       </a>
     </div>
   </header>
 
+  <!-- HERO -->
   <section class="hero" id="top">
     <div class="container">
       <div class="hero-grid">
@@ -780,328 +775,306 @@
       <div class="quick-jump-bar">
         <span class="quick-jump-label" data-i18n="quickJumpLabel">Select What You Need Help With:</span>
         <div class="quick-jump-grid">
-          <button type="button" class="quick-jump-btn" onclick="openAndJump('services-sec', 'fresh_claim')" data-i18n="qjFresh">Fresh Claim Submissions</button>
-          <button type="button" class="quick-jump-btn" onclick="openAndJump('services-sec', 'rejected_claim')" data-i18n="qjRejected">Rejected &amp; Short-Settled Claims</button>
-          <button type="button" class="quick-jump-btn" onclick="openAndJump('cashless-sec', 'cashless_desk')" data-i18n="qjCashless">Hospital Cashless Desk</button>
-          <button type="button" class="quick-jump-btn" onclick="openAndJump('services-sec', 'msme_recovery')" data-i18n="qjMsme">MSME Cases</button>
+          <button type="button" class="quick-jump-btn" onclick="jumpToAndSelect('services', 'fresh_claim')" data-i18n="qjFresh">Fresh Claim Submissions</button>
+          <button type="button" class="quick-jump-btn" onclick="jumpToAndSelect('services', 'rejected_claim')" data-i18n="qjRejected">Rejected &amp; Short-Settled Claims</button>
+          <button type="button" class="quick-jump-btn" onclick="jumpToAndSelect('cashless', 'cashless_desk')" data-i18n="qjCashless">Hospital Cashless Desk</button>
+          <button type="button" class="quick-jump-btn" onclick="jumpToAndSelect('services', 'msme_recovery')" data-i18n="qjMsme">MSME Cases</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT DROPDOWN -->
-  <section class="compact-sec" id="about-sec">
+  <!-- ABOUT -->
+  <section class="band-white" id="about">
     <div class="container">
-      <details class="rb-dropdown">
-        <summary>
-          <span>
-            <span data-i18n="sumAbout">About RB Consultancy, Vision &amp; Credentials</span>
-            <span class="summary-sub" data-i18n="subAbout">MSME Udyam: UDYAM-MH-14-0183662 • Facilitator Only</span>
-          </span>
-        </summary>
-        <div class="rb-dropdown-body">
-          <div class="about-grid">
-            <div class="info-box">
-              <h3 data-i18n="aboutHeading">About Us</h3>
-              <p style="margin-top:8px;" data-i18n="aboutP1">
-                MSME-registered claim facilitation and revenue advisory desk (<strong>UDYAM-MH-14-0183662</strong>) with 15+ years of healthcare, billing, and insurance audit experience. We act strictly as a <strong>Facilitator Only</strong>—not an insurer, TPA, agent, or court advocate.
-              </p>
-              <div class="pill-metrics">
-                <div class="metric-box"><strong>15+ Yrs</strong><span data-i18n="stat1">Billing &amp; Audit Depth</span></div>
-                <div class="metric-box"><strong>IRDAI 2024</strong><span data-i18n="stat2">Rule Alignment</span></div>
-                <div class="metric-box"><strong>Pan-India</strong><span data-i18n="stat3">Onsite &amp; Digital</span></div>
-              </div>
-            </div>
-            <div class="vision-stack">
-              <div class="info-box">
-                <h3 data-i18n="visionHeading">Vision</h3>
-                <p style="margin-top:6px;" data-i18n="visionBody">Rule-driven claim recovery and cashless coordination free from avoidable rejections and delays.</p>
-              </div>
-              <div class="info-box">
-                <h3 data-i18n="missionHeading">Mission</h3>
-                <p style="margin-top:6px;" data-i18n="missionBody">Structured audits, clean documentation, timely escalations, and full CC transparency.</p>
-              </div>
-            </div>
+      <div class="section-head">
+        <span class="section-tag" data-i18n="aboutTag">About Us &amp; Vision</span>
+        <h2 data-i18n="aboutTitle">Practical Claim Expertise &amp; Transparent Facilitation</h2>
+        <p data-i18n="aboutDesc">Supporting policyholders, hospitals, and MSMEs with structured audits, clear documentation, and timely escalations across India.</p>
+      </div>
+      <div class="about-grid">
+        <div class="info-box">
+          <h3 data-i18n="aboutHeading">About RB Consultancy</h3>
+          <p style="margin-top:8px;" data-i18n="aboutP1">
+            MSME-registered claim facilitation and revenue advisory desk (<strong>UDYAM-MH-14-0183662</strong>) with 15+ years of healthcare, billing, and insurance audit experience. We act strictly as a <strong>Facilitator Only</strong>—not an insurer, TPA, agent, or court advocate.
+          </p>
+          <div class="pill-metrics">
+            <div class="metric-box"><strong>15+ Yrs</strong><span data-i18n="stat1">Billing &amp; Audit Depth</span></div>
+            <div class="metric-box"><strong>IRDAI 2024</strong><span data-i18n="stat2">Rule Alignment</span></div>
+            <div class="metric-box"><strong>Pan-India</strong><span data-i18n="stat3">Onsite &amp; Digital</span></div>
           </div>
         </div>
-      </details>
+        <div class="vision-stack">
+          <div class="info-box">
+            <h3 data-i18n="visionHeading">Vision</h3>
+            <p style="margin-top:6px;" data-i18n="visionBody">Rule-driven claim recovery and cashless coordination free from avoidable rejections and delays.</p>
+          </div>
+          <div class="info-box">
+            <h3 data-i18n="missionHeading">Mission</h3>
+            <p style="margin-top:6px;" data-i18n="missionBody">Structured audits, clean documentation, timely escalations, and full CC transparency.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- SERVICES DROPDOWN -->
-  <section class="compact-sec" id="services-sec">
+  <!-- SERVICES -->
+  <section id="services">
     <div class="container">
-      <details class="rb-dropdown">
-        <summary>
-          <span>
-            <span data-i18n="sumServices">Recovery &amp; Claim Services</span>
-            <span class="summary-sub" data-i18n="subServices">Fresh claims, rejections, short-settlements &amp; MSME recovery</span>
-          </span>
-        </summary>
-        <div class="rb-dropdown-body">
-          <div class="services-grid">
-            <div class="service-card">
-              <h3 data-i18n="srv2Title">Fresh Claim Submissions &amp; Query Handling</h3>
-              <ul class="service-points">
-                <li data-i18n="srv2P1">Pre-submission check &amp; tariff alignment</li>
-                <li data-i18n="srv2P2">Consolidated replies to TPA/insurer queries</li>
-              </ul>
-              <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('fresh_claim')" data-i18n="srv2Cta">Prepare Note</button>
-            </div>
-            <div class="service-card">
-              <h3 data-i18n="srv1Title">Rejected, Short-Settled &amp; Recovery Claims</h3>
-              <ul class="service-points">
-                <li data-i18n="srv1P1">Discharge summary, ICP &amp; deduction audit</li>
-                <li data-i18n="srv1P2">GRO, Bima Bharosa &amp; Ombudsman escalation</li>
-              </ul>
-              <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('rejected_claim')" data-i18n="srv1Cta">Prepare Note</button>
-            </div>
-            <div class="service-card">
-              <h3 data-i18n="srv3Title">MSME Cases &amp; Commercial Recovery</h3>
-              <ul class="service-points">
-                <li data-i18n="srv3P1">Invoice, PO, delivery proof &amp; ledger check</li>
-                <li data-i18n="srv3P2">Demand notices &amp; MSMED Act, 2006 workflows</li>
-              </ul>
-              <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('msme_recovery')" data-i18n="srv3Cta">Prepare Note</button>
-            </div>
-            <div class="service-card">
-              <h3 data-i18n="srv4Title">Hospital Cashless Desk</h3>
-              <ul class="service-points">
-                <li data-i18n="srv4P1">Pre-auth, enhancements &amp; TPA query replies</li>
-                <li data-i18n="srv4P2">Discharge approval &amp; settlement tracking</li>
-              </ul>
-              <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('cashless_desk')" data-i18n="srv4Cta">Prepare Note</button>
-            </div>
-          </div>
+      <div class="section-head">
+        <span class="section-tag" data-i18n="srvTag">Core Services</span>
+        <h2 data-i18n="srvTitle">Recovery &amp; Hospital Cashless Services</h2>
+        <p data-i18n="srvDesc">Select a service below to prepare your inquiry directly.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3 data-i18n="srv2Title">Fresh Claim Submissions &amp; Query Handling</h3>
+          <ul class="service-points">
+            <li data-i18n="srv2P1">Pre-submission check &amp; tariff alignment</li>
+            <li data-i18n="srv2P2">Consolidated replies to TPA/insurer queries</li>
+          </ul>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('fresh_claim')" data-i18n="srv2Cta">Prepare Note</button>
         </div>
-      </details>
+        <div class="service-card">
+          <h3 data-i18n="srv1Title">Rejected, Short-Settled &amp; Recovery Claims</h3>
+          <ul class="service-points">
+            <li data-i18n="srv1P1">Discharge summary, ICP &amp; deduction audit</li>
+            <li data-i18n="srv1P2">GRO, Bima Bharosa &amp; Ombudsman escalation</li>
+          </ul>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('rejected_claim')" data-i18n="srv1Cta">Prepare Note</button>
+        </div>
+        <div class="service-card">
+          <h3 data-i18n="srv3Title">MSME Cases &amp; Commercial Recovery</h3>
+          <ul class="service-points">
+            <li data-i18n="srv3P1">Invoice, PO, delivery proof &amp; ledger check</li>
+            <li data-i18n="srv3P2">Demand notices &amp; MSMED Act, 2006 workflows</li>
+          </ul>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('msme_recovery')" data-i18n="srv3Cta">Prepare Note</button>
+        </div>
+        <div class="service-card">
+          <h3 data-i18n="srv4Title">Hospital Cashless Desk</h3>
+          <ul class="service-points">
+            <li data-i18n="srv4P1">Pre-auth, enhancements &amp; TPA query replies</li>
+            <li data-i18n="srv4P2">Discharge approval &amp; settlement tracking</li>
+          </ul>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectCategoryAndScroll('cashless_desk')" data-i18n="srv4Cta">Prepare Note</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- SUCCESS STORIES DROPDOWN -->
-  <section class="compact-sec" id="stories-sec">
+  <!-- SUCCESS STORIES -->
+  <section class="band-white" id="success-stories">
     <div class="container">
-      <details class="rb-dropdown">
-        <summary>
-          <span>
-            <span data-i18n="sumStories">Success Stories &amp; Real Outcomes (8 Anonymized Cases)</span>
-            <span class="summary-sub" data-i18n="subStories">Filter by Health Claims, Cashless Desk, or Empanelment</span>
-          </span>
-        </summary>
-        <div class="rb-dropdown-body">
-          <div class="filter-bar" role="group" aria-label="Filter success stories">
-            <button type="button" class="filter-btn active" onclick="filterStories('all', this)" data-i18n="fltAll">All</button>
-            <button type="button" class="filter-btn" onclick="filterStories('health', this)" data-i18n="fltHealth">Health Claims</button>
-            <button type="button" class="filter-btn" onclick="filterStories('cashless', this)" data-i18n="fltCashless">Cashless Desk</button>
-            <button type="button" class="filter-btn" onclick="filterStories('empanelment', this)" data-i18n="fltEmpanel">Empanelment</button>
-          </div>
+      <div class="section-head">
+        <span class="section-tag" data-i18n="stTag">Anonymized Outcomes</span>
+        <h2 data-i18n="stTitle">Success Stories &amp; Real Outcomes</h2>
+        <p data-i18n="stDesc">Anonymized case resolutions across health claim audits, cashless coordination, and hospital-desk escalations.</p>
+      </div>
 
-          <div class="stories-grid" id="storiesGrid">
-            <article class="story-card" data-cat="health">
-              <span class="story-tag" data-i18n="st1Tag">Rejected Health Claim</span>
-              <h3 data-i18n="st1Title">Rejected Health Claim Overturned</h3>
-              <ul class="story-details">
-                <li data-i18n="st1Prob"><strong>Problem:</strong> A ~₹2.40 lakh reimbursement claim for a 27-hour inpatient procedure under spinal anesthesia was repudiated as an unlisted day-care procedure.</li>
-                <li data-i18n="st1Act"><strong>Action:</strong> Audited clinical and billing records, highlighted continuous hospitalization and cardiac risks, and pursued Level-1 grievance and regulatory escalation.</li>
-              </ul>
-              <div class="story-outcome" data-i18n="st1Out"><strong>Outcome:</strong> ₹2,33,081 settled and approved for disbursement.</div>
-            </article>
+      <div class="filter-bar" role="group" aria-label="Filter success stories">
+        <button type="button" class="filter-btn active" onclick="filterStories('all', this)" data-i18n="fltAll">All</button>
+        <button type="button" class="filter-btn" onclick="filterStories('health', this)" data-i18n="fltHealth">Health Claims</button>
+        <button type="button" class="filter-btn" onclick="filterStories('cashless', this)" data-i18n="fltCashless">Cashless Desk</button>
+        <button type="button" class="filter-btn" onclick="filterStories('empanelment', this)" data-i18n="fltEmpanel">Empanelment</button>
+      </div>
 
-            <article class="story-card" data-cat="health">
-              <span class="story-tag" data-i18n="st2Tag">Mis-Selling &amp; Free-Look Refund</span>
-              <h3 data-i18n="st2Title">Unauthorized Life Policy Refund</h3>
-              <ul class="story-details">
-                <li data-i18n="st2Prob"><strong>Problem:</strong> A life insurance policy was issued under a bank master policy without informed consent, with premiums debited from a credit card.</li>
-                <li data-i18n="st2Act"><strong>Action:</strong> Filed a Free-Look cancellation request, compiled mis-selling documentation, and escalated across insurer and bank channels.</li>
-              </ul>
-              <div class="story-outcome" data-i18n="st2Out"><strong>Outcome:</strong> ₹12,602 refunded and case closed.</div>
-            </article>
+      <div class="stories-grid" id="storiesGrid">
+        <article class="story-card" data-cat="health">
+          <span class="story-tag" data-i18n="st1Tag">Rejected Health Claim</span>
+          <h3 data-i18n="st1Title">Rejected Health Claim Overturned</h3>
+          <ul class="story-details">
+            <li data-i18n="st1Prob"><strong>Problem:</strong> A ~₹2.40 lakh reimbursement claim for a 27-hour inpatient procedure under spinal anesthesia was repudiated as an unlisted day-care procedure.</li>
+            <li data-i18n="st1Act"><strong>Action:</strong> Audited clinical and billing records, highlighted continuous hospitalization and cardiac risks, and pursued Level-1 grievance and regulatory escalation.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st1Out"><strong>Outcome:</strong> ₹2,33,081 settled and approved for disbursement.</div>
+        </article>
 
-            <article class="story-card" data-cat="health">
-              <span class="story-tag" data-i18n="st3Tag">Delayed / Closed Claim Recovery</span>
-              <h3 data-i18n="st3Title">Arbitrary Claim Closure Reversed</h3>
-              <ul class="story-details">
-                <li data-i18n="st3Prob"><strong>Problem:</strong> A ₹3,09,917 nominee reimbursement claim was closed administratively following the policyholder's passing.</li>
-                <li data-i18n="st3Act"><strong>Action:</strong> Submitted treating-doctor certification, itemized bills, delay-condonation representation, and nominee NEFT records with grievance follow-up.</li>
-              </ul>
-              <div class="story-outcome" data-i18n="st3Out"><strong>Outcome:</strong> ₹2,65,912 approved and settled.</div>
-            </article>
+        <article class="story-card" data-cat="health">
+          <span class="story-tag" data-i18n="st2Tag">Mis-Selling &amp; Free-Look Refund</span>
+          <h3 data-i18n="st2Title">Unauthorized Life Policy Refund</h3>
+          <ul class="story-details">
+            <li data-i18n="st2Prob"><strong>Problem:</strong> A life insurance policy was issued under a bank master policy without informed consent, with premiums debited from a credit card.</li>
+            <li data-i18n="st2Act"><strong>Action:</strong> Filed a Free-Look cancellation request, compiled mis-selling documentation, and escalated across insurer and bank channels.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st2Out"><strong>Outcome:</strong> ₹12,602 refunded and case closed.</div>
+        </article>
 
-            <article class="story-card" data-cat="health">
-              <span class="story-tag" data-i18n="st4Tag">Reimbursement Settlement</span>
-              <h3 data-i18n="st4Title">Inpatient Reimbursement Settled</h3>
-              <ul class="story-details">
-                <li data-i18n="st4Prob"><strong>Problem:</strong> An ₹85,192 inpatient hospitalization claim required documentation verification and deduction reconciliation.</li>
-                <li data-i18n="st4Act"><strong>Action:</strong> Completed compliance checks and verified non-payable deductions against policy terms.</li>
-              </ul>
-              <div class="story-outcome" data-i18n="st4Out"><strong>Outcome:</strong> ₹72,498 transferred (net of ₹12,694 non-payable items).</div>
-            </article>
+        <article class="story-card" data-cat="health">
+          <span class="story-tag" data-i18n="st3Tag">Delayed / Closed Claim Recovery</span>
+          <h3 data-i18n="st3Title">Arbitrary Claim Closure Reversed</h3>
+          <ul class="story-details">
+            <li data-i18n="st3Prob"><strong>Problem:</strong> A ₹3,09,917 nominee reimbursement claim was closed administratively following the policyholder's passing.</li>
+            <li data-i18n="st3Act"><strong>Action:</strong> Submitted treating-doctor certification, itemized bills, delay-condonation representation, and nominee NEFT records with grievance follow-up.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st3Out"><strong>Outcome:</strong> ₹2,65,912 approved and settled.</div>
+        </article>
 
-            <article class="story-card" data-cat="cashless">
-              <span class="story-tag" data-i18n="st5Tag">Cashless Recovery</span>
-              <h3 data-i18n="st5Title">Cashless Claim Recovery After 13+ Months of TPA Delay</h3>
-              <ul class="story-details">
-                <li data-i18n="st5Prob"><strong>Problem:</strong> Approved cashless inpatient claim of ₹67,778 remained unpaid for over a year despite prior authorization and complete post-discharge submission.</li>
-                <li data-i18n="st5Act"><strong>Action:</strong> Built a documented escalation trail, routed the dispute to the acquiring claims desk, and recorded formal status admissions on a helpline call.</li>
-              </ul>
-              <div class="story-outcome" data-i18n="st5Out"><strong>Outcome:</strong> ₹67,778 settled and cleared for reconciliation.</div>
-            </article>
+        <article class="story-card" data-cat="health">
+          <span class="story-tag" data-i18n="st4Tag">Reimbursement Settlement</span>
+          <h3 data-i18n="st4Title">Inpatient Reimbursement Settled</h3>
+          <ul class="story-details">
+            <li data-i18n="st4Prob"><strong>Problem:</strong> An ₹85,192 inpatient hospitalization claim required documentation verification and deduction reconciliation.</li>
+            <li data-i18n="st4Act"><strong>Action:</strong> Completed compliance checks and verified non-payable deductions against policy terms.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st4Out"><strong>Outcome:</strong> ₹72,498 transferred (net of ₹12,694 non-payable items).</div>
+        </article>
 
-            <article class="story-card" data-cat="empanelment">
-              <span class="story-tag" data-i18n="st6Tag">Provider Empanelment</span>
-              <h3 data-i18n="st6Title">Excluded Hospital Listing Reversal &amp; Direct Empanelment</h3>
-              <ul class="story-details">
-                <li data-i18n="st6Prob"><strong>Problem:</strong> A compliant pediatric facility was placed on an insurer's excluded-hospital list despite prior full settlement of a legitimate claim.</li>
-                <li data-i18n="st6Act"><strong>Action:</strong> Submitted prior settlement proof, escalated across senior grievance and network desks, and issued a formal legal ultimatum on reputation risk.</li>
-              </ul>
-              <div class="story-outcome" data-i18n="st6Out"><strong>Outcome:</strong> Exclusion contested to direct outreach; rate list finalized and direct empanelment MOU in progress.</div>
-            </article>
+        <article class="story-card" data-cat="cashless">
+          <span class="story-tag" data-i18n="st5Tag">Cashless Recovery</span>
+          <h3 data-i18n="st5Title">Cashless Claim Recovery After 13+ Months of TPA Delay</h3>
+          <ul class="story-details">
+            <li data-i18n="st5Prob"><strong>Problem:</strong> Approved cashless inpatient claim of ₹67,778 remained unpaid for over a year despite prior authorization and complete post-discharge submission.</li>
+            <li data-i18n="st5Act"><strong>Action:</strong> Built a documented escalation trail, routed the dispute to the acquiring claims desk, and recorded formal status admissions on a helpline call.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st5Out"><strong>Outcome:</strong> ₹67,778 settled and cleared for reconciliation.</div>
+        </article>
 
-            <article class="story-card" data-cat="health">
-              <span class="story-tag" data-i18n="st7Tag">Verification &amp; Delay Recovery</span>
-              <h3 data-i18n="st7Title">Delayed Claim Settled Above Claimed Amount</h3>
-              <ul class="story-details">
-                <li data-i18n="st7Prob"><strong>Problem:</strong> A ₹79,000 inpatient claim for a 5-day hospitalization stalled past expected resolution timelines despite physical verification.</li>
-                <li data-i18n="st7Act"><strong>Action:</strong> Answered post-verification queries, submitted written confirmations and 24x7 lab authenticity certification, and followed up through escalation channels.</li>
-              </ul>
-              <div class="story-outcome" data-i18n="st7Out"><strong>Outcome:</strong> ₹81,000 disbursed and case closed.</div>
-            </article>
+        <article class="story-card" data-cat="empanelment">
+          <span class="story-tag" data-i18n="st6Tag">Provider Empanelment</span>
+          <h3 data-i18n="st6Title">Excluded Hospital Listing Reversal &amp; Direct Empanelment</h3>
+          <ul class="story-details">
+            <li data-i18n="st6Prob"><strong>Problem:</strong> A compliant pediatric facility was placed on an insurer's excluded-hospital list despite prior full settlement of a legitimate claim.</li>
+            <li data-i18n="st6Act"><strong>Action:</strong> Submitted prior settlement proof, escalated across senior grievance and network desks, and issued a formal legal ultimatum on reputation risk.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st6Out"><strong>Outcome:</strong> Exclusion contested to direct outreach; rate list finalized and direct empanelment MOU in progress.</div>
+        </article>
 
-            <article class="story-card" data-cat="cashless">
-              <span class="story-tag" data-i18n="st8Tag">Cashless Recovery</span>
-              <h3 data-i18n="st8Title">Stalled Cashless Claim Recovered</h3>
-              <ul class="story-details">
-                <li data-i18n="st8Prob"><strong>Problem:</strong> A ₹2,00,000 specialty hospital cashless claim remained pending since February 2024.</li>
-                <li data-i18n="st8Act"><strong>Action:</strong> Coordinated structured follow-ups, rebuttal documentation, and escalations while declining unwarranted waiver pressure.</li>
-              </ul>
-              <div class="story-outcome" data-i18n="st8Out"><strong>Outcome:</strong> ₹2,00,000 recovered successfully.</div>
-            </article>
-          </div>
+        <article class="story-card" data-cat="health">
+          <span class="story-tag" data-i18n="st7Tag">Verification &amp; Delay Recovery</span>
+          <h3 data-i18n="st7Title">Delayed Claim Settled Above Claimed Amount</h3>
+          <ul class="story-details">
+            <li data-i18n="st7Prob"><strong>Problem:</strong> A ₹79,000 inpatient claim for a 5-day hospitalization stalled past expected resolution timelines despite physical verification.</li>
+            <li data-i18n="st7Act"><strong>Action:</strong> Answered post-verification queries, submitted written confirmations and 24x7 lab authenticity certification, and followed up through escalation channels.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st7Out"><strong>Outcome:</strong> ₹81,000 disbursed and case closed.</div>
+        </article>
 
-          <div class="stories-boundary" data-i18n="stBoundary">
-            <strong>Note:</strong> RB Consultancy acts strictly as a facilitator. Outcomes depend on individual policy terms, clinical records, and regulatory decisions.
-          </div>
-        </div>
-      </details>
+        <article class="story-card" data-cat="cashless">
+          <span class="story-tag" data-i18n="st8Tag">Cashless Recovery</span>
+          <h3 data-i18n="st8Title">Stalled Cashless Claim Recovered</h3>
+          <ul class="story-details">
+            <li data-i18n="st8Prob"><strong>Problem:</strong> A ₹2,00,000 specialty hospital cashless claim remained pending since February 2024.</li>
+            <li data-i18n="st8Act"><strong>Action:</strong> Coordinated structured follow-ups, rebuttal documentation, and escalations while declining unwarranted waiver pressure.</li>
+          </ul>
+          <div class="story-outcome" data-i18n="st8Out"><strong>Outcome:</strong> ₹2,00,000 recovered successfully.</div>
+        </article>
+      </div>
+
+      <div class="stories-boundary" data-i18n="stBoundary">
+        <strong>Note:</strong> RB Consultancy acts strictly as a facilitator. Outcomes depend on individual policy terms, clinical records, and regulatory decisions.
+      </div>
     </div>
   </section>
 
-  <!-- CASHLESS DESK DROPDOWN -->
-  <section class="compact-sec" id="cashless-sec">
+  <!-- CASHLESS DESK -->
+  <section class="cashless-band" id="cashless">
     <div class="container">
-      <details class="rb-dropdown">
-        <summary>
-          <span>
-            <span data-i18n="sumCashless">End-to-End Hospital Cashless Desk</span>
-            <span class="summary-sub" data-i18n="subCashless">Pre-auth, enhancements, TPA queries &amp; discharge settlement</span>
-          </span>
-        </summary>
-        <div class="rb-dropdown-body">
-          <div class="cashless-grid">
-            <div class="cashless-card">
-              <h3 data-i18n="cl1Title">1. Pre-Auth &amp; Admission</h3>
-              <p style="margin-top:6px;" data-i18n="cl1Desc">Eligibility check, diagnosis/estimate alignment, and initial approval tracking.</p>
-            </div>
-            <div class="cashless-card">
-              <h3 data-i18n="cl2Title">2. Enhancements &amp; Queries</h3>
-              <p style="margin-top:6px;" data-i18n="cl2Desc">Timely stay/procedure extensions and ICP-backed replies to TPA queries.</p>
-            </div>
-            <div class="cashless-card">
-              <h3 data-i18n="cl3Title">3. Discharge &amp; Settlement</h3>
-              <p style="margin-top:6px;" data-i18n="cl3Desc">Final bill packet review, discharge clearance, and deduction tracking.</p>
-            </div>
-          </div>
+      <div class="section-head">
+        <span class="section-tag" style="background: rgba(56,189,248,0.16); color: #7dd3fc;" data-i18n="clTag">End-to-End Hospital Cashless Desk</span>
+        <h2 data-i18n="clTitle">End-to-End Hospital Cashless Desk</h2>
+        <p data-i18n="clDesc">Helping hospitals reduce pre-auth delays, respond to TPA queries accurately, and track settlement cleanly.</p>
+      </div>
+      <div class="cashless-grid">
+        <div class="cashless-card">
+          <h3 data-i18n="cl1Title">1. Pre-Auth &amp; Admission</h3>
+          <p data-i18n="cl1Desc">Eligibility check, diagnosis/estimate alignment, and initial approval tracking.</p>
         </div>
-      </details>
+        <div class="cashless-card">
+          <h3 data-i18n="cl2Title">2. Enhancements &amp; Queries</h3>
+          <p data-i18n="cl2Desc">Timely stay/procedure extensions and ICP-backed replies to TPA queries.</p>
+        </div>
+        <div class="cashless-card">
+          <h3 data-i18n="cl3Title">3. Discharge &amp; Settlement</h3>
+          <p data-i18n="cl3Desc">Final bill packet review, discharge clearance, and deduction tracking.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PROCESS & DOCS DROPDOWN -->
-  <section class="compact-sec" id="process-sec">
+  <!-- PROCESS & DOCS -->
+  <section class="band-white" id="process">
     <div class="container">
-      <details class="rb-dropdown">
-        <summary>
-          <span>
-            <span data-i18n="sumProcess">4-Step Process &amp; Documents Checklist</span>
-            <span class="summary-sub" data-i18n="subProcess">How we handle files &amp; what to keep ready</span>
-          </span>
-        </summary>
-        <div class="rb-dropdown-body">
-          <div class="steps-grid" style="margin-bottom:20px;">
-            <div class="step-card"><strong>01</strong><h4 data-i18n="step1Title">Free Audit</h4><p data-i18n="step1Desc">Initial check before onboarding.</p></div>
-            <div class="step-card"><strong>02</strong><h4 data-i18n="step2Title">Authorization</h4><p data-i18n="step2Desc">Auth-cum-NOA &amp; CC setup.</p></div>
-            <div class="step-card"><strong>03</strong><h4 data-i18n="step3Title">Audit &amp; Filing</h4><p data-i18n="step3Desc">Structured rebuttal or submission.</p></div>
-            <div class="step-card"><strong>04</strong><h4 data-i18n="step4Title">Closure</h4><p data-i18n="step4Desc">Escalation &amp; settlement tracking.</p></div>
-          </div>
-          <div class="docs-grid">
-            <div class="docs-col">
-              <h4 data-i18n="docsHealthHead">Health Claims</h4>
-              <ul>
-                <li data-i18n="docsH1">Policy copy, health card &amp; claim/CCN no.</li>
-                <li data-i18n="docsH2">Rejection/deduction letter, ICP &amp; itemized bill</li>
-              </ul>
-            </div>
-            <div class="docs-col">
-              <h4 data-i18n="docsCashlessHead">Cashless Desk</h4>
-              <ul>
-                <li data-i18n="docsC1">Pre-auth, enhancement &amp; TPA query logs</li>
-                <li data-i18n="docsC2">Settlement advice &amp; TDS tracker</li>
-              </ul>
-            </div>
-            <div class="docs-col">
-              <h4 data-i18n="docsMsmeHead">MSME Cases</h4>
-              <ul>
-                <li data-i18n="docsM1">Udyam certificate, GST &amp; invoices</li>
-                <li data-i18n="docsM2">Delivery proof, ledger &amp; reminders</li>
-              </ul>
-            </div>
-          </div>
+      <div class="section-head">
+        <span class="section-tag" data-i18n="procTag">Workflow &amp; Checklist</span>
+        <h2 data-i18n="procTitle">4-Step Process &amp; Documents Checklist</h2>
+        <p data-i18n="procDesc">How we handle files and what documents are helpful before onboarding.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card"><strong>01</strong><h4 data-i18n="step1Title">Free Audit</h4><p data-i18n="step1Desc">Initial check before onboarding.</p></div>
+        <div class="step-card"><strong>02</strong><h4 data-i18n="step2Title">Authorization</h4><p data-i18n="step2Desc">Auth-cum-NOA &amp; CC setup.</p></div>
+        <div class="step-card"><strong>03</strong><h4 data-i18n="step3Title">Audit &amp; Filing</h4><p data-i18n="step3Desc">Structured rebuttal or submission.</p></div>
+        <div class="step-card"><strong>04</strong><h4 data-i18n="step4Title">Closure</h4><p data-i18n="step4Desc">Escalation &amp; settlement tracking.</p></div>
+      </div>
+      <div class="docs-grid">
+        <div class="docs-col">
+          <h4 data-i18n="docsHealthHead">Health Claims</h4>
+          <ul>
+            <li data-i18n="docsH1">Policy copy, health card &amp; claim/CCN no.</li>
+            <li data-i18n="docsH2">Rejection/deduction letter, ICP &amp; itemized bill</li>
+          </ul>
         </div>
-      </details>
+        <div class="docs-col">
+          <h4 data-i18n="docsCashlessHead">Cashless Desk</h4>
+          <ul>
+            <li data-i18n="docsC1">Pre-auth, enhancement &amp; TPA query logs</li>
+            <li data-i18n="docsC2">Settlement advice &amp; TDS tracker</li>
+          </ul>
+        </div>
+        <div class="docs-col">
+          <h4 data-i18n="docsMsmeHead">MSME Cases</h4>
+          <ul>
+            <li data-i18n="docsM1">Udyam certificate, GST &amp; invoices</li>
+            <li data-i18n="docsM2">Delivery proof, ledger &amp; reminders</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- GOVERNANCE & FAQ DROPDOWN -->
-  <section class="compact-sec" id="governance">
+  <!-- RULES, LIABILITY & FAQ (ALWAYS VISIBLE) -->
+  <section id="governance">
     <div class="container">
-      <details class="rb-dropdown">
-        <summary>
-          <span>
-            <span data-i18n="sumGov">Rules, Liability &amp; FAQ</span>
-            <span class="summary-sub" data-i18n="subGov">Facilitator scope, IRDAI/MSMED alignment &amp; common questions</span>
-          </span>
-        </summary>
-        <div class="rb-dropdown-body">
-          <div class="gov-grid" style="margin-bottom:18px;">
-            <div class="gov-panel">
-              <h3 data-i18n="govLeftTitle">Facilitator Role</h3>
-              <ul class="gov-list">
-                <li data-i18n="govLeft1">Aligned with IRDAI (PPHI) Regulations, 2024 and MSMED Act, 2006.</li>
-                <li data-i18n="govLeft2">Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official emails.</li>
-              </ul>
-            </div>
-            <div class="gov-panel">
-              <h3 data-i18n="govRightTitle">Liability Disclaimer</h3>
-              <ul class="gov-list">
-                <li data-i18n="govRight1">Document genuineness and legal/financial liabilities rest solely with the client and issuing authorities.</li>
-                <li data-i18n="govRight2">Outcomes depend on policy terms, clinical facts, and adjudicating authorities.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="faq-list">
-            <div class="faq-item"><h4 data-i18n="faq1Q">Short-settled claims?</h4><p data-i18n="faq1A">Yes—we audit deductions against policy clauses and clinical notes for reconsideration or Ombudsman escalation.</p></div>
-            <div class="faq-item"><h4 data-i18n="faq2Q">Why CC your email?</h4><p data-i18n="faq2A">It keeps every query, approval, and reply logged so follow-up windows are never missed.</p></div>
-          </div>
+      <div class="section-head">
+        <span class="section-tag" data-i18n="govTag">Compliance &amp; Clarity</span>
+        <h2 data-i18n="govTitle">Terms, Liability &amp; Common Questions</h2>
+        <p data-i18n="govDesc">Facilitator scope, document responsibility, and answers to common questions.</p>
+      </div>
+
+      <div class="liability-highlight" data-i18n="liabilityBanner">
+        <strong>Liability &amp; Facilitator Notice:</strong> RB Consultancy is a Facilitator Only. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely with the client and document-issuing authorities.
+      </div>
+
+      <div class="gov-grid" style="margin-bottom:20px;">
+        <div class="gov-panel">
+          <h3 data-i18n="govLeftTitle">Facilitator Role</h3>
+          <ul class="gov-list">
+            <li data-i18n="govLeft1">Aligned with IRDAI (PPHI) Regulations, 2024 and MSMED Act, 2006.</li>
+            <li data-i18n="govLeft2">Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official emails.</li>
+          </ul>
         </div>
-      </details>
+        <div class="gov-panel">
+          <h3 data-i18n="govRightTitle">Liability Disclaimer</h3>
+          <ul class="gov-list">
+            <li data-i18n="govRight1">Document genuineness and legal/financial liabilities rest solely with the client and issuing authorities.</li>
+            <li data-i18n="govRight2">Outcomes depend on policy terms, clinical facts, and adjudicating authorities.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item"><h4 data-i18n="faq1Q">Short-settled claims?</h4><p data-i18n="faq1A">Yes—we audit deductions against policy clauses and clinical notes for reconsideration or Ombudsman escalation.</p></div>
+        <div class="faq-item"><h4 data-i18n="faq2Q">Why CC your email?</h4><p data-i18n="faq2A">It keeps every query, approval, and reply logged so follow-up windows are never missed.</p></div>
+      </div>
     </div>
   </section>
 
   <!-- INQUIRY BUILDER -->
-  <section class="builder-sec" id="inquiry-builder">
+  <section class="band-white" id="inquiry-builder">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n="bldTitle">Inquiry Builder</h2>
+        <span class="section-tag" data-i18n="bldTag">Interactive Inquiry Builder</span>
+        <h2 data-i18n="bldTitle">Prepare Your Claim, Due, or Cashless Desk Summary</h2>
         <p data-i18n="bldDesc">Fill your case summary and send via WhatsApp or Email.</p>
       </div>
       <div class="builder-grid">
@@ -1167,7 +1140,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="contact-sec" id="contact">
+  <section id="contact">
     <div class="container">
       <div class="contact-box">
         <div>
@@ -1192,7 +1165,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div data-i18n="footBrand">RB Consultancy • Clear Claim | Secure Cash Flow</div>
-      <div><a href="#governance" data-i18n="footDisclaimer">Facilitator Only — View Terms &amp; Liability</a></div>
+      <div><a href="#governance" data-i18n="footDisclaimer">Facilitator Only — Terms &amp; Liability</a></div>
     </div>
   </footer>
 
@@ -1203,8 +1176,8 @@
       en: {
         brandSub: "Clear Claim | Secure Cash Flow",
         navAbout: "About", navServices: "Services", navStories: "Success Stories",
-        navCashless: "Cashless Desk", navBuilder: "Inquiry", navContact: "Contact", navCta: "Prepare Inquiry",
-        tickerText: '<span class="csr-ticker-badge">Career</span> Hiring Representatives | Case-Based | Maharashtra',
+        navCashless: "Cashless Desk", navGov: "Rules & Liability", navBuilder: "Inquiry", navContact: "Contact", navCta: "Prepare Inquiry",
+        tickerText: '<span class="csr-ticker-badge">Career</span> Hiring: Consultancy Representatives | Full / Part-Time | Case-Based (No Fixed Salary) | Across All Maharashtra',
         heroPill: "<span>◆</span> Claim Recovery, MSME Dues &amp; Hospital Cashless Desk",
         heroTitle: 'Recover <span class="gradient-text">Rejected Health Claims</span>, Overdue Dues &amp; Streamline <span class="gradient-text">Cashless Desk</span>',
         heroLead: "RB Consultancy provides claim and payment recovery facilitation alongside hospital TPA and cashless desk support—delivered <strong>Onsite</strong> and <strong>Digitally across India</strong> under IRDAI (PPHI) Regulations, 2024 and the MSMED Act, 2006.",
@@ -1220,18 +1193,20 @@
         quickJumpLabel: "Select What You Need Help With:",
         qjFresh: "Fresh Claim Submissions", qjRejected: "Rejected & Short-Settled Claims",
         qjCashless: "Hospital Cashless Desk", qjMsme: "MSME Cases",
-        sumAbout: "About RB Consultancy, Vision & Credentials", subAbout: "MSME Udyam: UDYAM-MH-14-0183662 • Facilitator Only",
-        aboutHeading: "About Us",
+        aboutTag: "About Us & Vision", aboutTitle: "Practical Claim Expertise & Transparent Facilitation",
+        aboutDesc: "Supporting policyholders, hospitals, and MSMEs with structured audits, clear documentation, and timely escalations across India.",
+        aboutHeading: "About RB Consultancy",
         aboutP1: "MSME-registered claim facilitation and revenue advisory desk (<strong>UDYAM-MH-14-0183662</strong>) with 15+ years of healthcare, billing, and insurance audit experience. We act strictly as a <strong>Facilitator Only</strong>—not an insurer, TPA, agent, or court advocate.",
         stat1: "Billing & Audit Depth", stat2: "Rule Alignment", stat3: "Onsite & Digital",
         visionHeading: "Vision", visionBody: "Rule-driven claim recovery and cashless coordination free from avoidable rejections and delays.",
         missionHeading: "Mission", missionBody: "Structured audits, clean documentation, timely escalations, and full CC transparency.",
-        sumServices: "Recovery & Claim Services", subServices: "Fresh claims, rejections, short-settlements & MSME recovery",
+        srvTag: "Core Services", srvTitle: "Recovery & Hospital Cashless Services", srvDesc: "Select a service below to prepare your inquiry directly.",
         srv2Title: "Fresh Claim Submissions & Query Handling", srv2P1: "Pre-submission check & tariff alignment", srv2P2: "Consolidated replies to TPA/insurer queries", srv2Cta: "Prepare Note",
         srv1Title: "Rejected, Short-Settled & Recovery Claims", srv1P1: "Discharge summary, ICP & deduction audit", srv1P2: "GRO, Bima Bharosa & Ombudsman escalation", srv1Cta: "Prepare Note",
         srv3Title: "MSME Cases & Commercial Recovery", srv3P1: "Invoice, PO, delivery proof & ledger check", srv3P2: "Demand notices & MSMED Act, 2006 workflows", srv3Cta: "Prepare Note",
         srv4Title: "Hospital Cashless Desk", srv4P1: "Pre-auth, enhancements & TPA query replies", srv4P2: "Discharge approval & settlement tracking", srv4Cta: "Prepare Note",
-        sumStories: "Success Stories & Real Outcomes (8 Anonymized Cases)", subStories: "Filter by Health Claims, Cashless Desk, or Empanelment",
+        stTag: "Anonymized Outcomes", stTitle: "Success Stories & Real Outcomes",
+        stDesc: "Anonymized case resolutions across health claim audits, cashless coordination, and hospital-desk escalations.",
         fltAll: "All", fltHealth: "Health Claims", fltCashless: "Cashless Desk", fltEmpanel: "Empanelment",
         st1Tag: "Rejected Health Claim", st1Title: "Rejected Health Claim Overturned",
         st1Prob: "<strong>Problem:</strong> A ~₹2.40 lakh reimbursement claim for a 27-hour inpatient procedure under spinal anesthesia was repudiated as an unlisted day-care procedure.",
@@ -1266,22 +1241,24 @@
         st8Act: "<strong>Action:</strong> Coordinated structured follow-ups, rebuttal documentation, and escalations while declining unwarranted waiver pressure.",
         st8Out: "<strong>Outcome:</strong> ₹2,00,000 recovered successfully.",
         stBoundary: "<strong>Note:</strong> RB Consultancy acts strictly as a facilitator. Outcomes depend on individual policy terms, clinical records, and regulatory decisions.",
-        sumCashless: "End-to-End Hospital Cashless Desk", subCashless: "Pre-auth, enhancements, TPA queries & discharge settlement",
+        clTag: "End-to-End Hospital Cashless Desk", clTitle: "End-to-End Hospital Cashless Desk",
+        clDesc: "Helping hospitals reduce pre-auth delays, respond to TPA queries accurately, and track settlement cleanly.",
         cl1Title: "1. Pre-Auth & Admission", cl1Desc: "Eligibility check, diagnosis/estimate alignment, and initial approval tracking.",
         cl2Title: "2. Enhancements & Queries", cl2Desc: "Timely stay/procedure extensions and ICP-backed replies to TPA queries.",
         cl3Title: "3. Discharge & Settlement", cl3Desc: "Final bill packet review, discharge clearance, and deduction tracking.",
-        sumProcess: "4-Step Process & Documents Checklist", subProcess: "How we handle files & what to keep ready",
+        procTag: "Workflow & Checklist", procTitle: "4-Step Process & Documents Checklist", procDesc: "How we handle files and what documents are helpful before onboarding.",
         step1Title: "Free Audit", step1Desc: "Initial check before onboarding.", step2Title: "Authorization", step2Desc: "Auth-cum-NOA & CC setup.",
         step3Title: "Audit & Filing", step3Desc: "Structured rebuttal or submission.", step4Title: "Closure", step4Desc: "Escalation & settlement tracking.",
         docsHealthHead: "Health Claims", docsH1: "Policy copy, health card & claim/CCN no.", docsH2: "Rejection/deduction letter, ICP & itemized bill",
         docsCashlessHead: "Cashless Desk", docsC1: "Pre-auth, enhancement & TPA query logs", docsC2: "Settlement advice & TDS tracker",
         docsMsmeHead: "MSME Cases", docsM1: "Udyam certificate, GST & invoices", docsM2: "Delivery proof, ledger & reminders",
-        sumGov: "Rules, Liability & FAQ", subGov: "Facilitator scope, IRDAI/MSMED alignment & common questions",
+        govTag: "Compliance & Clarity", govTitle: "Terms, Liability & Common Questions", govDesc: "Facilitator scope, document responsibility, and answers to common questions.",
+        liabilityBanner: "<strong>Liability &amp; Facilitator Notice:</strong> RB Consultancy is a Facilitator Only. Primary generation, genuineness, and accuracy of documents—and all legal or financial liabilities arising therefrom—rest solely with the client and document-issuing authorities.",
         govLeftTitle: "Facilitator Role", govLeft1: "Aligned with IRDAI (PPHI) Regulations, 2024 and MSMED Act, 2006.", govLeft2: "Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official emails.",
         govRightTitle: "Liability Disclaimer", govRight1: "Document genuineness and legal/financial liabilities rest solely with the client and issuing authorities.", govRight2: "Outcomes depend on policy terms, clinical facts, and adjudicating authorities.",
         faq1Q: "Short-settled claims?", faq1A: "Yes—we audit deductions against policy clauses and clinical notes for reconsideration or Ombudsman escalation.",
         faq2Q: "Why CC your email?", faq2A: "It keeps every query, approval, and reply logged so follow-up windows are never missed.",
-        bldTitle: "Inquiry Builder", bldDesc: "Fill your case summary and send via WhatsApp or Email.",
+        bldTag: "Interactive Inquiry Builder", bldTitle: "Prepare Your Claim, Due, or Cashless Desk Summary", bldDesc: "Fill your case summary and send via WhatsApp or Email.",
         lblName: "Your Name / Hospital or Firm", lblPhone: "Mobile / WhatsApp", lblCategory: "Inquiry Type",
         optFresh: "Fresh Claim Submissions", optRejected: "Rejected & Short-Settled Claims", optCashless: "Hospital Cashless Desk", optMsme: "MSME Cases",
         lblRef: "Policy / Claim / Invoice No.", lblParty: "Desk / Buyer / Hospital", lblAmount: "Amount (₹)", lblSummary: "Brief Issue / Status",
@@ -1291,14 +1268,14 @@
         conTitle: "Direct Desk", conDesc: "Start with a free preliminary check via WhatsApp or email.",
         mailTip: "Keep <code>rbconsultancyjalgaon@gmail.com</code> in CC on official emails.",
         conBtnWa: "WhatsApp +91 93255 64770", conBtnMail: "Email Desk",
-        metaFirm: "Udyam", metaAddr: "Office", metaAddrVal: "201, Taimur Heights, Dr. Iqbal Colony, Mehrun, Jalgaon 425003", metaPhone: "Phone", metaEmail: "Email",
-        footBrand: "RB Consultancy • Clear Claim | Secure Cash Flow", footDisclaimer: "Facilitator Only — View Terms & Liability"
+        metaFirm: "Udyam", metaAddr: "Office", metaPhone: "Phone", metaEmail: "Email",
+        footBrand: "RB Consultancy • Clear Claim | Secure Cash Flow", footDisclaimer: "Facilitator Only — Terms & Liability"
       },
       mr: {
         brandSub: "Clear Claim | Secure Cash Flow",
         navAbout: "माहिती", navServices: "सेवा", navStories: "यशोगाथा",
-        navCashless: "कॅशलेस डेस्क", navBuilder: "चौकशी", navContact: "संपर्क", navCta: "नोट तयार करा",
-        tickerText: '<span class="csr-ticker-badge">संधी</span> प्रतिनिधी भरती | केसनुसार | महाराष्ट्र',
+        navCashless: "कॅशलेस डेस्क", navGov: "नियम व जबाबदारी", navBuilder: "चौकशी", navContact: "संपर्क", navCta: "नोट तयार करा",
+        tickerText: '<span class="csr-ticker-badge">संधी</span> भरती: कन्सल्टन्सी प्रतिनिधी | पूर्णवेळ / अर्धवेळ | केसनुसार (फिक्स पगार नाही) | संपूर्ण महाराष्ट्रात',
         heroPill: "<span>◆</span> क्लेम रिकव्हरी, MSME थकबाकी व हॉस्पिटल कॅशलेस डेस्क",
         heroTitle: 'नाकारलेले <span class="gradient-text">हेल्थ क्लेम</span>, थकबाकी परत मिळवा व <span class="gradient-text">कॅशलेस डेस्क</span> सोपे करा',
         heroLead: "आम्ही क्लेम व थकबाकी रिकव्हरीसोबत हॉस्पिटल कॅशलेस डेस्कची मदत देतो—संपूर्ण भारतात <strong>ऑनसाईट</strong> व <strong>ऑनलाइन</strong>, IRDAI २०२४ आणि MSMED कायद्यानुसार.",
@@ -1314,18 +1291,20 @@
         quickJumpLabel: "तुम्हाला कशाची मदत हवी आहे?",
         qjFresh: "नवीन क्लेम", qjRejected: "नाकारलेले व कमी मिळालेले क्लेम",
         qjCashless: "हॉस्पिटल कॅशलेस डेस्क", qjMsme: "MSME प्रकरणे",
-        sumAbout: "संस्थेची माहिती, ध्येय व नोंदणी", subAbout: "उद्यम: UDYAM-MH-14-0183662 • केवळ मदत",
-        aboutHeading: "आमच्याबद्दल",
+        aboutTag: "आमच्याबद्दल व ध्येय", aboutTitle: "अनुभवी क्लेम मदत व स्पष्ट कामकाज",
+        aboutDesc: "संपूर्ण भारतात पॉलिसीधारक, हॉस्पिटल्स व MSME व्यवसायांना तपासणी, कागदपत्रे व पाठपुराव्याची मदत.",
+        aboutHeading: "संस्थेची माहिती",
         aboutP1: "आम्ही क्लेम व बिलिंग मदतीची संस्था आहोत (<strong>UDYAM-MH-14-0183662</strong>), १५+ वर्षांचा अनुभव. आम्ही विमा कंपनी, TPA किंवा वकील नाही.",
         stat1: "अनुभव", stat2: "नियम पालन", stat3: "संपूर्ण भारत",
         visionHeading: "ध्येय", visionBody: "सोप्या, स्पष्ट व नियमबद्ध पद्धतीने क्लेम आणि थकबाकी सोडवणे.",
         missionHeading: "उद्दिष्ट", missionBody: "वेळेवर तपासणी, योग्य उत्तर, पाठपुरावा आणि पूर्ण पारदर्शकता.",
-        sumServices: "क्लेम व रिकव्हरी सेवा", subServices: "नवीन क्लेम, रिजेक्शन, कमी रक्कम व MSME",
+        srvTag: "मुख्य सेवा", srvTitle: "क्लेम व रिकव्हरी सेवा", srvDesc: "तुमचा प्रकार निवडून थेट चौकशी नोट तयार करा.",
         srv2Title: "नवीन क्लेम व क्वेरी उत्तर", srv2P1: "जमा करण्यापूर्वी कागद तपासणी", srv2P2: "कंपनीच्या प्रश्नांना एकत्रित उत्तर", srv2Cta: "नोट करा",
         srv1Title: "नाकारलेले व कमी मिळालेले क्लेम", srv1P1: "बिल व कपातीची तपासणी", srv1P2: "GRO, विमा भरोसा व लोकपाल तक्रार", srv1Cta: "नोट करा",
         srv3Title: "MSME व थकबाकी वसुली", srv3P1: "बिल, ऑर्डर व लेजर तपासणी", srv3P2: "नोटीस व MSME कार्यवाही", srv3Cta: "नोट करा",
         srv4Title: "हॉस्पिटल कॅशलेस डेस्क", srv4P1: "प्री-ऑथ, रक्कम वाढवणे व क्वेरी", srv4P2: "डिस्चार्ज व सेटलमेंट पाठपुरावा", srv4Cta: "नोट करा",
-        sumStories: "यशोगाथा (८ प्रकरणे)", subStories: "प्रकारानुसार फिल्टर पहा",
+        stTag: "निनावी निकाल", stTitle: "यशोगाथा व खरे निकाल",
+        stDesc: "हेल्थ क्लेम तपासणी, कॅशलेस समन्वय आणि हॉस्पिटल-डेस्क पाठपुराव्यातील निनावी यशस्वी प्रकरणे.",
         fltAll: "सर्व", fltHealth: "हेल्थ क्लेम", fltCashless: "कॅशलेस डेस्क", fltEmpanel: "एम्पॅनेलमेंट",
         st1Tag: "नाकारलेला क्लेम", st1Title: "नाकारलेला हेल्थ क्लेम मंजूर झाला",
         st1Prob: "<strong>समस्या:</strong> २७ तास भरती राहून केलेल्या उपचाराचा ~₹२.४० लाखांचा क्लेम 'डे-केअर' सांगून नाकारला होता.",
@@ -1360,22 +1339,24 @@
         st8Act: "<strong>केलेली मदत:</strong> सवलतीचा दबाव न मानता कागदपत्रांसह पाठपुरावा केला.",
         st8Out: "<strong>निकाल:</strong> ₹२,००,००० वसूल झाले.",
         stBoundary: "<strong>टीप:</strong> आम्ही केवळ मदत करतो. निकाल पॉलिसी अटी व निर्णयावर अवलंबून असतात.",
-        sumCashless: "हॉस्पिटल कॅशलेस डेस्क", subCashless: "प्री-ऑथ, रक्कम वाढवणे, क्वेरी व डिस्चार्ज",
+        clTag: "हॉस्पिटल कॅशलेस डेस्क", clTitle: "हॉस्पिटल कॅशलेस डेस्क",
+        clDesc: "प्री-ऑथ विलंब कमी करणे, प्रश्नांची स्पष्ट उत्तरे देणे आणि हिशोबाचा पाठपुरावा करणे.",
         cl1Title: "१. प्री-ऑथ व भरती", cl1Desc: "पात्रता, अंदाज व सुरुवातीची मंजुरी.",
         cl2Title: "२. वाढ व क्वेरी", cl2Desc: "वेळेवर वाढ व प्रश्नांची स्पष्ट उत्तरे.",
         cl3Title: "३. डिस्चार्ज व हिशोब", cl3Desc: "अंतिम बिल तपासणी व कपात पाठपुरावा.",
-        sumProcess: "४ टप्पे व लागणारी कागदपत्रे", subProcess: "काम कसे चालते व काय सोबत ठेवावे",
+        procTag: "प्रक्रिया व यादी", procTitle: "४ टप्पे व लागणारी कागदपत्रे", procDesc: "काम कसे चालते आणि काय सोबत ठेवावे.",
         step1Title: "मोफत तपासणी", step1Desc: "सुरुवातीला पाहणी.", step2Title: "परवानगी", step2Desc: "पत्र व CC नोंद.",
         step3Title: "तपासणी व अर्ज", step3Desc: "योग्य उत्तर तयार करणे.", step4Title: "पूर्णत्व", step4Desc: "पाठपुरावा व मंजुरी.",
         docsHealthHead: "हेल्थ क्लेम", docsH1: "पॉलिसी, कार्ड व क्लेम नंबर", docsH2: "रिजेक्शन पत्र, केस पेपर्स व बिल",
         docsCashlessHead: "कॅशलेस डेस्क", docsC1: "प्री-ऑथ, वाढ व क्वेरी नोंदी", docsC2: "सेटलमेंट व TDS हिशोब",
         docsMsmeHead: "MSME प्रकरणे", docsM1: "उद्यम, GST व बिले", docsM2: "पावती, लेजर व तगादे",
-        sumGov: "नियम, जबाबदारी व प्रश्न", subGov: "मदतीची मर्यादा व सामान्य प्रश्न",
+        govTag: "नियम व स्पष्टता", govTitle: "नियम, जबाबदारी व सामान्य प्रश्न", govDesc: "मदतीची मर्यादा, कागदपत्रांची जबाबदारी व सामान्य प्रश्न.",
+        liabilityBanner: "<strong>जबाबदारी सूचना:</strong> आम्ही केवळ मदत करतो (Facilitator Only). कागदांची मूळ निर्मिती, सत्यता व त्यावरील सर्व कायदेशीर आणि आर्थिक जबाबदारी केवळ क्लायंट आणि कागदपत्रे देणाऱ्या संस्थेची राहील.",
         govLeftTitle: "मदतीची भूमिका", govLeft1: "IRDAI २०२४ व MSMED कायद्यानुसार काम.", govLeft2: "ईमेलमध्ये <code>rbconsultancyjalgaon@gmail.com</code> CC ठेवा.",
         govRightTitle: "जबाबदारी सूचना", govRight1: "कागदांची सत्यता व कायदेशीर जबाबदारी क्लायंटची राहील.", govRight2: "निकाल अटी व निर्णयावर अवलंबून असतात.",
         faq1Q: "कमी पैसे मिळाल्यास मदत?", faq1A: "होय, पॉलिसी अटी तपासून पुन्हा विचारणा किंवा लोकपाल तक्रार करता येते.",
         faq2Q: "CC का ठेवायचा?", faq2A: "प्रत्येक अपडेट वेळेवर कळावा म्हणून.",
-        bldTitle: "चौकशी नोट तयार करा", bldDesc: "माहिती भरा आणि WhatsApp किंवा ईमेलवर पाठवा.",
+        bldTag: "इंटरॲक्टिव्ह चौकशी नोट", bldTitle: "चौकशी नोट तयार करा", bldDesc: "माहिती भरा आणि WhatsApp किंवा ईमेलवर पाठवा.",
         lblName: "नाव / संस्था", lblPhone: "मोबाईल / WhatsApp", lblCategory: "प्रकार",
         optFresh: "नवीन क्लेम", optRejected: "नाकारलेले व कमी मिळालेले क्लेम", optCashless: "कॅशलेस डेस्क", optMsme: "MSME प्रकरणे",
         lblRef: "पॉलिसी / क्लेम / बिल नंबर", lblParty: "संस्था / रुग्णालय", lblAmount: "रक्कम (₹)", lblSummary: "थोडक्यात माहिती",
@@ -1385,8 +1366,8 @@
         conTitle: "थेट संपर्क", conDesc: "मोफत पाहणीसाठी WhatsApp किंवा ईमेल करा.",
         mailTip: "ईमेलमध्ये <code>rbconsultancyjalgaon@gmail.com</code> CC ठेवा.",
         conBtnWa: "WhatsApp +91 93255 64770", conBtnMail: "ईमेल करा",
-        metaFirm: "उद्यम", metaAddr: "पत्ता", metaAddrVal: "201, Taimur Heights, Dr. Iqbal Colony, Mehrun, Jalgaon 425003", metaPhone: "फोन", metaEmail: "ईमेल",
-        footBrand: "RB Consultancy • Clear Claim | Secure Cash Flow", footDisclaimer: "केवळ मदत — नियम व जबाबदारी पहा"
+        metaFirm: "उद्यम", metaAddr: "पत्ता", metaPhone: "फोन", metaEmail: "ईमेल",
+        footBrand: "RB Consultancy • Clear Claim | Secure Cash Flow", footDisclaimer: "केवळ मदत — नियम व जबाबदारी"
       }
     };
 
@@ -1447,17 +1428,13 @@
       document.getElementById("mailSendLink").href = "mailto:rbconsultancyjalgaon@gmail.com?subject=" + subject + "&body=" + encodeURIComponent(text);
     }
 
-    function openAndJump(sectionId, categoryKey) {
+    function jumpToAndSelect(sectionId, categoryKey) {
       if (categoryKey) {
         document.getElementById("caseCategory").value = categoryKey;
         updatePreview();
       }
       const sec = document.getElementById(sectionId);
-      if (sec) {
-        const det = sec.querySelector("details.rb-dropdown");
-        if (det) det.open = true;
-        sec.scrollIntoView({ behavior: "smooth" });
-      }
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
     }
 
     function selectCategoryAndScroll(categoryKey) {
